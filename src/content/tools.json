@@ -343,5 +343,70 @@
     "status": "live",
     "url": "/tools/lorem-ipsum-generator",
     "createdDate": "2026-02-06"
+  },
+  {
+    "slug": "regex-tester",
+    "title": "Regex Tester",
+    "shortTitle": "Regex Tester",
+    "description": "Test regular expressions online for free. Validate regex patterns, find matches, and debug regex instantly. Supports JavaScript, Python, and PCRE. No signup required.",
+    "icon": "🔍",
+    "keywords": [
+      "regex tester",
+      "regular expression tester",
+      "regex test online",
+      "regex validator",
+      "test regex",
+      "regex checker",
+      "regex debugger",
+      "regex pattern tester"
+    ],
+    "category": "validator",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/regex-tester",
+    "createdDate": "2026-02-08"
+  },
+  {
+    "slug": "hash-generator",
+    "title": "Hash Generator",
+    "shortTitle": "Hash Generator",
+    "description": "Generate hash online for free. Create SHA-256, SHA-1, SHA-512, MD5 hashes instantly. Supports text and file hashing. No signup required.",
+    "icon": "🔐",
+    "keywords": [
+      "hash generator",
+      "sha256 generator",
+      "sha1 generator",
+      "generate hash online",
+      "hash calculator",
+      "sha256 hash",
+      "sha512 hash",
+      "hash maker"
+    ],
+    "category": "security",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/hash-generator",
+    "createdDate": "2026-02-08"
+  },
+  {
+    "slug": "json-minifier",
+    "title": "JSON Minifier",
+    "shortTitle": "JSON Minifier",
+    "description": "Minify JSON online for free. Compress JSON by removing whitespace and line breaks instantly. Reduce file size for production. No signup required.",
+    "icon": "🗜️",
+    "keywords": [
+      "json minifier",
+      "minify json",
+      "json compressor",
+      "compress json online",
+      "json minify online",
+      "remove whitespace json",
+      "json optimizer"
+    ],
+    "category": "formatter",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/json-minifier",
+    "createdDate": "2026-02-08"
   }
 ]

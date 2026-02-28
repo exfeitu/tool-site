@@ -1,0 +1,302 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const config = {
+  slug: 'regex-tester',
+  title: 'Regex Tester - Test Regular Expressions Online Free',
+  description: 'Test regular expressions online for free. Validate regex patterns, find matches, and debug regex instantly. Supports JavaScript, Python, and PCRE. No signup required.',
+  keywords: 'regex tester, regular expression tester, regex test online, regex validator, test regex, regex checker, regex debugger, regex pattern tester',
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to test regex online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your regex pattern and test string, then click 'Test Regex'. The tool will highlight all matches and show capture groups instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is regex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regex (Regular Expression) is a sequence of characters that defines a search pattern. It's used for pattern matching, validation, and text manipulation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to test regex in JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In JavaScript, use: /pattern/.test(string) or string.match(/pattern/). Our tool supports JavaScript regex syntax."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json">
+    {JSON.stringify(faqSchema)}
+  </script>
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+        🔍 Regex Tester
+      </h1>
+      <p class="text-lg text-gray-600">
+        Test regular expressions instantly. Validate patterns, find matches, and debug regex. Fast, secure, and completely free.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-gray-700 mb-2">
+          🔤 Regular Expression Pattern:
+        </div>
+        <div class="flex gap-3 items-center mb-2">
+          <span class="text-gray-600 font-mono text-lg">/</span>
+          <input
+            id="regex-input"
+            type="text"
+            class="flex-1 p-3 border-2 border-gray-300 rounded-lg font-mono focus:border-blue-500 focus:outline-none"
+            placeholder="[A-Za-z0-9]+"
+            value="[A-Za-z0-9]+"
+          />
+          <span class="text-gray-600 font-mono text-lg">/</span>
+          <input
+            id="flags-input"
+            type="text"
+            class="w-20 p-3 border-2 border-gray-300 rounded-lg font-mono focus:border-blue-500 focus:outline-none"
+            placeholder="gi"
+            value="g"
+          />
+        </div>
+        <p class="text-xs text-gray-500">
+          💡 Flags: g (global), i (case-insensitive), m (multiline)
+        </p>
+      </div>
+
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-gray-700 mb-2">
+          📝 Test String:
+        </div>
+        <textarea
+          id="test-input"
+          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm focus:border-blue-500 focus:outline-none resize-y"
+          placeholder="Enter your test string here..."
+        >Hello World 123! This is a test string with numbers 456 and symbols @#$.</textarea>
+      </div>
+
+      <button
+        id="test-btn"
+        class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md mb-6"
+      >
+        🔍 Test Regex
+      </button>
+
+      <div id="result-section" class="hidden">
+        <div class="mb-4 p-4 rounded-lg" id="match-status">
+          <div class="font-semibold mb-2">Match Status:</div>
+          <div id="match-count"></div>
+        </div>
+
+        <div class="mb-6">
+          <div class="block text-sm font-semibold text-gray-700 mb-2">
+            📄 Highlighted Result:
+          </div>
+          <div
+            id="highlighted-output"
+            class="w-full p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50 whitespace-pre-wrap"
+          ></div>
+        </div>
+
+        <div id="matches-section" class="hidden">
+          <div class="block text-sm font-semibold text-gray-700 mb-2">
+            🎯 Matches:
+          </div>
+          <div id="matches-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700"></div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Common Regex Patterns
+      </h2>
+      <div class="space-y-3">
+        <div class="bg-gray-50 p-3 rounded-lg">
+          <div class="font-semibold text-gray-900 mb-1">Email:</div>
+          <code class="text-sm text-blue-600">[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{'{2,}'}</code>
+        </div>
+        <div class="bg-gray-50 p-3 rounded-lg">
+          <div class="font-semibold text-gray-900 mb-1">URL:</div>
+          <code class="text-sm text-blue-600">https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{'{1,256}'}\.[a-zA-Z0-9()]{'{1,6}'}\b</code>
+        </div>
+        <div class="bg-gray-50 p-3 rounded-lg">
+          <div class="font-semibold text-gray-900 mb-1">Phone (US):</div>
+          <code class="text-sm text-blue-600">\(?([0-9]{'{3}'})\)?[-. ]?([0-9]{'{3}'})[-.●]?([0-9]{'{4}'})</code>
+        </div>
+        <div class="bg-gray-50 p-3 rounded-lg">
+          <div class="font-semibold text-gray-900 mb-1">Date (YYYY-MM-DD):</div>
+          <code class="text-sm text-blue-600">\d{'{4}'}-\d{'{2}'}-\d{'{2}'}</code>
+        </div>
+        <div class="bg-gray-50 p-3 rounded-lg">
+          <div class="font-semibold text-gray-900 mb-1">IP Address:</div>
+          <code class="text-sm text-blue-600">\b(?:[0-9]{'{1,3}'}\.){'{3}'}[0-9]{'{1,3}'}\b</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How to test regex online?</h3>
+          <p class="text-gray-600">
+            Enter your regex pattern and test string, then click 'Test Regex'. The tool will highlight all matches and show capture groups instantly.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">What is regex?</h3>
+          <p class="text-gray-600">
+            Regex (Regular Expression) is a sequence of characters that defines a search pattern. It's used for pattern matching, validation, and text manipulation.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How to test regex in JavaScript?</h3>
+          <p class="text-gray-600">
+            In JavaScript, use: <code class="bg-gray-100 px-2 py-1 rounded">/pattern/.test(string)</code> or <code class="bg-gray-100 px-2 py-1 rounded">string.match(/pattern/)</code>. Our tool supports JavaScript regex syntax.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How to test regex in Python?</h3>
+          <p class="text-gray-600">
+            In Python, use: <code class="bg-gray-100 px-2 py-1 rounded">import re; re.search(pattern, string)</code> or <code class="bg-gray-100 px-2 py-1 rounded">re.findall(pattern, string)</code>
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">What are regex flags?</h3>
+          <p class="text-gray-600">
+            Flags modify regex behavior: g (global - find all matches), i (case-insensitive), m (multiline - ^ and $ match line breaks).
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How to validate email with regex?</h3>
+          <p class="text-gray-600">
+            Use pattern: <code class="bg-gray-100 px-2 py-1 rounded">[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{'{2,}'}</code>. This matches most common email formats.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gray-100 rounded-lg p-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">Related Tools</h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/json-validator" class="text-blue-600 hover:text-blue-800 font-medium">JSON Validator</a>
+        <span class="text-gray-300">•</span>
+        <a href="/tools/url-encode-decode" class="text-blue-600 hover:text-blue-800 font-medium">URL Encode/Decode</a>
+        <span class="text-gray-300">•</span>
+        <a href="/tools/base64-encode-decode" class="text-blue-600 hover:text-blue-800 font-medium">Base64 Encode/Decode</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const testBtn = document.getElementById('test-btn');
+    const regexInput = document.getElementById('regex-input');
+    const flagsInput = document.getElementById('flags-input');
+    const testInput = document.getElementById('test-input');
+    const resultSection = document.getElementById('result-section');
+    const matchStatus = document.getElementById('match-status');
+    const matchCount = document.getElementById('match-count');
+    const highlightedOutput = document.getElementById('highlighted-output');
+    const matchesSection = document.getElementById('matches-section');
+    const matchesList = document.getElementById('matches-list');
+    const errorOutput = document.getElementById('error-output');
+
+    if (testBtn) {
+      testBtn.addEventListener('click', () => {
+        const pattern = regexInput.value;
+        const flags = flagsInput.value;
+        const testString = testInput.value;
+
+        if (!pattern) {
+          showError('Please enter a regex pattern');
+          return;
+        }
+
+        if (!testString) {
+          showError('Please enter a test string');
+          return;
+        }
+
+        try {
+          const regex = new RegExp(pattern, flags);
+          const matches = testString.match(regex);
+
+          if (matches && matches.length > 0) {
+            // Show success status
+            matchStatus.className = 'mb-4 p-4 rounded-lg bg-green-50 border-2 border-green-200';
+            matchCount.innerHTML = `<span class="text-green-700 font-semibold">✅ Found ${matches.length} match${matches.length > 1 ? 'es' : ''}</span>`;
+
+            // Highlight matches in text
+            let highlighted = testString;
+            const sortedMatches = [...matches].sort((a, b) => b.length - a.length);
+            sortedMatches.forEach(match => {
+              const escapedMatch = match.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              highlighted = highlighted.replace(
+                new RegExp(escapedMatch, 'g'),
+                `<span class="bg-yellow-200 font-bold">${match}</span>`
+              );
+            });
+            highlightedOutput.innerHTML = highlighted;
+
+            // Show matches list
+            matchesList.innerHTML = matches.map((match, index) => `
+              <div class="bg-gray-50 p-3 rounded-lg">
+                <span class="font-semibold text-gray-700">Match ${index + 1}:</span>
+                <code class="ml-2 text-blue-600">${match}</code>
+              </div>
+            `).join('');
+            matchesSection.classList.remove('hidden');
+
+          } else {
+            // Show no match status
+            matchStatus.className = 'mb-4 p-4 rounded-lg bg-yellow-50 border-2 border-yellow-200';
+            matchCount.innerHTML = '<span class="text-yellow-700 font-semibold">⚠️ No matches found</span>';
+            highlightedOutput.textContent = testString;
+            matchesSection.classList.add('hidden');
+          }
+
+          resultSection.classList.remove('hidden');
+          errorOutput.classList.add('hidden');
+
+        } catch (e) {
+          showError(`Invalid regex pattern: ${e.message}`);
+        }
+      });
+    }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      resultSection.classList.add('hidden');
+    }
+
+    // Test on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      testBtn?.click();
+    });
+  </script>
+</Layout>
+

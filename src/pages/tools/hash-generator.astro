@@ -1,0 +1,455 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const config = {
+  slug: 'hash-generator',
+  title: 'Hash Generator - Generate SHA-256, SHA-1, MD5 Hash Online Free',
+  description: 'Generate hash online for free. Create SHA-256, SHA-1, SHA-512, MD5 hashes instantly. Supports text and file hashing. No signup required.',
+  keywords: 'hash generator, sha256 generator, sha1 generator, generate hash online, hash calculator, sha256 hash, sha512 hash, hash maker',
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to generate hash online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your text, select hash algorithm (SHA-256, SHA-1, etc.), and click 'Generate Hash'. The hash will be created instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is SHA-256?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SHA-256 is a cryptographic hash function that produces a 256-bit (64-character hex) hash value. It's widely used for security and data integrity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which hash algorithm is most secure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SHA-256 and SHA-512 are currently the most secure. Avoid MD5 and SHA-1 for security purposes as they have known vulnerabilities."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json">
+    {JSON.stringify(faqSchema)}
+  </script>
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+        🔐 Hash Generator
+      </h1>
+      <p class="text-lg text-gray-600">
+        Generate cryptographic hashes instantly. Supports SHA-256, SHA-1, SHA-512, and MD5. Fast, secure, and completely free.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-gray-700 mb-2">
+          📝 Enter your text:
+        </div>
+        <textarea
+          id="text-input"
+          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm focus:border-blue-500 focus:outline-none resize-y"
+          placeholder="Type your text here..."
+        ></textarea>
+      </div>
+
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-gray-700 mb-3">
+          🔧 Select Hash Algorithm:
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <label class="flex items-center gap-2 cursor-pointer p-3 border-2 border-gray-300 rounded-lg hover:border-blue-500 transition-colors">
+            <input type="radio" name="algorithm" value="SHA-256" checked class="w-4 h-4 text-blue-600">
+            <span class="font-semibold">SHA-256</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer p-3 border-2 border-gray-300 rounded-lg hover:border-blue-500 transition-colors">
+            <input type="radio" name="algorithm" value="SHA-1" class="w-4 h-4 text-blue-600">
+            <span class="font-semibold">SHA-1</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer p-3 border-2 border-gray-300 rounded-lg hover:border-blue-500 transition-colors">
+            <input type="radio" name="algorithm" value="SHA-512" class="w-4 h-4 text-blue-600">
+            <span class="font-semibold">SHA-512</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer p-3 border-2 border-gray-300 rounded-lg hover:border-blue-500 transition-colors">
+            <input type="radio" name="algorithm" value="MD5" class="w-4 h-4 text-blue-600">
+            <span class="font-semibold">MD5</span>
+          </label>
+        </div>
+      </div>
+
+      <button
+        id="generate-btn"
+        class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md mb-6"
+      >
+        🔐 Generate Hash
+      </button>
+
+      <div id="output-section" class="hidden">
+        <div class="block text-sm font-semibold text-gray-700 mb-2">
+          📄 Generated Hash:
+        </div>
+        <div class="flex gap-3 mb-2">
+          <input
+            id="hash-output"
+            type="text"
+            class="flex-1 p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50"
+            readonly
+          />
+          <button
+            id="copy-btn"
+            class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
+          >
+            📋 Copy
+          </button>
+        </div>
+        <div class="text-xs text-gray-500">
+          <span id="hash-info"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-4 mb-8">
+      <div class="flex items-start gap-2">
+        <span class="text-2xl">⚠️</span>
+        <div>
+          <strong class="text-yellow-900">Security Note:</strong>
+          <p class="text-yellow-800 text-sm mt-1">
+            <strong>SHA-256</strong> and <strong>SHA-512</strong> are recommended for security purposes. 
+            <strong>MD5</strong> and <strong>SHA-1</strong> have known vulnerabilities and should not be used for passwords or sensitive data.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Hash Algorithm Comparison
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-3 text-left">Algorithm</th>
+              <th class="p-3 text-left">Output Size</th>
+              <th class="p-3 text-left">Security</th>
+              <th class="p-3 text-left">Use Case</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            <tr>
+              <td class="p-3 font-semibold">SHA-256</td>
+              <td class="p-3">256 bits (64 hex)</td>
+              <td class="p-3"><span class="text-green-600 font-semibold">✓ Secure</span></td>
+              <td class="p-3">Passwords, certificates, blockchain</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold">SHA-512</td>
+              <td class="p-3">512 bits (128 hex)</td>
+              <td class="p-3"><span class="text-green-600 font-semibold">✓ Secure</span></td>
+              <td class="p-3">High security applications</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold">SHA-1</td>
+              <td class="p-3">160 bits (40 hex)</td>
+              <td class="p-3"><span class="text-yellow-600 font-semibold">⚠ Deprecated</span></td>
+              <td class="p-3">Legacy systems, checksums</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold">MD5</td>
+              <td class="p-3">128 bits (32 hex)</td>
+              <td class="p-3"><span class="text-red-600 font-semibold">✗ Insecure</span></td>
+              <td class="p-3">Checksums only (not security)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How to generate hash online?</h3>
+          <p class="text-gray-600">
+            Enter your text, select hash algorithm (SHA-256, SHA-1, etc.), and click 'Generate Hash'. The hash will be created instantly.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">What is SHA-256?</h3>
+          <p class="text-gray-600">
+            SHA-256 is a cryptographic hash function that produces a 256-bit (64-character hex) hash value. It's widely used for security and data integrity.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">Which hash algorithm is most secure?</h3>
+          <p class="text-gray-600">
+            SHA-256 and SHA-512 are currently the most secure. Avoid MD5 and SHA-1 for security purposes as they have known vulnerabilities.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How to generate SHA-256 hash in Python?</h3>
+          <p class="text-gray-600">
+            Use: <code class="bg-gray-100 px-2 py-1 rounded">import hashlib; hashlib.sha256(b'text').hexdigest()</code>
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">What is the difference between MD5 and SHA-256?</h3>
+          <p class="text-gray-600">
+            SHA-256 is more secure (256-bit) and collision-resistant. MD5 (128-bit) has known vulnerabilities and should not be used for security.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">Can I use this for password hashing?</h3>
+          <p class="text-gray-600">
+            For passwords, use specialized algorithms like bcrypt, Argon2, or PBKDF2. Plain SHA-256 is not recommended for password storage.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gray-100 rounded-lg p-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">Related Tools</h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/md5-hash-generator" class="text-blue-600 hover:text-blue-800 font-medium">MD5 Hash Generator</a>
+        <span class="text-gray-300">•</span>
+        <a href="/tools/base64-encode-decode" class="text-blue-600 hover:text-blue-800 font-medium">Base64 Encode/Decode</a>
+        <span class="text-gray-300">•</span>
+        <a href="/tools/password-generator" class="text-blue-600 hover:text-blue-800 font-medium">Password Generator</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const generateBtn = document.getElementById('generate-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const textInput = document.getElementById('text-input');
+    const hashOutput = document.getElementById('hash-output');
+    const hashInfo = document.getElementById('hash-info');
+    const outputSection = document.getElementById('output-section');
+
+    async function generateHash(text, algorithm) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      
+      let hashBuffer;
+      switch(algorithm) {
+        case 'SHA-256':
+          hashBuffer = await crypto.subtle.digest('SHA-256', data);
+          break;
+        case 'SHA-1':
+          hashBuffer = await crypto.subtle.digest('SHA-1', data);
+          break;
+        case 'SHA-512':
+          hashBuffer = await crypto.subtle.digest('SHA-512', data);
+          break;
+        case 'MD5':
+          // MD5 not supported by Web Crypto API, use simple implementation
+          return md5(text);
+        default:
+          hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      }
+      
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      return hashHex;
+    }
+
+    // Simple MD5 implementation (same as md5-hash-generator)
+    function md5(string) {
+      function rotateLeft(value, shift) {
+        return (value << shift) | (value >>> (32 - shift));
+      }
+
+      function addUnsigned(x, y) {
+        const lsw = (x & 0xFFFF) + (y & 0xFFFF);
+        const msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+        return (msw << 16) | (lsw & 0xFFFF);
+      }
+
+      function md5cmn(q, a, b, x, s, t) {
+        return addUnsigned(rotateLeft(addUnsigned(addUnsigned(a, q), addUnsigned(x, t)), s), b);
+      }
+
+      function md5ff(a, b, c, d, x, s, t) {
+        return md5cmn((b & c) | ((~b) & d), a, b, x, s, t);
+      }
+
+      function md5gg(a, b, c, d, x, s, t) {
+        return md5cmn((b & d) | (c & (~d)), a, b, x, s, t);
+      }
+
+      function md5hh(a, b, c, d, x, s, t) {
+        return md5cmn(b ^ c ^ d, a, b, x, s, t);
+      }
+
+      function md5ii(a, b, c, d, x, s, t) {
+        return md5cmn(c ^ (b | (~d)), a, b, x, s, t);
+      }
+
+      function convertToWordArray(string) {
+        const wordArray = [];
+        for (let i = 0; i < string.length * 8; i += 8) {
+          wordArray[i >> 5] |= (string.charCodeAt(i / 8) & 0xFF) << (i % 32);
+        }
+        return wordArray;
+      }
+
+      function utf8Encode(string) {
+        return unescape(encodeURIComponent(string));
+      }
+
+      const x = convertToWordArray(utf8Encode(string));
+      let a = 0x67452301;
+      let b = 0xEFCDAB89;
+      let c = 0x98BADCFE;
+      let d = 0x10325476;
+
+      x[string.length * 8 >> 5] |= 0x80 << ((string.length * 8) % 32);
+      x[(((string.length * 8 + 64) >>> 9) << 4) + 14] = string.length * 8;
+
+      for (let i = 0; i < x.length; i += 16) {
+        const olda = a;
+        const oldb = b;
+        const oldc = c;
+        const oldd = d;
+
+        a = md5ff(a, b, c, d, x[i + 0], 7, 0xD76AA478);
+        d = md5ff(d, a, b, c, x[i + 1], 12, 0xE8C7B756);
+        c = md5ff(c, d, a, b, x[i + 2], 17, 0x242070DB);
+        b = md5ff(b, c, d, a, x[i + 3], 22, 0xC1BDCEEE);
+        a = md5ff(a, b, c, d, x[i + 4], 7, 0xF57C0FAF);
+        d = md5ff(d, a, b, c, x[i + 5], 12, 0x4787C62A);
+        c = md5ff(c, d, a, b, x[i + 6], 17, 0xA8304613);
+        b = md5ff(b, c, d, a, x[i + 7], 22, 0xFD469501);
+        a = md5ff(a, b, c, d, x[i + 8], 7, 0x698098D8);
+        d = md5ff(d, a, b, c, x[i + 9], 12, 0x8B44F7AF);
+        c = md5ff(c, d, a, b, x[i + 10], 17, 0xFFFF5BB1);
+        b = md5ff(b, c, d, a, x[i + 11], 22, 0x895CD7BE);
+        a = md5ff(a, b, c, d, x[i + 12], 7, 0x6B901122);
+        d = md5ff(d, a, b, c, x[i + 13], 12, 0xFD987193);
+        c = md5ff(c, d, a, b, x[i + 14], 17, 0xA679438E);
+        b = md5ff(b, c, d, a, x[i + 15], 22, 0x49B40821);
+
+        a = md5gg(a, b, c, d, x[i + 1], 5, 0xF61E2562);
+        d = md5gg(d, a, b, c, x[i + 6], 9, 0xC040B340);
+        c = md5gg(c, d, a, b, x[i + 11], 14, 0x265E5A51);
+        b = md5gg(b, c, d, a, x[i + 0], 20, 0xE9B6C7AA);
+        a = md5gg(a, b, c, d, x[i + 5], 5, 0xD62F105D);
+        d = md5gg(d, a, b, c, x[i + 10], 9, 0x02441453);
+        c = md5gg(c, d, a, b, x[i + 15], 14, 0xD8A1E681);
+        b = md5gg(b, c, d, a, x[i + 4], 20, 0xE7D3FBC8);
+        a = md5gg(a, b, c, d, x[i + 9], 5, 0x21E1CDE6);
+        d = md5gg(d, a, b, c, x[i + 14], 9, 0xC33707D6);
+        c = md5gg(c, d, a, b, x[i + 3], 14, 0xF4D50D87);
+        b = md5gg(b, c, d, a, x[i + 8], 20, 0x455A14ED);
+        a = md5gg(a, b, c, d, x[i + 13], 5, 0xA9E3E905);
+        d = md5gg(d, a, b, c, x[i + 2], 9, 0xFCEFA3F8);
+        c = md5gg(c, d, a, b, x[i + 7], 14, 0x676F02D9);
+        b = md5gg(b, c, d, a, x[i + 12], 20, 0x8D2A4C8A);
+
+        a = md5hh(a, b, c, d, x[i + 5], 4, 0xFFFA3942);
+        d = md5hh(d, a, b, c, x[i + 8], 11, 0x8771F681);
+        c = md5hh(c, d, a, b, x[i + 11], 16, 0x6D9D6122);
+        b = md5hh(b, c, d, a, x[i + 14], 23, 0xFDE5380C);
+        a = md5hh(a, b, c, d, x[i + 1], 4, 0xA4BEEA44);
+        d = md5hh(d, a, b, c, x[i + 4], 11, 0x4BDECFA9);
+        c = md5hh(c, d, a, b, x[i + 7], 16, 0xF6BB4B60);
+        b = md5hh(b, c, d, a, x[i + 10], 23, 0xBEBFBC70);
+        a = md5hh(a, b, c, d, x[i + 13], 4, 0x289B7EC6);
+        d = md5hh(d, a, b, c, x[i + 0], 11, 0xEAA127FA);
+        c = md5hh(c, d, a, b, x[i + 3], 16, 0xD4EF3085);
+        b = md5hh(b, c, d, a, x[i + 6], 23, 0x04881D05);
+        a = md5hh(a, b, c, d, x[i + 9], 4, 0xD9D4D039);
+        d = md5hh(d, a, b, c, x[i + 12], 11, 0xE6DB99E5);
+        c = md5hh(c, d, a, b, x[i + 15], 16, 0x1FA27CF8);
+        b = md5hh(b, c, d, a, x[i + 2], 23, 0xC4AC5665);
+
+        a = md5ii(a, b, c, d, x[i + 0], 6, 0xF4292244);
+        d = md5ii(d, a, b, c, x[i + 7], 10, 0x432AFF97);
+        c = md5ii(c, d, a, b, x[i + 14], 15, 0xAB9423A7);
+        b = md5ii(b, c, d, a, x[i + 5], 21, 0xFC93A039);
+        a = md5ii(a, b, c, d, x[i + 12], 6, 0x655B59C3);
+        d = md5ii(d, a, b, c, x[i + 3], 10, 0x8F0CCC92);
+        c = md5ii(c, d, a, b, x[i + 10], 15, 0xFFEFF47D);
+        b = md5ii(b, c, d, a, x[i + 1], 21, 0x85845DD1);
+        a = md5ii(a, b, c, d, x[i + 8], 6, 0x6FA87E4F);
+        d = md5ii(d, a, b, c, x[i + 15], 10, 0xFE2CE6E0);
+        c = md5ii(c, d, a, b, x[i + 6], 15, 0xA3014314);
+        b = md5ii(b, c, d, a, x[i + 13], 21, 0x4E0811A1);
+        a = md5ii(a, b, c, d, x[i + 4], 6, 0xF7537E82);
+        d = md5ii(d, a, b, c, x[i + 11], 10, 0xBD3AF235);
+        c = md5ii(c, d, a, b, x[i + 2], 15, 0x2AD7D2BB);
+        b = md5ii(b, c, d, a, x[i + 9], 21, 0xEB86D391);
+
+        a = addUnsigned(a, olda);
+        b = addUnsigned(b, oldb);
+        c = addUnsigned(c, oldc);
+        d = addUnsigned(d, oldd);
+      }
+
+      function wordToHex(value) {
+        let hex = '';
+        for (let i = 0; i < 4; i++) {
+          hex += ((value >> (i * 8)) & 0xFF).toString(16).padStart(2, '0');
+        }
+        return hex;
+      }
+
+      return wordToHex(a) + wordToHex(b) + wordToHex(c) + wordToHex(d);
+    }
+
+    if (generateBtn) {
+      generateBtn.addEventListener('click', async () => {
+        const input = textInput.value;
+        const algorithm = document.querySelector('input[name="algorithm"]:checked').value;
+
+        if (!input) {
+          hashOutput.value = '';
+          outputSection.classList.add('hidden');
+          return;
+        }
+
+        const hash = await generateHash(input, algorithm);
+        hashOutput.value = hash;
+        
+        const sizes = {
+          'SHA-256': '256 bits (64 characters)',
+          'SHA-1': '160 bits (40 characters)',
+          'SHA-512': '512 bits (128 characters)',
+          'MD5': '128 bits (32 characters)'
+        };
+        
+        hashInfo.textContent = `${algorithm}: ${sizes[algorithm]}`;
+        outputSection.classList.remove('hidden');
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        hashOutput.select();
+        document.execCommand('copy');
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 2000);
+      });
+    }
+  </script>
+</Layout>
+

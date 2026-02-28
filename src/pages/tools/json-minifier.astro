@@ -1,0 +1,380 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const config = {
+  slug: 'json-minifier',
+  title: 'JSON Minifier - Minify JSON Online Free',
+  description: 'Minify JSON online for free. Compress JSON by removing whitespace and line breaks instantly. Reduce file size for production. No signup required.',
+  keywords: 'json minifier, minify json, json compressor, compress json online, json minify online, remove whitespace json, json optimizer',
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to minify JSON online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your JSON into the input box and click 'Minify JSON'. The tool will remove all unnecessary whitespace and line breaks instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is JSON minification?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSON minification removes whitespace, line breaks, and indentation from JSON to reduce file size. It's commonly used for production deployments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does minifying JSON affect functionality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No! Minified JSON is functionally identical to formatted JSON. It just removes unnecessary whitespace to reduce file size."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json">
+    {JSON.stringify(faqSchema)}
+  </script>
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+        🗜️ JSON Minifier
+      </h1>
+      <p class="text-lg text-gray-600">
+        Minify and compress JSON instantly. Remove whitespace and reduce file size. Fast, secure, and completely free.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-gray-700 mb-2">
+          📝 Paste your JSON here:
+        </div>
+        <textarea
+          id="json-input"
+          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm focus:border-blue-500 focus:outline-none resize-y"
+          placeholder='{"name":"John","age":30,"city":"New York"}'
+        ></textarea>
+        <p class="text-xs text-gray-500 mt-1">
+          💡 Tip: Works with any valid JSON format
+        </p>
+      </div>
+
+      <div class="flex gap-3 mb-6">
+        <button
+          id="minify-btn"
+          class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md"
+        >
+          🗜️ Minify JSON
+        </button>
+        <button
+          id="beautify-btn"
+          class="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors shadow-md"
+        >
+          ✨ Beautify JSON
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <div>
+        <div class="block text-sm font-semibold text-gray-700 mb-2">
+          📄 Output:
+        </div>
+        <textarea
+          id="json-output"
+          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50 resize-y"
+          readonly
+          placeholder="Your minified JSON will appear here..."
+        ></textarea>
+      </div>
+
+      <div id="stats-output" class="hidden mt-4 p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+          <div>
+            <div class="text-2xl font-bold text-blue-600" id="original-size">0</div>
+            <div class="text-xs text-gray-600">Original Size</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-blue-600" id="minified-size">0</div>
+            <div class="text-xs text-gray-600">Minified Size</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-green-600" id="saved-size">0</div>
+            <div class="text-xs text-gray-600">Saved</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-green-600" id="reduction-percent">0%</div>
+            <div class="text-xs text-gray-600">Reduction</div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="copy-btn"
+        class="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors shadow-md hidden"
+      >
+        📋 Copy to Clipboard
+      </button>
+
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700"></div>
+    </div>
+
+    <div class="bg-blue-50 rounded-lg p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        How to Use JSON Minifier?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-gray-700">
+        <li><strong>Paste your JSON</strong> into the input box above</li>
+        <li><strong>Click "Minify JSON"</strong> to compress</li>
+        <li><strong>Copy the minified output</strong> and use in your project</li>
+        <li><strong>Save bandwidth</strong> and improve load times</li>
+      </ol>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Example: JSON Minification
+      </h2>
+      
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-2">Before (Formatted JSON - 156 bytes):</h3>
+          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>{`{
+  "name": "John",
+  "age": 30,
+  "city": "New York",
+  "hobbies": [
+    "reading",
+    "coding"
+  ]
+}`}</code></pre>
+        </div>
+
+        <div class="text-center text-gray-400 text-2xl">↓</div>
+
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-2">After (Minified JSON - 73 bytes, 53% smaller):</h3>
+          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>{`{"name":"John","age":30,"city":"New York","hobbies":["reading","coding"]}`}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Benefits of JSON Minification
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-green-50 p-4 rounded-lg">
+          <div class="font-semibold text-green-900 mb-2">⚡ Faster Load Times</div>
+          <div class="text-sm text-gray-700">Smaller files load faster, improving user experience</div>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg">
+          <div class="font-semibold text-green-900 mb-2">💰 Reduced Bandwidth</div>
+          <div class="text-sm text-gray-700">Save on data transfer costs and CDN usage</div>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg">
+          <div class="font-semibold text-green-900 mb-2">📦 Smaller File Size</div>
+          <div class="text-sm text-gray-700">Typically 30-60% size reduction</div>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg">
+          <div class="font-semibold text-green-900 mb-2">🚀 Better Performance</div>
+          <div class="text-sm text-gray-700">Less data to parse and process</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How to minify JSON online?</h3>
+          <p class="text-gray-600">
+            Paste your JSON into the input box and click 'Minify JSON'. The tool will remove all unnecessary whitespace and line breaks instantly.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">What is JSON minification?</h3>
+          <p class="text-gray-600">
+            JSON minification removes whitespace, line breaks, and indentation from JSON to reduce file size. It's commonly used for production deployments.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">Does minifying JSON affect functionality?</h3>
+          <p class="text-gray-600">
+            No! Minified JSON is functionally identical to formatted JSON. It just removes unnecessary whitespace to reduce file size.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How much can I reduce JSON file size?</h3>
+          <p class="text-gray-600">
+            Typically 30-60% reduction depending on formatting. Heavily indented JSON can see even greater reductions.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">How to minify JSON in JavaScript?</h3>
+          <p class="text-gray-600">
+            Use: <code class="bg-gray-100 px-2 py-1 rounded">JSON.stringify(obj)</code> without the space parameter. This creates minified JSON.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1">Should I minify JSON for production?</h3>
+          <p class="text-gray-600">
+            Yes! Minifying JSON reduces bandwidth usage and improves load times. Use formatted JSON for development and minified for production.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gray-100 rounded-lg p-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">Related Tools</h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/json-beautifier" class="text-blue-600 hover:text-blue-800 font-medium">JSON Beautifier</a>
+        <span class="text-gray-300">•</span>
+        <a href="/tools/json-validator" class="text-blue-600 hover:text-blue-800 font-medium">JSON Validator</a>
+        <span class="text-gray-300">•</span>
+        <a href="/tools/json-to-csv" class="text-blue-600 hover:text-blue-800 font-medium">JSON to CSV</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const minifyBtn = document.getElementById('minify-btn');
+    const beautifyBtn = document.getElementById('beautify-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const jsonInput = document.getElementById('json-input');
+    const jsonOutput = document.getElementById('json-output');
+    const statsOutput = document.getElementById('stats-output');
+    const errorOutput = document.getElementById('error-output');
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function updateStats(originalSize, minifiedSize) {
+      const saved = originalSize - minifiedSize;
+      const reduction = originalSize > 0 ? ((saved / originalSize) * 100).toFixed(1) : 0;
+
+      document.getElementById('original-size').textContent = formatBytes(originalSize);
+      document.getElementById('minified-size').textContent = formatBytes(minifiedSize);
+      document.getElementById('saved-size').textContent = formatBytes(saved);
+      document.getElementById('reduction-percent').textContent = reduction + '%';
+
+      statsOutput.classList.remove('hidden');
+    }
+
+    if (minifyBtn) {
+      minifyBtn.addEventListener('click', () => {
+        const input = jsonInput.value.trim();
+        
+        if (!input) {
+          showError('Please paste JSON first');
+          return;
+        }
+
+        try {
+          const parsed = JSON.parse(input);
+          const minified = JSON.stringify(parsed);
+          
+          jsonOutput.value = minified;
+          
+          const originalSize = new Blob([input]).size;
+          const minifiedSize = new Blob([minified]).size;
+          updateStats(originalSize, minifiedSize);
+
+          if (copyBtn) {
+            copyBtn.classList.remove('hidden');
+          }
+          errorOutput.classList.add('hidden');
+
+        } catch (e) {
+          showError(`Invalid JSON: ${e.message}\n\nPlease check your JSON syntax.`);
+        }
+      });
+    }
+
+    if (beautifyBtn) {
+      beautifyBtn.addEventListener('click', () => {
+        const input = jsonInput.value.trim();
+        
+        if (!input) {
+          showError('Please paste JSON first');
+          return;
+        }
+
+        try {
+          const parsed = JSON.parse(input);
+          const beautified = JSON.stringify(parsed, null, 2);
+          
+          jsonOutput.value = beautified;
+          
+          const originalSize = new Blob([input]).size;
+          const beautifiedSize = new Blob([beautified]).size;
+          updateStats(originalSize, beautifiedSize);
+
+          if (copyBtn) {
+            copyBtn.classList.remove('hidden');
+          }
+          errorOutput.classList.add('hidden');
+
+        } catch (e) {
+          showError(`Invalid JSON: ${e.message}\n\nPlease check your JSON syntax.`);
+        }
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        jsonOutput.select();
+        document.execCommand('copy');
+        
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 2000);
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        jsonInput.value = '';
+        jsonOutput.value = '';
+        if (copyBtn) {
+          copyBtn.classList.add('hidden');
+        }
+        statsOutput.classList.add('hidden');
+        errorOutput.classList.add('hidden');
+      });
+    }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      jsonOutput.value = '';
+      statsOutput.classList.add('hidden');
+      if (copyBtn) {
+        copyBtn.classList.add('hidden');
+      }
+    }
+  </script>
+</Layout>
+

@@ -79,24 +79,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tool-site-liart.vercel.app/tools/password-generator</loc>
-    <lastmod>2026-02-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tool-site-liart.vercel.app/tools/qr-code-generator</loc>
-    <lastmod>2026-02-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tool-site-liart.vercel.app/tools/lorem-ipsum-generator</loc>
-    <lastmod>2026-02-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://tool-site-liart.vercel.app/tools/_csv-to-json</loc>
     <lastmod>2026-02-01</lastmod>
     <changefreq>weekly</changefreq>
