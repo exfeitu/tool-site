@@ -1,0 +1,332 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'html-escape',
+  title: 'HTML Escape/Unescape - Free Online HTML Encoder Decoder',
+  description: 'Escape and unescape HTML entities online for free. Convert HTML special characters to safe entities or decode them instantly. Prevents XSS in your code. No signup required.',
+  keywords: 'html escape, html unescape, html entity encoder, html entity decoder, escape html online, html encode, html decode, html special characters, xss escape',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to escape HTML online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your HTML or text into the input box and click 'Escape HTML'. Special characters like <, >, &, and quotes will be converted to safe HTML entities (e.g., < becomes &lt;)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to unescape HTML entities online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your HTML entity string into the input box and click 'Unescape HTML'. Entities like &lt; and &amp; will be converted back to their readable characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is HTML escaping?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HTML escaping replaces special characters (&, <, >, quotes) with their HTML entities so they display as plain text instead of being parsed as markup. This prevents XSS attacks and code injection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which characters are escaped in HTML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The five essential characters are: & becomes &amp;, < becomes &lt;, > becomes &gt;, double quote becomes &quot;, and single quote becomes &#39;."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is HTML escaping important for security?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Escaping user input before inserting it into HTML prevents cross-site scripting (XSS) attacks, where malicious scripts could otherwise execute in the browser."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        💻 HTML Escape/Unescape
+      </h1>
+      <p class="text-lg text-slate-600">
+        Escape HTML special characters to entities or unescape them back instantly. Safe, secure, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your HTML or text:
+        </div>
+        <textarea
+          id="html-input"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder='<div class="box">Hello & welcome</div>'
+        ></textarea>
+        <p class="text-xs text-slate-500 mt-1">
+          💡 Tip: Escaping user input prevents XSS attacks in your web apps
+        </p>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="escape-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🔒 Escape HTML
+        </button>
+        <button
+          id="unescape-btn"
+          class="bg-violet-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-violet-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🔓 Unescape HTML
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 Output:
+        </div>
+        <textarea
+          id="html-output"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Your result will appear here..."
+        ></textarea>
+      </div>
+
+      <!-- 复制按钮 -->
+      <button
+        id="copy-btn"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+      >
+        📋 Copy to Clipboard
+      </button>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use HTML Escaper?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>To Escape:</strong> Paste your HTML or text and click "Escape HTML"</li>
+        <li><strong>To Unescape:</strong> Paste entity-encoded string and click "Unescape HTML"</li>
+        <li><strong>Copy the result</strong> and use in your code</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: HTML Escaping
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Input (Raw HTML):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&lt;div class="box"&gt;Hello &amp; welcome&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="text-center text-slate-400 text-2xl">↓</div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Output (Escaped Entities):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&lt;div class=&quot;box&quot;&gt;Hello &amp; welcome&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to escape HTML online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your HTML or text into the input box and click 'Escape HTML'. Special characters like &lt;, &gt;, &amp;, and quotes will be converted to safe HTML entities.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to unescape HTML entities online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your HTML entity string into the input box and click 'Unescape HTML'. Entities like &lt; and &amp; will be converted back to their readable characters.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            What is HTML escaping?
+          </h3>
+          <p class="text-slate-600">
+            HTML escaping replaces special characters (&amp;, &lt;, &gt;, quotes) with their HTML entities so they display as plain text instead of being parsed as markup.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Which characters are escaped in HTML?
+          </h3>
+          <p class="text-slate-600">
+            The five essential characters are: &amp; becomes &amp;amp;, &lt; becomes &amp;lt;, &gt; becomes &amp;gt;, double quote becomes &amp;quot;, and single quote becomes &amp;#39;.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to escape HTML in JavaScript?
+          </h3>
+          <p class="text-slate-600">
+            In JavaScript, create a text node: <code class="bg-slate-100 px-2 py-1 rounded">document.createTextNode(input).textContent</code>, or use a library like lodash's <code class="bg-slate-100 px-2 py-1 rounded">_.escape()</code>.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Why is HTML escaping important for security?
+          </h3>
+          <p class="text-slate-600">
+            Escaping user input before inserting it into HTML prevents cross-site scripting (XSS) attacks, where malicious scripts could otherwise execute in the browser.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/base64-encode-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">Base64 Encode/Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/url-encode-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">URL Encode/Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // HTML Escape/Unescape 逻辑
+    const escapeBtn = document.getElementById('escape-btn');
+    const unescapeBtn = document.getElementById('unescape-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const htmlInput = document.getElementById('html-input');
+    const htmlOutput = document.getElementById('html-output');
+    const errorOutput = document.getElementById('error-output');
+
+    // 转义：& 必须最先处理，避免把已有实体二次转义
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 反转义：&amp; 必须最后处理，避免对 "&amp;lt;" 这类串二次解码
+    function unescapeHtml(str) {
+      return str
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#0?39;/g, "'")
+        .replace(/&amp;/g, '&');
+    }
+
+    if (escapeBtn) { escapeBtn.addEventListener('click', () => {
+      const input = htmlInput.value;
+
+      if (!input) {
+        showError('Please enter HTML or text to escape');
+        return;
+      }
+
+      htmlOutput.value = escapeHtml(input);
+      if (copyBtn) { copyBtn.classList.remove('hidden'); }
+      errorOutput.classList.add('hidden');
+    });
+
+    if (unescapeBtn) { unescapeBtn.addEventListener('click', () => {
+      const input = htmlInput.value.trim();
+
+      if (!input) {
+        showError('Please enter HTML entities to unescape');
+        return;
+      }
+
+      htmlOutput.value = unescapeHtml(input);
+      if (copyBtn) { copyBtn.classList.remove('hidden'); }
+      errorOutput.classList.add('hidden');
+    });
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      htmlOutput.select();
+      document.execCommand('copy');
+
+      // Visual feedback
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => {
+        copyBtn.textContent = originalText;
+      }, 2000);
+    });
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      htmlInput.value = '';
+      htmlOutput.value = '';
+      if (copyBtn) { copyBtn.classList.add('hidden'); }
+      errorOutput.classList.add('hidden');
+    });
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      htmlOutput.value = '';
+      if (copyBtn) { copyBtn.classList.add('hidden'); }
+    }
+  </script>
+</Layout>

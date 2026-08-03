@@ -41,30 +41,28 @@ const faqSchema = {
 ---
 
 <Layout title={config.title} description={config.description} keywords={config.keywords}>
-  <script type="application/ld+json">
-    {JSON.stringify(faqSchema)}
-  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="max-w-4xl mx-auto px-4">
     <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
         📱 QR Code Generator
       </h1>
-      <p class="text-lg text-gray-600">
+      <p class="text-lg text-slate-600">
         Generate QR codes instantly. Create QR codes for URLs, text, and more. Fast, free, and easy to use.
       </p>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
       <div class="mb-6">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           📝 Enter text or URL:
         </div>
         <textarea
           id="qr-input"
-          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm focus:border-blue-500 focus:outline-none resize-y"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
           placeholder="https://example.com or any text..."
         ></textarea>
-        <p class="text-xs text-gray-500 mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           💡 Tip: Works with URLs, text, phone numbers, WiFi credentials, and more
         </p>
       </div>
@@ -72,41 +70,41 @@ const faqSchema = {
       <div class="flex gap-3 mb-6">
         <button
           id="generate-btn"
-          class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
         >
           📱 Generate QR Code
         </button>
         <button
           id="clear-btn"
-          class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
         >
           🗑️ Clear
         </button>
       </div>
 
       <div id="qr-output" class="hidden">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           📄 Your QR Code:
         </div>
-        <div class="flex justify-center p-8 bg-gray-50 rounded-lg border-2 border-gray-300">
+        <div class="flex justify-center p-8 bg-slate-50 rounded-xl border-2 border-slate-200">
           <canvas id="qr-canvas"></canvas>
         </div>
         <button
           id="download-btn"
-          class="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors shadow-md"
+          class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm shadow-md"
         >
           ⬇️ Download QR Code
         </button>
       </div>
 
-      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700"></div>
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
     </div>
 
-    <div class="bg-blue-50 rounded-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         How to Use QR Code Generator?
       </h2>
-      <ol class="list-decimal list-inside space-y-2 text-gray-700">
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
         <li><strong>Enter your text or URL</strong> in the input box</li>
         <li><strong>Click "Generate QR Code"</strong> to create the QR code</li>
         <li><strong>Download the QR code</strong> as PNG image</li>
@@ -114,76 +112,76 @@ const faqSchema = {
       </ol>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         QR Code Use Cases
       </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
-        <div class="bg-gray-50 p-4 rounded-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-700">
+        <div class="bg-slate-50 p-4 rounded-xl">
           <div class="font-semibold mb-2">🌐 Website URLs</div>
           <div class="text-sm">Share your website or landing page</div>
         </div>
-        <div class="bg-gray-50 p-4 rounded-lg">
+        <div class="bg-slate-50 p-4 rounded-xl">
           <div class="font-semibold mb-2">📱 Contact Info</div>
           <div class="text-sm">vCard format for easy contact saving</div>
         </div>
-        <div class="bg-gray-50 p-4 rounded-lg">
+        <div class="bg-slate-50 p-4 rounded-xl">
           <div class="font-semibold mb-2">📶 WiFi Credentials</div>
           <div class="text-sm">Share WiFi password easily</div>
         </div>
-        <div class="bg-gray-50 p-4 rounded-lg">
+        <div class="bg-slate-50 p-4 rounded-xl">
           <div class="font-semibold mb-2">📄 Plain Text</div>
           <div class="text-sm">Any text message or information</div>
         </div>
       </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         Frequently Asked Questions
       </h2>
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">How to generate QR code online?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">How to generate QR code online?</h3>
+          <p class="text-slate-600">
             Enter your text or URL and click 'Generate QR Code'. The QR code will be created instantly and you can download it as an image.
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">What is a QR code?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">What is a QR code?</h3>
+          <p class="text-slate-600">
             QR code (Quick Response code) is a 2D barcode that can store URLs, text, contact info, and more. It can be scanned by smartphones.
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">How to scan QR code?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">How to scan QR code?</h3>
+          <p class="text-slate-600">
             Most smartphones have built-in QR code scanners in the camera app. Just point your camera at the QR code and tap the notification.
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">Can I generate QR code for free?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">Can I generate QR code for free?</h3>
+          <p class="text-slate-600">
             Yes! This tool is 100% free with no signup required. Generate unlimited QR codes and download them in high quality.
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">What size should my QR code be?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">What size should my QR code be?</h3>
+          <p class="text-slate-600">
             For print: minimum 2x2 cm (0.8x0.8 inches). For digital: 200x200 pixels minimum. Our generator creates high-quality QR codes suitable for both.
           </p>
         </div>
       </div>
     </div>
 
-    <div class="bg-gray-100 rounded-lg p-6">
-      <h2 class="text-xl font-bold text-gray-900 mb-3">Related Tools</h2>
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Related Tools</h2>
       <div class="flex gap-3 flex-wrap">
-        <a href="/tools/base64-encode-decode" class="text-blue-600 hover:text-blue-800 font-medium">Base64 Encode/Decode</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/url-encode-decode" class="text-blue-600 hover:text-blue-800 font-medium">URL Encode/Decode</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/uuid-generator" class="text-blue-600 hover:text-blue-800 font-medium">UUID Generator</a>
+        <a href="/tools/base64-encode-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">Base64 Encode/Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/url-encode-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">URL Encode/Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/uuid-generator" class="text-indigo-600 hover:text-indigo-800 font-medium">UUID Generator</a>
       </div>
     </div>
   </div>

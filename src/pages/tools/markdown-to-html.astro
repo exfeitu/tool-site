@@ -1,0 +1,495 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'markdown-to-html',
+  title: 'Markdown to HTML - Free Online Markdown Converter',
+  description: 'Convert Markdown to HTML online for free. Paste your Markdown and instantly get clean HTML with live preview. Supports headings, lists, code blocks, links, and more. No signup required.',
+  keywords: 'markdown to html, markdown converter, md to html, convert markdown to html, markdown to html online, markdown parser, markdown editor online, markdown viewer',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to convert Markdown to HTML online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your Markdown text into the input box and click 'Convert to HTML' (or keep typing for live preview). The generated HTML code and rendered preview appear instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Markdown syntax is supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Headings (# to ######), bold, italic, inline code, fenced code blocks, unordered and ordered lists, blockquotes, links, images, horizontal rules, and paragraphs are supported."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this Markdown to HTML converter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the generated HTML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click 'Download HTML' to save the generated markup as a standalone .html file, or 'Copy to Clipboard' to paste it into your project."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my Markdown data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All conversion happens in your browser. Your Markdown never leaves your device and is never uploaded to any server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool support GFM tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The current version supports the core CommonMark subset (headings, lists, code, quotes, links). GFM tables are planned for a future update."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        📄 Markdown to HTML
+      </h1>
+      <p class="text-lg text-slate-600">
+        Convert Markdown to clean HTML instantly with live preview. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          ✍️ Enter your Markdown:
+        </div>
+        <textarea
+          id="md-input"
+          class="w-full h-[480px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={'# Hello World\n\nThis is **bold** and *italic*.\n\n- Item 1\n- Item 2\n\n```js\nconsole.log("hi");\n```'}
+        ></textarea>
+        <p class="text-xs text-slate-500 mt-1">
+          💡 Tip: Preview updates live as you type
+        </p>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="convert-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🔄 Convert to HTML
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div id="output-section" class="hidden">
+        <div class="mb-6">
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
+            📄 Generated HTML:
+          </div>
+          <textarea
+            id="html-output"
+            class="w-full h-[320px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+            readonly
+            placeholder="Generated HTML source will appear here..."
+          ></textarea>
+        </div>
+
+        <div class="mb-6">
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
+            👁️ Live Preview:
+          </div>
+          <div id="preview" class="md-preview border-2 border-slate-200 rounded-xl p-6 bg-white min-h-[120px]"></div>
+        </div>
+
+        <div class="flex gap-3">
+          <button
+            id="copy-btn"
+            class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm"
+          >
+            📋 Copy HTML
+          </button>
+          <button
+            id="download-btn"
+            class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+          >
+            ⬇️ Download HTML
+          </button>
+        </div>
+      </div>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use Markdown to HTML Converter?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your Markdown</strong> into the input box</li>
+        <li><strong>Preview updates live</strong> as you type, or click "Convert to HTML"</li>
+        <li><strong>Copy or download</strong> the generated HTML source</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: Markdown to HTML
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Input (Markdown):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code># Hello
+
+This is **bold** text and a [link](https://example.com).
+
+- Item one
+- Item two</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Output (HTML):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&lt;h1&gt;Hello&lt;/h1&gt;
+&lt;p&gt;This is &lt;strong&gt;bold&lt;/strong&gt; text and a &lt;a href="https://example.com"&gt;link&lt;/a&gt;.&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;Item one&lt;/li&gt;&lt;li&gt;Item two&lt;/li&gt;&lt;/ul&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to convert Markdown to HTML online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your Markdown text into the input box and click 'Convert to HTML'. The generated HTML code and rendered preview appear instantly.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Which Markdown syntax is supported?
+          </h3>
+          <p class="text-slate-600">
+            Headings (# to ######), bold, italic, inline code, fenced code blocks, unordered and ordered lists, blockquotes, links, images, and horizontal rules are supported.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this Markdown to HTML converter free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Can I download the generated HTML?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Click 'Download HTML' to save the generated markup as a standalone .html file, or 'Copy to Clipboard' to paste it into your project.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my Markdown data private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All conversion happens in your browser. Your Markdown never leaves your device and is never uploaded to any server.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/html-escape" class="text-indigo-600 hover:text-indigo-800 font-medium">HTML Escape/Unescape</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/lorem-ipsum-generator" class="text-indigo-600 hover:text-indigo-800 font-medium">Lorem Ipsum Generator</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+      </div>
+    </div>
+  </div>
+
+  <style is:global>
+    /* 预览区样式（作用于运行时注入的 HTML） */
+    .md-preview { line-height: 1.7; color: #334155; font-size: 0.95rem; word-break: break-word; }
+    .md-preview h1, .md-preview h2, .md-preview h3, .md-preview h4 { font-weight: 700; color: #0f172a; margin: 1em 0 0.5em; }
+    .md-preview h1 { font-size: 1.5rem; } .md-preview h2 { font-size: 1.3rem; }
+    .md-preview h3 { font-size: 1.15rem; } .md-preview h4 { font-size: 1.05rem; }
+    .md-preview p { margin: 0.5em 0; }
+    .md-preview ul, .md-preview ol { margin: 0.5em 0; padding-left: 1.5em; }
+    .md-preview ul { list-style: disc; } .md-preview ol { list-style: decimal; }
+    .md-preview li { margin: 0.25em 0; }
+    .md-preview a { color: #4f46e5; text-decoration: underline; }
+    .md-preview pre { background: #f1f5f9; border-radius: 0.75rem; padding: 1rem; overflow-x: auto; margin: 0.75em 0; font-size: 0.85rem; }
+    .md-preview code { background: #f1f5f9; border-radius: 0.35rem; padding: 0.15em 0.4em; font-size: 0.85em; font-family: ui-monospace, monospace; }
+    .md-preview pre code { background: none; padding: 0; }
+    .md-preview blockquote { border-left: 4px solid #e0e7ff; padding-left: 1rem; color: #475569; margin: 0.75em 0; }
+    .md-preview img { max-width: 100%; border-radius: 0.5rem; }
+    .md-preview hr { border: 0; border-top: 2px solid #e2e8f0; margin: 1.5em 0; }
+  </style>
+
+  <script type="module">
+    // ---- Markdown → HTML 手写轻量解析器（零依赖）----
+    const convertBtn = document.getElementById('convert-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const downloadBtn = document.getElementById('download-btn');
+    const mdInput = document.getElementById('md-input');
+    const htmlOutput = document.getElementById('html-output');
+    const outputSection = document.getElementById('output-section');
+    const previewEl = document.getElementById('preview');
+    const errorOutput = document.getElementById('error-output');
+
+    // 转义 HTML 特殊字符（先于 markdown 语法处理，防注入/防破坏结构）
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 行内语法：链接/图片/行内代码/粗体/斜体
+    function inline(text) {
+      let s = escapeHtml(text);
+      // 图片 ![alt](url)
+      s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\)/g, (m, alt, url) => `<img src="${url}" alt="${alt}" loading="lazy">`);
+      // 链接 [text](url)
+      s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\)/g, (m, text, url) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`);
+      // 行内代码 `code`
+      s = s.replace(/`([^`]+)`/g, (m, code) => `<code>${code}</code>`);
+      // 粗体 **bold**
+      s = s.replace(/\*\*([^*]+)\*\*/g, (m, t) => `<strong>${t}</strong>`);
+      // 斜体 *italic*
+      s = s.replace(/\*([^*]+)\*/g, (m, t) => `<em>${t}</em>`);
+      return s;
+    }
+
+    // 块级解析：标题/分割线/代码块/引用/列表/段落
+    function renderMarkdown(md) {
+      if (!md) return '';
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      const out = [];
+      let i = 0;
+      let inCode = false;
+      let codeBuf = [];
+      let lang = '';
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // 围栏代码块 ```lang
+        if (/^\s*```/.test(line)) {
+          if (inCode) {
+            const langCls = lang ? ` class="language-${lang}"` : '';
+            out.push(`<pre><code${langCls}>${codeBuf.join('\n')}</code></pre>`);
+            codeBuf = [];
+            lang = '';
+            inCode = false;
+          } else {
+            lang = line.replace(/^\s*```\s*/, '').trim();
+            inCode = true;
+          }
+          i++;
+          continue;
+        }
+        if (inCode) {
+          codeBuf.push(escapeHtml(line));
+          i++;
+          continue;
+        }
+
+        // 标题 # ~ ######
+        const hMatch = line.match(/^(#{1,6})\s+(.*)$/);
+        if (hMatch) {
+          const lv = hMatch[1].length;
+          out.push(`<h${lv}>${inline(hMatch[2])}</h${lv}>`);
+          i++;
+          continue;
+        }
+
+        // 水平线 --- *** ___
+        if (/^\s*([-*_])\s*(\1)\s*(\1)\s*$/.test(line)) {
+          out.push('<hr>');
+          i++;
+          continue;
+        }
+
+        // 引用块 >
+        if (line.trim().startsWith('>')) {
+          const quote = [];
+          while (i < lines.length && lines[i].trim().startsWith('>')) {
+            quote.push(lines[i].trim().replace(/^>\s?/, ''));
+            i++;
+          }
+          out.push(`<blockquote>${inline(quote.join(' '))}</blockquote>`);
+          continue;
+        }
+
+        // 无序/有序列表
+        const isUl = /^\s*[-*+]\s+/.test(line);
+        const isOl = /^\s*\d+[.)]\s+/.test(line);
+        if (isUl || isOl) {
+          const items = [];
+          while (i < lines.length) {
+            const l = lines[i];
+            const ulM = l.match(/^\s*[-*+]\s+(.*)$/);
+            const olM = l.match(/^\s*\d+[.)]\s+(.*)$/);
+            if (isUl && ulM) { items.push(`<li>${inline(ulM[1])}</li>`); i++; }
+            else if (isOl && olM) { items.push(`<li>${inline(olM[1])}</li>`); i++; }
+            else break;
+          }
+          const tag = isUl ? 'ul' : 'ol';
+          out.push(`<${tag}>${items.join('')}</${tag}>`);
+          continue;
+        }
+
+        // 空行
+        if (line.trim() === '') { i++; continue; }
+
+        // 段落：收集到空行或下一个块级标记
+        const para = [];
+        while (i < lines.length) {
+          const l = lines[i];
+          if (l.trim() === ''
+            || /^(#{1,6})\s+/.test(l)
+            || /^\s*```/.test(l)
+            || l.trim().startsWith('>')
+            || /^\s*[-*+]\s+/.test(l)
+            || /^\s*\d+[.)]\s+/.test(l)
+            || /^\s*([-*_])\s*(\1)\s*(\1)\s*$/.test(l)) {
+            break;
+          }
+          para.push(l);
+          i++;
+        }
+        if (para.length) {
+          out.push(`<p>${inline(para.join('<br>'))}</p>`);
+        }
+      }
+
+      return out.join('\n');
+    }
+
+    // 执行转换：写 HTML 源码 + 渲染预览
+    function convert() {
+      const md = mdInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!md.trim()) {
+        htmlOutput.value = '';
+        previewEl.innerHTML = '';
+        outputSection.classList.add('hidden');
+        return;
+      }
+
+      try {
+        const html = renderMarkdown(md);
+        htmlOutput.value = html;
+        previewEl.innerHTML = html;
+        outputSection.classList.remove('hidden');
+      } catch (e) {
+        showError(`Conversion error: ${e.message}`);
+      }
+    }
+
+    // 实时预览（输入防抖 300ms）
+    let debounceTimer = null;
+    if (mdInput) {
+      mdInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(convert, 300);
+      });
+    }
+
+    if (convertBtn) { convertBtn.addEventListener('click', convert); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      mdInput.value = '';
+      htmlOutput.value = '';
+      previewEl.innerHTML = '';
+      outputSection.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      htmlOutput.select();
+      document.execCommand('copy');
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = originalText; }, 2000);
+    }); }
+
+    if (downloadBtn) { downloadBtn.addEventListener('click', () => {
+      const html = htmlOutput.value;
+      if (!html) return;
+      const blob = new Blob([`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Markdown Output</title></head><body>${html}</body></html>`], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'markdown-to-html.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      outputSection.classList.add('hidden');
+    }
+  </script>
+</Layout>

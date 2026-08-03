@@ -59,33 +59,31 @@ const faqSchema = {
 ---
 
 <Layout title={config.title} description={config.description} keywords={config.keywords}>
-  <script type="application/ld+json">
-    {JSON.stringify(faqSchema)}
-  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="max-w-4xl mx-auto px-4">
     <!-- 标题区 -->
     <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
         🔐 JWT Decode
       </h1>
-      <p class="text-lg text-gray-600">
+      <p class="text-lg text-slate-600">
         Decode JWT tokens instantly. View header, payload, and signature. Fast, secure, and completely free.
       </p>
     </div>
 
     <!-- 工具主体 -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
       <!-- 输入区 -->
       <div class="mb-6">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           🔑 Paste your JWT token here:
         </div>
         <textarea
           id="jwt-input"
-          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm focus:border-blue-500 focus:outline-none resize-y"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
           placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
         ></textarea>
-        <p class="text-xs text-gray-500 mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           💡 Tip: Works with access tokens, ID tokens, and refresh tokens
         </p>
       </div>
@@ -94,13 +92,13 @@ const faqSchema = {
       <div class="flex gap-3 mb-6">
         <button
           id="decode-btn"
-          class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
         >
           ⚡ Decode JWT
         </button>
         <button
           id="clear-btn"
-          class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
         >
           🗑️ Clear
         </button>
@@ -110,39 +108,39 @@ const faqSchema = {
       <div class="space-y-4" id="output-container" style="display: none;">
         <!-- Header -->
         <div>
-          <div class="block text-sm font-semibold text-gray-700 mb-2">
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
             📋 Header:
           </div>
-          <pre id="header-output" class="w-full p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50 overflow-x-auto"></pre>
+          <pre id="header-output" class="w-full p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 overflow-x-auto"></pre>
         </div>
 
         <!-- Payload -->
         <div>
-          <div class="block text-sm font-semibold text-gray-700 mb-2">
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
             📦 Payload:
           </div>
-          <pre id="payload-output" class="w-full p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50 overflow-x-auto"></pre>
+          <pre id="payload-output" class="w-full p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 overflow-x-auto"></pre>
         </div>
 
         <!-- Signature -->
         <div>
-          <div class="block text-sm font-semibold text-gray-700 mb-2">
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
             🔏 Signature:
           </div>
-          <pre id="signature-output" class="w-full p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50 overflow-x-auto"></pre>
+          <pre id="signature-output" class="w-full p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 overflow-x-auto"></pre>
         </div>
       </div>
 
       <!-- 错误提示 -->
-      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700"></div>
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
     </div>
 
     <!-- 使用说明 -->
-    <div class="bg-blue-50 rounded-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         How to Decode JWT Token?
       </h2>
-      <ol class="list-decimal list-inside space-y-2 text-gray-700">
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
         <li><strong>Paste your JWT token</strong> into the input box above</li>
         <li><strong>Click "Decode JWT"</strong> button</li>
         <li><strong>View the decoded header and payload</strong> instantly</li>
@@ -151,22 +149,22 @@ const faqSchema = {
     </div>
 
     <!-- Example 示例区 -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         Example: Decode JWT Token
       </h2>
       
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-2">Input JWT Token:</h3>
-          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>{`eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c`}</code></pre>
+          <h3 class="font-semibold text-slate-900 mb-2">Input JWT Token:</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>{`eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c`}</code></pre>
         </div>
 
-        <div class="text-center text-gray-400 text-2xl">↓</div>
+        <div class="text-center text-slate-400 text-2xl">↓</div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-2">Decoded Payload:</h3>
-          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>{`{
+          <h3 class="font-semibold text-slate-900 mb-2">Decoded Payload:</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>{`{
   "sub": "1234567890",
   "name": "John Doe",
   "iat": 1516239022
@@ -176,71 +174,71 @@ const faqSchema = {
     </div>
 
     <!-- FAQ / 长尾词覆盖 -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         Frequently Asked Questions
       </h2>
       
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to decode JWT token online?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Simply paste your JWT token into our decoder. It will instantly display the header, payload, and signature. All processing happens in your browser for maximum security.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             Can I decode JWT without secret?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Yes! You can decode and view JWT token contents without the secret key. However, you need the secret to verify the signature.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to decode JWT in Python?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             While you can use PyJWT library in Python, our online tool is faster for quick JWT decoding without writing code.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to verify JWT signature?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             To verify JWT signature, you need the secret key used to sign the token. Our tool can decode tokens, but signature verification requires the original secret.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             Is this JWT decoder free?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Yes! 100% free, no signup required, unlimited decoding. All processing happens locally in your browser for security.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             What is JWT decode npm?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             jwt-decode is a popular npm package for decoding JWT tokens in Node.js applications. Our online tool provides the same functionality without installation.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to decode access token JWT?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Access tokens are often JWT format. Simply paste your access token into our decoder to view its contents, including user information and expiration time.
           </p>
         </div>
@@ -248,16 +246,16 @@ const faqSchema = {
     </div>
 
     <!-- 相关工具（内链） -->
-    <div class="bg-gray-100 rounded-lg p-6">
-      <h2 class="text-xl font-bold text-gray-900 mb-3">
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
         Related Tools
       </h2>
       <div class="flex gap-3 flex-wrap">
-        <a href="/tools/json-to-csv" class="text-blue-600 hover:text-blue-800 font-medium">JSON to CSV</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/json-beautifier" class="text-blue-600 hover:text-blue-800 font-medium">JSON Beautifier</a>
-        <span class="text-gray-300">•</span>
-        <span class="text-gray-500">Base64 Decode (Coming Soon)</span>
+        <a href="/tools/json-to-csv" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON to CSV</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <span class="text-slate-500">Base64 Decode (Coming Soon)</span>
       </div>
     </div>
   </div>

@@ -33,30 +33,28 @@ const faqSchema = {
 ---
 
 <Layout title={config.title} description={config.description} keywords={config.keywords}>
-  <script type="application/ld+json">
-    {JSON.stringify(faqSchema)}
-  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="max-w-4xl mx-auto px-4">
     <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
         📊 CSV to JSON Converter
       </h1>
-      <p class="text-lg text-gray-600">
+      <p class="text-lg text-slate-600">
         Convert CSV to JSON instantly. Paste your CSV data and get JSON output. Fast, secure, and completely free.
       </p>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
       <div class="mb-6">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           📝 Paste your CSV here:
         </div>
         <textarea
           id="csv-input"
-          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm focus:border-blue-500 focus:outline-none resize-y"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
           placeholder="name,age,city&#10;John,30,New York&#10;Jane,25,London"
         ></textarea>
-        <p class="text-xs text-gray-500 mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           💡 Tip: First row should be headers
         </p>
       </div>
@@ -64,25 +62,25 @@ const faqSchema = {
       <div class="flex gap-3 mb-6">
         <button
           id="convert-btn"
-          class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
         >
           🔄 Convert to JSON
         </button>
         <button
           id="clear-btn"
-          class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
         >
           🗑️ Clear
         </button>
       </div>
 
       <div>
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           📄 JSON Output:
         </div>
         <textarea
           id="json-output"
-          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50 resize-y"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
           readonly
           placeholder="Your JSON will appear here..."
         ></textarea>
@@ -90,27 +88,27 @@ const faqSchema = {
 
       <button
         id="copy-btn"
-        class="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors shadow-md hidden"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
       >
         📋 Copy to Clipboard
       </button>
 
-      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700"></div>
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">Example</h2>
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">Example</h2>
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-2">Input (CSV):</h3>
-          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>name,age,city
+          <h3 class="font-semibold text-slate-900 mb-2">Input (CSV):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>name,age,city
 John,30,New York
 Jane,25,London</code></pre>
         </div>
-        <div class="text-center text-gray-400 text-2xl">↓</div>
+        <div class="text-center text-slate-400 text-2xl">↓</div>
         <div>
-          <h3 class="font-semibold text-gray-900 mb-2">Output (JSON):</h3>
-          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>{`[
+          <h3 class="font-semibold text-slate-900 mb-2">Output (JSON):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>{`[
   {"name":"John","age":"30","city":"New York"},
   {"name":"Jane","age":"25","city":"London"}
 ]`}</code></pre>
@@ -118,14 +116,14 @@ Jane,25,London</code></pre>
       </div>
     </div>
 
-    <div class="bg-gray-100 rounded-lg p-6">
-      <h2 class="text-xl font-bold text-gray-900 mb-3">Related Tools</h2>
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Related Tools</h2>
       <div class="flex gap-3 flex-wrap">
-        <a href="/tools/json-to-csv" class="text-blue-600 hover:text-blue-800 font-medium">JSON to CSV</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/json-beautifier" class="text-blue-600 hover:text-blue-800 font-medium">JSON Beautifier</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/json-validator" class="text-blue-600 hover:text-blue-800 font-medium">JSON Validator</a>
+        <a href="/tools/json-to-csv" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON to CSV</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-validator" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Validator</a>
       </div>
     </div>
   </div>

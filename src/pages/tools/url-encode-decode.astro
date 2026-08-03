@@ -59,33 +59,31 @@ const faqSchema = {
 ---
 
 <Layout title={config.title} description={config.description} keywords={config.keywords}>
-  <script type="application/ld+json">
-    {JSON.stringify(faqSchema)}
-  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="max-w-4xl mx-auto px-4">
     <!-- 标题区 -->
     <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
         🔗 URL Encode/Decode
       </h1>
-      <p class="text-lg text-gray-600">
+      <p class="text-lg text-slate-600">
         Encode URLs to percent-encoded format or decode URL-encoded strings instantly. Fast, secure, and completely free.
       </p>
     </div>
 
     <!-- 工具主体 -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
       <!-- 输入区 -->
       <div class="mb-6">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           📝 Enter your URL or text:
         </div>
         <textarea
           id="url-input"
-          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm focus:border-blue-500 focus:outline-none resize-y"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
           placeholder="https://example.com/search?q=hello world"
         ></textarea>
-        <p class="text-xs text-gray-500 mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           💡 Tip: Supports international characters, spaces, and special symbols
         </p>
       </div>
@@ -94,19 +92,19 @@ const faqSchema = {
       <div class="flex gap-3 mb-6">
         <button
           id="encode-btn"
-          class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
         >
           🔒 Encode URL
         </button>
         <button
           id="decode-btn"
-          class="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors shadow-md"
+          class="bg-violet-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-violet-700 transition-all shadow-sm hover:shadow-md"
         >
           🔓 Decode URL
         </button>
         <button
           id="clear-btn"
-          class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
         >
           🗑️ Clear
         </button>
@@ -114,12 +112,12 @@ const faqSchema = {
 
       <!-- 输出区 -->
       <div>
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           📄 Output:
         </div>
         <textarea
           id="url-output"
-          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50 resize-y"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
           readonly
           placeholder="Your result will appear here..."
         ></textarea>
@@ -128,21 +126,21 @@ const faqSchema = {
       <!-- 复制按钮 -->
       <button
         id="copy-btn"
-        class="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors shadow-md hidden"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
       >
         📋 Copy to Clipboard
       </button>
 
       <!-- 错误提示 -->
-      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700"></div>
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
     </div>
 
     <!-- 使用说明 -->
-    <div class="bg-blue-50 rounded-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         How to Use URL Encoder/Decoder?
       </h2>
-      <ol class="list-decimal list-inside space-y-2 text-gray-700">
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
         <li><strong>To Encode:</strong> Paste your URL or text and click "Encode URL"</li>
         <li><strong>To Decode:</strong> Paste URL-encoded string and click "Decode URL"</li>
         <li><strong>Copy the result</strong> and use in your project</li>
@@ -151,92 +149,92 @@ const faqSchema = {
     </div>
 
     <!-- Example 示例区 -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         Example: URL Encoding
       </h2>
       
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-2">Input (Plain URL):</h3>
-          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>https://example.com/search?q=hello world&lang=中文</code></pre>
+          <h3 class="font-semibold text-slate-900 mb-2">Input (Plain URL):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>https://example.com/search?q=hello world&lang=中文</code></pre>
         </div>
 
-        <div class="text-center text-gray-400 text-2xl">↓</div>
+        <div class="text-center text-slate-400 text-2xl">↓</div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-2">Output (URL Encoded):</h3>
-          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello%20world%26lang%3D%E4%B8%AD%E6%96%87</code></pre>
+          <h3 class="font-semibold text-slate-900 mb-2">Output (URL Encoded):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello%20world%26lang%3D%E4%B8%AD%E6%96%87</code></pre>
         </div>
       </div>
     </div>
 
     <!-- FAQ / 长尾词覆盖 -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         Frequently Asked Questions
       </h2>
       
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to encode URL online?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Simply paste your URL or text into the input box and click 'Encode URL'. Special characters will be converted to percent-encoded format (e.g., space becomes %20).
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to decode URL online?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Paste your URL-encoded string into the input box and click 'Decode URL'. Percent-encoded characters will be converted back to readable format.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             What is URL encoding?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             URL encoding (also called percent encoding) converts special characters into a format that can be transmitted over the Internet. For example, spaces become %20.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             Why do we need URL encoding?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             URLs can only contain certain characters. Special characters like spaces, Chinese characters, or symbols must be encoded to be safely transmitted in URLs.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to encode URL in JavaScript?
           </h3>
-          <p class="text-gray-600">
-            In JavaScript, use: <code class="bg-gray-100 px-2 py-1 rounded">encodeURIComponent('hello world')</code> for encoding and <code class="bg-gray-100 px-2 py-1 rounded">decodeURIComponent('%20')</code> for decoding.
+          <p class="text-slate-600">
+            In JavaScript, use: <code class="bg-slate-100 px-2 py-1 rounded">encodeURIComponent('hello world')</code> for encoding and <code class="bg-slate-100 px-2 py-1 rounded">decodeURIComponent('%20')</code> for decoding.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to encode URL in Python?
           </h3>
-          <p class="text-gray-600">
-            In Python, use: <code class="bg-gray-100 px-2 py-1 rounded">from urllib.parse import quote; quote('hello world')</code>
+          <p class="text-slate-600">
+            In Python, use: <code class="bg-slate-100 px-2 py-1 rounded">from urllib.parse import quote; quote('hello world')</code>
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             What characters need URL encoding?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Characters like spaces, &, ?, =, #, %, and non-ASCII characters (Chinese, emoji, etc.) must be URL-encoded for safe transmission.
           </p>
         </div>
@@ -244,16 +242,16 @@ const faqSchema = {
     </div>
 
     <!-- 相关工具（内链） -->
-    <div class="bg-gray-100 rounded-lg p-6">
-      <h2 class="text-xl font-bold text-gray-900 mb-3">
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
         Related Tools
       </h2>
       <div class="flex gap-3 flex-wrap">
-        <a href="/tools/base64-encode-decode" class="text-blue-600 hover:text-blue-800 font-medium">Base64 Encode/Decode</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/json-beautifier" class="text-blue-600 hover:text-blue-800 font-medium">JSON Beautifier</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/jwt-decode" class="text-blue-600 hover:text-blue-800 font-medium">JWT Decode</a>
+        <a href="/tools/base64-encode-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">Base64 Encode/Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/jwt-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">JWT Decode</a>
       </div>
     </div>
   </div>

@@ -59,33 +59,31 @@ const faqSchema = {
 ---
 
 <Layout title={config.title} description={config.description} keywords={config.keywords}>
-  <script type="application/ld+json">
-    {JSON.stringify(faqSchema)}
-  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="max-w-4xl mx-auto px-4">
     <!-- 标题区 -->
     <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
         📊 {config.title.split(' - ')[0]}
       </h1>
-      <p class="text-lg text-gray-600">
+      <p class="text-lg text-slate-600">
         {config.description.split('.')[0]}. Fast, secure, and completely free.
       </p>
     </div>
 
     <!-- 工具主体 -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
       <!-- 输入区 -->
       <div class="mb-6">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           📝 Paste your JSON array here:
         </div>
         <textarea
           id="json-input"
-          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm focus:border-blue-500 focus:outline-none resize-y"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
           placeholder='[{"name":"Alice","age":30,"city":"New York"},{"name":"Bob","age":25,"city":"London"}]'
         ></textarea>
-        <p class="text-xs text-gray-500 mt-1">
+        <p class="text-xs text-slate-500 mt-1">
           💡 Tip: Works with nested JSON, JSON files, and arrays from Python/JavaScript
         </p>
       </div>
@@ -94,13 +92,13 @@ const faqSchema = {
       <div class="flex gap-3 mb-6">
         <button
           id="convert-btn"
-          class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
         >
           ⚡ Convert to CSV
         </button>
         <button
           id="clear-btn"
-          class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
         >
           🗑️ Clear
         </button>
@@ -108,12 +106,12 @@ const faqSchema = {
 
       <!-- 输出区 -->
       <div>
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           📄 CSV Output:
         </div>
         <textarea
           id="csv-output"
-          class="w-full h-[640px] p-4 border-2 border-gray-300 rounded-lg font-mono text-sm bg-gray-50 resize-y"
+          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
           readonly
           placeholder="Your CSV output will appear here..."
         ></textarea>
@@ -122,18 +120,18 @@ const faqSchema = {
       <!-- 下载按钮 -->
       <button
         id="download-btn"
-        class="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors shadow-md hidden"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
       >
         ⬇️ Download CSV File
       </button>
     </div>
 
     <!-- 使用说明 -->
-    <div class="bg-blue-50 rounded-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         How to Convert JSON to CSV?
       </h2>
-      <ol class="list-decimal list-inside space-y-2 text-gray-700">
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
         <li><strong>Paste your JSON array</strong> into the input box above</li>
         <li><strong>Click "Convert to CSV"</strong> button</li>
         <li><strong>Download the CSV file</strong> or copy the output</li>
@@ -142,25 +140,25 @@ const faqSchema = {
     </div>
 
     <!-- Example 示例区（SEO 加速器） -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         Example: Convert JSON to CSV
       </h2>
       
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-2">Input JSON:</h3>
-          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>{`[
+          <h3 class="font-semibold text-slate-900 mb-2">Input JSON:</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>{`[
   {"name": "Alice", "age": 30, "city": "New York"},
   {"name": "Bob", "age": 25, "city": "London"}
 ]`}</code></pre>
         </div>
 
-        <div class="text-center text-gray-400 text-2xl">↓</div>
+        <div class="text-center text-slate-400 text-2xl">↓</div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-2">Output CSV:</h3>
-          <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>{`"name","age","city"
+          <h3 class="font-semibold text-slate-900 mb-2">Output CSV:</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>{`"name","age","city"
 "Alice","30","New York"
 "Bob","25","London"`}</code></pre>
         </div>
@@ -168,53 +166,53 @@ const faqSchema = {
     </div>
 
     <!-- FAQ / 长尾词覆盖 -->
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
         Frequently Asked Questions
       </h2>
       
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             Can I convert nested JSON to CSV?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Yes! Our tool handles nested JSON objects. Nested fields will be flattened in the CSV output.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to convert JSON to CSV in Python?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             While you can use Python's csv and json modules, our online tool is faster for quick conversions without writing code.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             Can I convert JSON file to CSV?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Yes! Simply open your JSON file, copy its contents, and paste into our converter.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             How to convert JSON to CSV in Excel?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Use our tool to convert JSON to CSV format first, then open the downloaded CSV file directly in Excel.
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">
+          <h3 class="font-semibold text-slate-900 mb-1">
             Is this JSON to CSV converter free?
           </h3>
-          <p class="text-gray-600">
+          <p class="text-slate-600">
             Yes! 100% free, no signup required, unlimited conversions. All processing happens in your browser.
           </p>
         </div>
@@ -222,16 +220,16 @@ const faqSchema = {
     </div>
 
     <!-- 相关工具（内链） -->
-    <div class="bg-gray-100 rounded-lg p-6">
-      <h2 class="text-xl font-bold text-gray-900 mb-3">
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
         Related Tools
       </h2>
       <div class="flex gap-3 flex-wrap">
-        <a href="/tools/jwt-decode" class="text-blue-600 hover:text-blue-800 font-medium">JWT Decode</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/json-beautifier" class="text-blue-600 hover:text-blue-800 font-medium">JSON Beautifier</a>
-        <span class="text-gray-300">•</span>
-        <span class="text-gray-500">CSV to JSON (Coming Soon)</span>
+        <a href="/tools/jwt-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">JWT Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <span class="text-slate-500">CSV to JSON (Coming Soon)</span>
       </div>
     </div>
   </div>

@@ -41,23 +41,21 @@ const faqSchema = {
 ---
 
 <Layout title={config.title} description={config.description} keywords={config.keywords}>
-  <script type="application/ld+json">
-    {JSON.stringify(faqSchema)}
-  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="max-w-4xl mx-auto px-4">
     <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900 mb-3">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
         🎨 Color Picker & Converter
       </h1>
-      <p class="text-lg text-gray-600">
+      <p class="text-lg text-slate-600">
         Pick colors visually and convert between HEX, RGB, and HSL formats instantly. Fast and free.
       </p>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
       <!-- Color Picker -->
       <div class="mb-8">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           🎨 Pick a Color:
         </div>
         <div class="flex gap-4 items-center">
@@ -65,15 +63,15 @@ const faqSchema = {
             id="color-picker"
             type="color"
             value="#3B82F6"
-            class="w-32 h-32 border-2 border-gray-300 rounded-lg cursor-pointer"
+            class="w-32 h-32 border-2 border-slate-200 rounded-xl cursor-pointer"
           />
-          <div id="color-preview" class="flex-1 h-32 rounded-lg border-2 border-gray-300" style="background-color: #3B82F6;"></div>
+          <div id="color-preview" class="flex-1 h-32 rounded-xl border-2 border-slate-200" style="background-color: #3B82F6;"></div>
         </div>
       </div>
 
       <!-- HEX Input -->
       <div class="mb-6">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           🔤 HEX Color Code:
         </div>
         <div class="flex gap-3">
@@ -81,12 +79,12 @@ const faqSchema = {
             id="hex-input"
             type="text"
             value="#3B82F6"
-            class="flex-1 p-3 border-2 border-gray-300 rounded-lg font-mono focus:border-blue-500 focus:outline-none"
+            class="flex-1 p-3 border-2 border-slate-200 rounded-xl font-mono focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none"
             placeholder="#FF5733"
           />
           <button
             id="copy-hex-btn"
-            class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+            class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm"
           >
             📋 Copy
           </button>
@@ -95,7 +93,7 @@ const faqSchema = {
 
       <!-- RGB Input -->
       <div class="mb-6">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           🔢 RGB Values:
         </div>
         <div class="flex gap-3">
@@ -105,7 +103,7 @@ const faqSchema = {
             min="0"
             max="255"
             value="59"
-            class="w-24 p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+            class="w-24 p-3 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none"
             placeholder="R"
           />
           <input
@@ -114,7 +112,7 @@ const faqSchema = {
             min="0"
             max="255"
             value="130"
-            class="w-24 p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+            class="w-24 p-3 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none"
             placeholder="G"
           />
           <input
@@ -123,22 +121,22 @@ const faqSchema = {
             min="0"
             max="255"
             value="246"
-            class="w-24 p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+            class="w-24 p-3 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none"
             placeholder="B"
           />
           <button
             id="copy-rgb-btn"
-            class="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors"
+            class="bg-violet-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-violet-700 transition-all shadow-sm"
           >
             📋 Copy RGB
           </button>
         </div>
-        <div id="rgb-output" class="mt-2 text-sm text-gray-600 font-mono">rgb(59, 130, 246)</div>
+        <div id="rgb-output" class="mt-2 text-sm text-slate-600 font-mono">rgb(59, 130, 246)</div>
       </div>
 
       <!-- HSL Output -->
       <div class="mb-6">
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           🌈 HSL Values:
         </div>
         <div class="flex gap-3">
@@ -146,12 +144,12 @@ const faqSchema = {
             id="hsl-output"
             type="text"
             readonly
-            class="flex-1 p-3 border-2 border-gray-300 rounded-lg font-mono bg-gray-50"
+            class="flex-1 p-3 border-2 border-slate-200 rounded-xl font-mono bg-slate-50"
             value="hsl(217, 91%, 60%)"
           />
           <button
             id="copy-hsl-btn"
-            class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
+            class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm"
           >
             📋 Copy HSL
           </button>
@@ -160,7 +158,7 @@ const faqSchema = {
 
       <!-- RGBA Output -->
       <div>
-        <div class="block text-sm font-semibold text-gray-700 mb-2">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
           🎭 RGBA (with opacity):
         </div>
         <div class="flex gap-3 items-center">
@@ -168,7 +166,7 @@ const faqSchema = {
             id="rgba-output"
             type="text"
             readonly
-            class="flex-1 p-3 border-2 border-gray-300 rounded-lg font-mono bg-gray-50"
+            class="flex-1 p-3 border-2 border-slate-200 rounded-xl font-mono bg-slate-50"
             value="rgba(59, 130, 246, 1)"
           />
           <input
@@ -185,66 +183,66 @@ const faqSchema = {
       </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">Color Format Examples</h2>
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">Color Format Examples</h2>
       <div class="space-y-3">
         <div class="flex items-center gap-4">
           <div class="w-16 h-16 rounded" style="background-color: #FF5733;"></div>
           <div>
-            <div class="font-semibold">HEX: <code class="bg-gray-100 px-2 py-1 rounded">#FF5733</code></div>
-            <div class="text-sm text-gray-600">RGB: rgb(255, 87, 51)</div>
-            <div class="text-sm text-gray-600">HSL: hsl(11, 100%, 60%)</div>
+            <div class="font-semibold">HEX: <code class="bg-slate-100 px-2 py-1 rounded">#FF5733</code></div>
+            <div class="text-sm text-slate-600">RGB: rgb(255, 87, 51)</div>
+            <div class="text-sm text-slate-600">HSL: hsl(11, 100%, 60%)</div>
           </div>
         </div>
         <div class="flex items-center gap-4">
           <div class="w-16 h-16 rounded" style="background-color: #33FF57;"></div>
           <div>
-            <div class="font-semibold">HEX: <code class="bg-gray-100 px-2 py-1 rounded">#33FF57</code></div>
-            <div class="text-sm text-gray-600">RGB: rgb(51, 255, 87)</div>
-            <div class="text-sm text-gray-600">HSL: hsl(131, 100%, 60%)</div>
+            <div class="font-semibold">HEX: <code class="bg-slate-100 px-2 py-1 rounded">#33FF57</code></div>
+            <div class="text-sm text-slate-600">RGB: rgb(51, 255, 87)</div>
+            <div class="text-sm text-slate-600">HSL: hsl(131, 100%, 60%)</div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">FAQ</h2>
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">FAQ</h2>
       <div class="space-y-4">
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">How to convert HEX to RGB?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">How to convert HEX to RGB?</h3>
+          <p class="text-slate-600">
             Enter your HEX color code (e.g., #FF5733) and the tool will automatically show the RGB values.
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">How to convert RGB to HEX?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">How to convert RGB to HEX?</h3>
+          <p class="text-slate-600">
             Enter RGB values (e.g., 255, 87, 51) and the tool will automatically show the HEX color code.
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">What is HEX color code?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">What is HEX color code?</h3>
+          <p class="text-slate-600">
             HEX color code is a 6-digit hexadecimal representation of colors used in web design (e.g., #FF5733 for orange-red).
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-900 mb-1">What is the difference between RGB and RGBA?</h3>
-          <p class="text-gray-600">
+          <h3 class="font-semibold text-slate-900 mb-1">What is the difference between RGB and RGBA?</h3>
+          <p class="text-slate-600">
             RGB defines colors with Red, Green, Blue values. RGBA adds an Alpha channel for opacity/transparency.
           </p>
         </div>
       </div>
     </div>
 
-    <div class="bg-gray-100 rounded-lg p-6">
-      <h2 class="text-xl font-bold text-gray-900 mb-3">Related Tools</h2>
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">Related Tools</h2>
       <div class="flex gap-3 flex-wrap">
-        <a href="/tools/base64-encode-decode" class="text-blue-600 hover:text-blue-800 font-medium">Base64 Encode/Decode</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/json-beautifier" class="text-blue-600 hover:text-blue-800 font-medium">JSON Beautifier</a>
-        <span class="text-gray-300">•</span>
-        <a href="/tools/uuid-generator" class="text-blue-600 hover:text-blue-800 font-medium">UUID Generator</a>
+        <a href="/tools/base64-encode-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">Base64 Encode/Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/uuid-generator" class="text-indigo-600 hover:text-indigo-800 font-medium">UUID Generator</a>
       </div>
     </div>
   </div>

@@ -1,0 +1,403 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'sql-formatter',
+  title: 'SQL Formatter - Free Online SQL Beautifier',
+  description: 'Format and beautify SQL online for free. Convert messy SQL into clean, readable, properly indented code instantly. Supports SELECT, JOIN, WHERE, GROUP BY, and more. No signup required.',
+  keywords: 'sql formatter, sql beautifier, format sql online, sql pretty print, sql formatter online, sql pretty, sql formatter tool, beautify sql',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to format SQL online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your messy SQL into the input box and click 'Format SQL'. Keywords are uppercased, clauses are placed on separate lines, and indentation is added automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this SQL formatter preserve strings and comments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. String literals (quoted values), line comments (--), and block comments (/* */) are preserved exactly as written."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which SQL dialects are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The formatter works with the common SQL syntax shared by MySQL, PostgreSQL, SQLite, and SQL Server: SELECT, JOIN, WHERE, GROUP BY, ORDER BY, INSERT, UPDATE, DELETE, and more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this SQL formatter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited queries. All formatting happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my SQL data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All processing happens in your browser. Your SQL never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🗄️ SQL Formatter
+      </h1>
+      <p class="text-lg text-slate-600">
+        Beautify messy SQL into clean, readable code instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your SQL:
+        </div>
+        <textarea
+          id="sql-input"
+          class="w-full h-[480px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={"SELECT a.id,a.name,b.title FROM users a JOIN posts b ON a.id=b.user_id WHERE a.active=1 ORDER BY a.created_at DESC"}
+        ></textarea>
+        <p class="text-xs text-slate-500 mt-1">
+          💡 Tip: Keywords are uppercased, clauses split into lines, strings and comments preserved
+        </p>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="format-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          ✨ Format SQL
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 Formatted Output:
+        </div>
+        <textarea
+          id="sql-output"
+          class="w-full h-[480px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Formatted SQL will appear here..."
+        ></textarea>
+      </div>
+
+      <!-- 复制按钮 -->
+      <button
+        id="copy-btn"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+      >
+        📋 Copy to Clipboard
+      </button>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use SQL Formatter?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your SQL</strong> into the input box</li>
+        <li><strong>Click "Format SQL"</strong> to beautify it instantly</li>
+        <li><strong>Copy the formatted SQL</strong> back to your project</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: SQL Formatting
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Before (Messy):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>select u.name,count(*) as total from users u join orders o on u.id=o.user_id where u.active=1 group by u.name having count(*)>2 order by total desc;</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">After (Formatted):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>SELECT
+  u.name,
+  COUNT(*) AS total
+FROM
+  users u
+  JOIN orders o ON u.id = o.user_id
+WHERE
+  u.active = 1
+GROUP BY
+  u.name
+HAVING
+  COUNT(*) > 2
+ORDER BY
+  total DESC;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to format SQL online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your messy SQL into the input box and click 'Format SQL'. Keywords are uppercased, clauses are placed on separate lines, and indentation is added automatically.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does this SQL formatter preserve strings and comments?
+          </h3>
+          <p class="text-slate-600">
+            Yes. String literals (quoted values), line comments (--), and block comments (/* */) are preserved exactly as written.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Which SQL dialects are supported?
+          </h3>
+          <p class="text-slate-600">
+            The formatter works with the common SQL syntax shared by MySQL, PostgreSQL, SQLite, and SQL Server.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this SQL formatter free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited queries. All formatting happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my SQL data private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All processing happens in your browser. Your SQL never leaves your device and is never uploaded to any server.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-to-csv" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON to CSV</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-minifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Minifier</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- SQL → 格式化 手写轻量格式化器（零依赖）----
+    const formatBtn = document.getElementById('format-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const sqlInput = document.getElementById('sql-input');
+    const sqlOutput = document.getElementById('sql-output');
+    const errorOutput = document.getElementById('error-output');
+
+    // 常见 SQL 关键字（仅这些会转大写，列名/表名保持原样）
+    const KEYWORDS = new Set([
+      'SELECT','FROM','WHERE','GROUP','BY','ORDER','HAVING','LIMIT','OFFSET',
+      'JOIN','INNER','LEFT','RIGHT','FULL','OUTER','CROSS','ON','USING','UNION','ALL',
+      'DISTINCT','AS','AND','OR','NOT','INSERT','INTO','VALUES','UPDATE','SET','DELETE',
+      'CREATE','TABLE','DROP','ALTER','ADD','COLUMN','INDEX','VIEW','PRIMARY','KEY',
+      'FOREIGN','REFERENCES','CONSTRAINT','DEFAULT','UNIQUE','CHECK','CASE','WHEN','THEN',
+      'ELSE','END','NULL','IS','IN','BETWEEN','LIKE','EXISTS','ASC','DESC','WITH','IF',
+      'BEGIN','COMMIT','ROLLBACK','TRUNCATE','DATABASE','SCHEMA'
+    ]);
+
+    // 常见聚合/标量函数（同样转大写，且 `(` 紧随其后不加空格：COUNT(*)）
+    const FUNCTIONS = new Set([
+      'COUNT','SUM','AVG','MIN','MAX','IFNULL','COALESCE','CONCAT','ROUND','ABS',
+      'LENGTH','UPPER','LOWER','TRIM','SUBSTRING','DATE','NOW','CAST','GROUP_CONCAT'
+    ]);
+
+    const JOIN_WORDS = ['JOIN','LEFT','RIGHT','INNER','OUTER','CROSS','FULL'];
+    const CLAUSE_START = ['SELECT','FROM','WHERE','HAVING','LIMIT','OFFSET','SET','VALUES','WITH'];
+
+    function formatSql(sql) {
+      if (!sql) return '';
+      // 分词：字符串/注释/数字/限定名/运算符/括号，空白跳过
+      const tokens = [];
+      const re = /('(?:[^']|'')*'|"[^"]*"|--[^\n]*|\/\*[\s\S]*?\*\/|\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_.]*|<=|>=|!=|<>|[(),;=<>+\-*\/%]|\s+)/g;
+      let m;
+      while ((m = re.exec(sql)) !== null) {
+        const t = m[1];
+        if (t.trim() === '') continue;
+        tokens.push({ raw: t, up: t.toUpperCase() });
+      }
+
+      let out = '';
+      let indent = 0;
+      let depth = 0;
+      const pad = (n) => '  '.repeat(n);
+      // 是否需要在标识符前补空格（避免紧跟换行/缩进/左括号后再加空格）
+      const ws = () => (out === '' || /[ \t\n(]$/.test(out)) ? '' : ' ';
+
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i];
+        const up = t.up;
+
+        // ---- 非标识符 token：括号/逗号/分号/运算符/字符串/注释/数字 ----
+        if (!/^[A-Za-z_][A-Za-z0-9_.]*$/.test(t.raw)) {
+          if (t.raw === '(') {
+            // 函数调用（COUNT(）无空格；表名/关键字后加空格（t (a,b)、IN (…)
+            const prev = tokens[i - 1];
+            const isFunc = prev && /^[A-Za-z_][A-Za-z0-9_.]*$/.test(prev.raw) && FUNCTIONS.has(prev.up);
+            out += (isFunc ? '' : ws()) + '(';
+            indent++; depth++;
+            continue;
+          }
+          if (t.raw === ')') { indent = Math.max(0, indent - 1); depth = Math.max(0, depth - 1); out += ')'; continue; }
+          if (t.raw === ',') { out += (depth === 0) ? ',\n' + pad(indent + 1) : ', '; continue; }
+          if (t.raw === ';') { out += ';'; continue; }
+          if (t.raw.startsWith('--')) { out += '\n' + t.raw; continue; }
+          // 用字符索引判断，避免源码中出现字面量 "/*"（会干扰 Astro 脚本扫描）
+          if (t.raw[0] === '/' && t.raw[1] === '*') { out += ws() + t.raw; continue; }
+          // 运算符/数字/字符串：紧贴函数左括号时不加空格（COUNT(*)）
+          out += (out.endsWith('(') ? '' : ws()) + t.raw;
+          continue;
+        }
+
+        // FROM 紧跟 DELETE 时内联（DELETE FROM t），须先于 CLAUSE_START 判断
+        if (up === 'FROM' && tokens[i - 1] && tokens[i - 1].up === 'DELETE') {
+          out += ws() + 'FROM '; continue;
+        }
+        // ---- 子句起始关键字：另起一行，内容再缩进一行 ----
+        if (CLAUSE_START.includes(up)) {
+          out += '\n' + pad(indent) + up + '\n' + pad(indent + 1);
+          continue;
+        }
+        // INSERT/UPDATE/DELETE/UNION：另起一行，后接对象名内联
+        if (up === 'INSERT' || up === 'UPDATE' || up === 'DELETE' || up === 'UNION') {
+          out += '\n' + pad(indent) + up + ' ';
+          continue;
+        }
+        // INTO / ON：内联（INSERT INTO t / JOIN b ON …）
+        if (up === 'INTO') { out += ws() + 'INTO '; continue; }
+        if (up === 'ON') { out += ws() + 'ON '; continue; }
+        // GROUP BY / ORDER BY 组合
+        if ((up === 'GROUP' || up === 'ORDER') && tokens[i + 1] && tokens[i + 1].up === 'BY') {
+          out += '\n' + pad(indent) + up + ' BY' + '\n' + pad(indent + 1);
+          i++;
+          continue;
+        }
+        // JOIN 复合词：缩进一级，条件内联（FROM a\n  JOIN b ON …）
+        if (JOIN_WORDS.includes(up)) {
+          let j = i;
+          const parts = [];
+          while (j < tokens.length && JOIN_WORDS.includes(tokens[j].up)) {
+            parts.push(tokens[j].up);
+            j++;
+          }
+          out += '\n' + pad(indent + 1) + parts.join(' ') + ' ';
+          i = j - 1;
+          continue;
+        }
+        // AND / OR：顶层另起一行，括号内保持内联
+        if (up === 'AND' || up === 'OR') {
+          out += (depth === 0) ? '\n' + pad(indent + 1) + up + ' ' : ' ' + up + ' ';
+          continue;
+        }
+        if (up === 'AS') { out += ' AS '; continue; }
+        if (up === 'BY') { out += ' BY'; continue; }
+
+        // ---- 普通标识符 / 其它关键字 ----
+        out += ws() + ((KEYWORDS.has(up) || FUNCTIONS.has(up)) ? up : t.raw);
+      }
+
+      return out.trim();
+    }
+
+    if (formatBtn) { formatBtn.addEventListener('click', () => {
+      const input = sqlInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!input.trim()) {
+        showError('Please enter SQL to format');
+        return;
+      }
+
+      sqlOutput.value = formatSql(input);
+      if (copyBtn) { copyBtn.classList.remove('hidden'); }
+    }); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      sqlInput.value = '';
+      sqlOutput.value = '';
+      if (copyBtn) { copyBtn.classList.add('hidden'); }
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      sqlOutput.select();
+      document.execCommand('copy');
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = originalText; }, 2000);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      sqlOutput.value = '';
+      if (copyBtn) { copyBtn.classList.add('hidden'); }
+    }
+  </script>
+</Layout>
