@@ -1,4 +1,7 @@
-# Tool Site - SEO优化的在线工具站
+# Tool Site — SEO 优化的在线工具站
+
+> Astro 5 SSG + Tailwind CDN + Vanilla JS · 纯客户端处理 · 零后端零成本 · Vercel 自动部署
+> 部署地址：`https://tool-site-liart.vercel.app`
 
 ## 🚀 快速开始
 
@@ -6,7 +9,7 @@
 # 安装依赖
 npm install
 
-# 启动开发服务器
+# 启动开发服务器（本地不加载 Plausible，避免测试噪音）
 npm run dev
 
 # 构建生产版本
@@ -22,38 +25,69 @@ npm run preview
 tool-site/
 ├── src/
 │   ├── layouts/
-│   │   └── Layout.astro       # 基础布局模板
+│   │   └── Layout.astro        # 基础布局：SEO meta + GA4 + Plausible(PROD) + Tailwind CDN + nav/footer
 │   ├── pages/
-│   │   ├── index.astro        # 首页
-│   │   └── tools/
-│   │       └── json-to-csv.astro  # JSON转CSV工具
-│   └── styles/
-│       └── global.css         # 全局样式
-├── public/                    # 静态资源
-├── astro.config.mjs          # Astro配置
+│   │   ├── index.astro         # 首页工具卡片
+│   │   └── tools/*.astro       # 工具页（文件路径 = URL，kebab-case）
+│   └── content/
+│       └── tools.json          # 全站工具元数据（slug/title/description/keywords/category...）
+├── public/                     # sitemap.xml、robots.txt、google 站点验证文件
+├── scripts/                    # find_unicode.js/.cjs（排查页内非 ASCII 字符）
+├── docs/
+│   └── autoloop-relay.md       # 自动循环接力文档（唯一状态源）
+├── AGENTS.md / CLAUDE.md       # 开发规范（AGENTS.md 主文件，CLAUDE.md 为其软链）
+├── .claude/                    # slash 命令 + skills（如 ui-design-review）
+├── astro.config.mjs
 └── package.json
 ```
 
-## 🎯 Day 1-7 进度
+> ⚠️ 注意：样式全用 **Tailwind CDN**（Layout 内引用），**没有** `src/styles/global.css`，也没有 global.css 文件，别按旧文档去找。
 
-- ✅ Day 1: 关键词挖掘完成
-- 🚀 Day 2: Astro工具页模板（进行中）
-- ⏳ Day 3: 部署 + SEO优化
-- ⏳ Day 4: 新增工具页
-- ⏳ Day 5: 内容增强
-- ⏳ Day 6: 流量监控
-- ⏳ Day 7: 标准化流程
+## 🛠 工具清单（18 个活跃）
 
-## 📊 关键词列表
+| Slug | 工具 |
+|---|---|
+| json-to-csv | JSON 转 CSV |
+| jwt-decode | JWT 解码 |
+| json-beautifier | JSON 美化 |
+| json-validator | JSON 校验 |
+| json-diff | JSON 对比 |
+| json-minifier | JSON 压缩 |
+| xml-to-json | XML 转 JSON |
+| base64-encode-decode | Base64 编解码 |
+| url-encode-decode | URL 编解码 |
+| uuid-generator | UUID 生成 |
+| md5-hash-generator | MD5 哈希 |
+| hash-generator | 通用哈希（SHA-256/1/512/MD5） |
+| timestamp-converter | 时间戳转换 |
+| color-picker | 颜色拾取（HEX/RGB/HSL） |
+| password-generator | 密码生成 |
+| qr-code-generator | 二维码生成 |
+| lorem-ipsum-generator | Lorem Ipsum 占位文本 |
+| regex-tester | 正则测试 |
 
-参考 `keywords_day1.csv` 文件
+> `csv-to-json` 在 `tools.json` 里有数据，但页面是 `_csv-to-json.astro`（下划线前缀 = 暂不进路由），首页也无卡片。改它前先确认是否要重新上线。
 
----
+## 🎯 开发进度
 
-## 📈 Analytics (Plausible) ✅
+- ✅ Day 1: 关键词挖掘（Programmatic SEO 工具词）
+- ✅ Day 2: Astro 工具页模板（Layout + json-to-csv 首页，FAQPage JSON-LD）
+- ✅ Day 3: 部署 + SEO 优化（Vercel + sitemap.xml + robots.txt + GA4/Plausible）
+- ✅ Day 4: 新增工具页（JSON 系、编码系、生成系、转换系共 18 个）
+- ✅ Day 5: 内容增强（FAQ、Related Tools 互链、示例、关键词覆盖）
+- ✅ Day 6: 流量监控（GA4 全环境 + Plausible 仅生产）
+- ✅ Day 7: 标准化流程（AGENTS.md 开发规范 + 8 步新增工具流程 + 自动循环）
 
-- 已为站点配置 Plausible，域名：`tool-site-liart.vercel.app`。
-- 配置文件：`src/layouts/Layout.astro`（Plausible 脚本仅在生产环境加载，使用 `import.meta.env.PROD` 判定）。
-- 本地开发时不会加载 Plausible（避免测试噪音）。要验证：部署到 Vercel（或运行 `npm run build && npm run preview`），然后在 Plausible 仪表盘查看实时访客。
-- 如需自定义事件或更改 `data-domain`，告诉我要跟踪的域名或事件，我可以一起添加。
+> 每新增/下线一个工具，必须同步 **4 处**：工具页 + `tools.json` + 首页卡片 + `sitemap.xml`，详见 `AGENTS.md`「新增一个工具的标准流程（8 处）」。
 
+## 📈 Analytics
+
+- **GA4** `G-4CN4VLSYPY`：全环境加载（Layout 内 gtag 脚本）
+- **Plausible** 域名 `tool-site-liart.vercel.app`：仅生产环境加载（`import.meta.env.PROD` 判定），本地 dev 不加载
+- 修改数据域/事件需同步改 `src/layouts/Layout.astro`
+
+## 🔧 自动化约定
+
+- 自动循环（autoloop）每 2 小时运行一次，避开 DeepSeek 高峰时段（北京 9:00-12:00 / 14:00-18:00），状态记录在 `docs/autoloop-relay.md`。
+- 全程自主运行：不因缺少用户输入而挂起，抉择默认走推荐方案并写入日志。
+- 开发规范（技术栈、SEO 规则、代码规范、禁止事项）见 `AGENTS.md`。
