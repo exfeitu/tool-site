@@ -408,5 +408,72 @@
     "status": "live",
     "url": "/tools/json-minifier",
     "createdDate": "2026-02-08"
+  },
+  {
+    "slug": "html-escape",
+    "title": "HTML Escape/Unescape",
+    "shortTitle": "HTML Escape/Unescape",
+    "description": "Escape and unescape HTML entities online for free. Convert HTML special characters to safe entities or decode them instantly. Prevents XSS in your code. No signup required.",
+    "icon": "💻",
+    "keywords": [
+      "html escape",
+      "html unescape",
+      "html entity encoder",
+      "html entity decoder",
+      "escape html online",
+      "html encode",
+      "html decode",
+      "html special characters",
+      "xss escape"
+    ],
+    "category": "encoder",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/html-escape",
+    "createdDate": "2026-08-03"
+  },
+  {
+    "slug": "markdown-to-html",
+    "title": "Markdown to HTML",
+    "shortTitle": "Markdown to HTML",
+    "description": "Convert Markdown to HTML online for free. Paste your Markdown and instantly get clean HTML with live preview. Supports headings, lists, code blocks, links, and more. No signup required.",
+    "icon": "📄",
+    "keywords": [
+      "markdown to html",
+      "markdown converter",
+      "md to html",
+      "convert markdown to html",
+      "markdown to html online",
+      "markdown parser",
+      "markdown editor online",
+      "markdown viewer"
+    ],
+    "category": "converter",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/markdown-to-html",
+    "createdDate": "2026-08-03"
+  },
+  {
+    "slug": "sql-formatter",
+    "title": "SQL Formatter",
+    "shortTitle": "SQL Formatter",
+    "description": "Format and beautify SQL online for free. Convert messy SQL into clean, readable, properly indented code instantly. Supports SELECT, JOIN, WHERE, GROUP BY, and more. No signup required.",
+    "icon": "🗄️",
+    "keywords": [
+      "sql formatter",
+      "sql beautifier",
+      "format sql online",
+      "sql pretty print",
+      "sql formatter online",
+      "sql pretty",
+      "sql formatter tool",
+      "beautify sql"
+    ],
+    "category": "formatter",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/sql-formatter",
+    "createdDate": "2026-08-03"
   }
 ]
