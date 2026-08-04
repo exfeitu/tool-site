@@ -1,0 +1,389 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'text-diff',
+  title: 'Text Diff - Free Online Text Comparison Tool',
+  description: 'Compare two texts online for free. Find added, removed, and modified lines instantly with line-level and character-level highlighting. No signup required.',
+  keywords: 'text diff, text comparison, diff checker, compare text online, text diff tool, difference checker, compare two texts, diff text online',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to compare two texts online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your original text in the left box and your modified text in the right box, then click 'Compare'. Differences are highlighted line by line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the diff work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool uses the longest common subsequence algorithm to align lines, then performs character-level comparison on modified lines for precise highlighting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the colors mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Green marks added lines, red marks removed lines, and orange marks modified lines with the specific changed characters highlighted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this text diff free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited comparisons. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All processing happens in your browser. Your text never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-6xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🆚 Text Diff
+      </h1>
+      <p class="text-lg text-slate-600">
+        Compare two texts and find every difference instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 双输入 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
+            📄 Original Text:
+          </div>
+          <textarea
+            id="text-left"
+            class="w-full h-[300px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+            placeholder={'Hello world\nI love dogs'}
+          ></textarea>
+        </div>
+        <div>
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
+            📝 Modified Text:
+          </div>
+          <textarea
+            id="text-right"
+            class="w-full h-[300px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+            placeholder={'Hello world\nI love cats'}
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="compare-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🔍 Compare
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 统计 -->
+      <div id="stats" class="hidden flex flex-wrap gap-3 mb-6">
+        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold" id="stat-added">+0 added</span>
+        <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-sm font-semibold" id="stat-removed">-0 removed</span>
+        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-sm font-semibold" id="stat-modified">~0 modified</span>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-sm font-semibold" id="stat-same">0 unchanged</span>
+      </div>
+
+      <!-- 差异视图 -->
+      <div id="diff-view" class="hidden border-2 border-slate-200 rounded-xl overflow-hidden">
+        <div class="grid grid-cols-2 bg-slate-100 border-b border-slate-200">
+          <div class="px-4 py-2 text-sm font-semibold text-slate-700">Original</div>
+          <div class="px-4 py-2 text-sm font-semibold text-slate-700">Modified</div>
+        </div>
+        <div id="diff-body" class="font-mono text-sm"></div>
+      </div>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 图例 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Color Legend
+      </h2>
+      <div class="flex flex-wrap gap-3">
+        <span class="px-3 py-1 rounded bg-emerald-100 text-emerald-800 font-semibold">+ Added</span>
+        <span class="px-3 py-1 rounded bg-red-100 text-red-800 font-semibold">- Removed</span>
+        <span class="px-3 py-1 rounded bg-amber-100 text-amber-800 font-semibold">~ Modified</span>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to compare two texts online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your original text in the left box and your modified text in the right box, then click 'Compare'. Differences are highlighted line by line.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How does the diff work?
+          </h3>
+          <p class="text-slate-600">
+            The tool uses the longest common subsequence algorithm to align lines, then performs character-level comparison on modified lines for precise highlighting.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            What do the colors mean?
+          </h3>
+          <p class="text-slate-600">
+            Green marks added lines, red marks removed lines, and orange marks modified lines with the specific changed characters highlighted.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Can I compare very large texts?
+          </h3>
+          <p class="text-slate-600">
+            The tool supports texts up to 2000 lines per side. Larger inputs show a friendly notice asking you to narrow the comparison.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this text diff free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited comparisons. All processing happens locally in your browser.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/json-diff" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Diff</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/word-counter" class="text-indigo-600 hover:text-indigo-800 font-medium">Word Counter</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/text-case-converter" class="text-indigo-600 hover:text-indigo-800 font-medium">Text Case Converter</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- 文本差异对比（零依赖，LCS 行级 + 字符级高亮）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const compareBtn = document.getElementById('compare-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const textLeft = document.getElementById('text-left');
+    const textRight = document.getElementById('text-right');
+    const stats = document.getElementById('stats');
+    const statAdded = document.getElementById('stat-added');
+    const statRemoved = document.getElementById('stat-removed');
+    const statModified = document.getElementById('stat-modified');
+    const statSame = document.getElementById('stat-same');
+    const diffView = document.getElementById('diff-view');
+    const diffBody = document.getElementById('diff-body');
+    const errorOutput = document.getElementById('error-output');
+
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    // 行级 LCS，返回操作序列
+    function lcsLines(a, b) {
+      const n = a.length, m = b.length;
+      const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+      for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= m; j++) {
+          dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+      }
+      const ops = [];
+      let i = n, j = m;
+      while (i > 0 && j > 0) {
+        if (a[i - 1] === b[j - 1]) { ops.push({ t: 's', ai: i - 1, bi: j - 1 }); i--; j--; }
+        else if (dp[i - 1][j] >= dp[i][j - 1]) { ops.push({ t: 'd', ai: i - 1 }); i--; }
+        else { ops.push({ t: 'a', bi: j - 1 }); j--; }
+      }
+      while (i > 0) { ops.push({ t: 'd', ai: i - 1 }); i--; }
+      while (j > 0) { ops.push({ t: 'a', bi: j - 1 }); j--; }
+      ops.reverse();
+      return ops;
+    }
+
+    // 字符级 diff：返回左右两侧带 del/ins 标记的 HTML
+    function diffChars(a, b) {
+      const n = a.length, m = b.length, cap = 300;
+      if (n === 0) return { leftHtml: '', rightHtml: '<ins>' + esc(b) + '</ins>' };
+      if (m === 0) return { leftHtml: '<del>' + esc(a) + '</del>', rightHtml: '' };
+      if (n > cap || m > cap) return { leftHtml: esc(a), rightHtml: esc(b) };
+      const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+      for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= m; j++) {
+          dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+      }
+      const ops = [];
+      let i = n, j = m;
+      while (i > 0 && j > 0) {
+        if (a[i - 1] === b[j - 1]) { ops.push({ t: 's', c: a[i - 1] }); i--; j--; }
+        else if (dp[i - 1][j] >= dp[i][j - 1]) { ops.push({ t: 'd', c: a[i - 1] }); i--; }
+        else { ops.push({ t: 'a', c: b[j - 1] }); j--; }
+      }
+      while (i > 0) { ops.push({ t: 'd', c: a[i - 1] }); i--; }
+      while (j > 0) { ops.push({ t: 'a', c: b[j - 1] }); j--; }
+      ops.reverse();
+      let left = '', right = '', dr = '', ar = '';
+      const flushRuns = () => {
+        if (dr) { left += '<del>' + esc(dr) + '</del>'; dr = ''; }
+        if (ar) { right += '<ins>' + esc(ar) + '</ins>'; ar = ''; }
+      };
+      for (const op of ops) {
+        if (op.t === 's') { flushRuns(); left += esc(op.c); right += esc(op.c); }
+        else if (op.t === 'd') { dr += op.c; }
+        else { ar += op.c; }
+      }
+      flushRuns();
+      return { leftHtml: left, rightHtml: right };
+    }
+
+    // 对比并渲染
+    function compare() {
+      const a = textLeft.value.replace(/\r\n/g, '\n').split('\n');
+      const b = textRight.value.replace(/\r\n/g, '\n').split('\n');
+      errorOutput.classList.add('hidden');
+
+      if (!textLeft.value.trim() && !textRight.value.trim()) {
+        showError('Please enter text in at least one box');
+        return;
+      }
+      if (a.length > 2000 || b.length > 2000) {
+        showError('Text is too large (max 2000 lines per side). Please narrow the comparison.');
+        return;
+      }
+
+      const ops = lcsLines(a, b);
+      const rows = [];
+      let i = 0;
+      while (i < ops.length) {
+        const op = ops[i];
+        if (op.t === 's') { rows.push({ type: 'same', a: a[op.ai], b: b[op.bi] }); i++; continue; }
+        const dels = [], adds = [];
+        while (i < ops.length && ops[i].t === 'd') { dels.push(a[ops[i].ai]); i++; }
+        while (i < ops.length && ops[i].t === 'a') { adds.push(b[ops[i].bi]); i++; }
+        if (dels.length > 0 && adds.length > 0 && dels.length === adds.length) {
+          for (let k = 0; k < dels.length; k++) {
+            rows.push({ type: 'mod', htmlA: diffChars(dels[k], adds[k]).leftHtml, htmlB: diffChars(dels[k], adds[k]).rightHtml });
+          }
+        } else {
+          dels.forEach((l) => rows.push({ type: 'del', a: l, b: '' }));
+          adds.forEach((l) => rows.push({ type: 'add', a: '', b: l }));
+        }
+      }
+
+      // 渲染
+      diffBody.innerHTML = '';
+      let added = 0, removed = 0, modified = 0, same = 0;
+      for (const r of rows) {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-2';
+        const cellA = document.createElement('div');
+        const cellB = document.createElement('div');
+        cellA.className = 'px-4 py-1 border-r border-slate-100 whitespace-pre-wrap break-words min-h-[1.5em]';
+        cellB.className = 'px-4 py-1 whitespace-pre-wrap break-words min-h-[1.5em]';
+        if (r.type === 'same') {
+          cellA.className += ' bg-white text-slate-700';
+          cellB.className += ' bg-white text-slate-700';
+          cellA.textContent = r.a; cellB.textContent = r.b;
+          same++;
+        } else if (r.type === 'del') {
+          cellA.className += ' bg-red-50 text-red-800';
+          cellB.className += ' bg-slate-50';
+          cellA.textContent = r.a; cellB.textContent = r.b;
+          removed++;
+        } else if (r.type === 'add') {
+          cellA.className += ' bg-slate-50';
+          cellB.className += ' bg-emerald-50 text-emerald-800';
+          cellA.textContent = r.a; cellB.textContent = r.b;
+          added++;
+        } else {
+          cellA.className += ' bg-amber-50 text-red-800';
+          cellB.className += ' bg-amber-50 text-emerald-800';
+          cellA.innerHTML = r.htmlA; cellB.innerHTML = r.htmlB;
+          modified++;
+        }
+        row.appendChild(cellA); row.appendChild(cellB);
+        diffBody.appendChild(row);
+      }
+
+      statAdded.textContent = '+' + added + ' added';
+      statRemoved.textContent = '-' + removed + ' removed';
+      statModified.textContent = '~' + modified + ' modified';
+      statSame.textContent = same + ' unchanged';
+      stats.classList.remove('hidden');
+      diffView.classList.remove('hidden');
+    }
+
+    if (compareBtn) { compareBtn.addEventListener('click', compare); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      textLeft.value = '';
+      textRight.value = '';
+      stats.classList.add('hidden');
+      diffView.classList.add('hidden');
+      diffBody.innerHTML = '';
+      errorOutput.classList.add('hidden');
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      stats.classList.add('hidden');
+      diffView.classList.add('hidden');
+    }
+  </script>
+</Layout>

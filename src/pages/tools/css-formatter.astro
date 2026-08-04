@@ -1,0 +1,391 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'css-formatter',
+  title: 'CSS Formatter - Free Online CSS Beautifier',
+  description: 'Format and minify CSS online for free. Beautify messy CSS into readable indented code or compress it for production. Keeps comments and strings intact. No signup required.',
+  keywords: 'css formatter, css beautifier, format css online, css pretty print, css formatter online, css minifier, minify css, css formatter tool',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to format CSS online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your messy CSS into the input box and click 'Format'. Rules are placed on separate lines, declarations are indented, and selectors are cleaned up automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the formatter preserve comments and strings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Comments are kept on their own lines, and string values (like font-family: 'Open Sans') are preserved exactly as written."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Minify button do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Minify removes comments and unnecessary whitespace, producing compact CSS that is smaller to download while keeping the same behavior. Ideal for production."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this CSS formatter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my CSS data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All processing happens in your browser. Your CSS never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🧹 CSS Formatter
+      </h1>
+      <p class="text-lg text-slate-600">
+        Beautify messy CSS or compress it for production instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your CSS:
+        </div>
+        <textarea
+          id="css-input"
+          class="w-full h-[480px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={".box{color:red;margin:0 auto}\n@media (max-width:600px){.box{padding:10px}}"}
+        ></textarea>
+        <p class="text-xs text-slate-500 mt-1">
+          💡 Tip: Format makes it readable; Minify makes it tiny for production
+        </p>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="format-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          ✨ Format CSS
+        </button>
+        <button
+          id="minify-btn"
+          class="bg-violet-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-violet-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🗜️ Minify CSS
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 Output:
+        </div>
+        <textarea
+          id="css-output"
+          class="w-full h-[480px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Formatted or minified CSS will appear here..."
+        ></textarea>
+      </div>
+
+      <!-- 复制按钮 -->
+      <button
+        id="copy-btn"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+      >
+        📋 Copy to Clipboard
+      </button>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use CSS Formatter?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your CSS</strong> into the input box</li>
+        <li><strong>Click "Format CSS"</strong> for readable indented output, or <strong>"Minify CSS"</strong> for compact output</li>
+        <li><strong>Copy the result</strong> back to your project</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: CSS Formatting
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Before (Messy):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>.box&#123;color:red;margin:0 auto&#125;
+@media (max-width:600px)&#123;.box&#123;padding:10px&#125;&#125;</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">After (Formatted):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>.box &#123;
+  color: red;
+  margin: 0 auto;
+&#125;
+
+@media (max-width: 600px) &#123;
+  .box &#123;
+    padding: 10px;
+  &#125;
+&#125;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to format CSS online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your messy CSS into the input box and click 'Format'. Rules are placed on separate lines, declarations are indented, and selectors are cleaned up automatically.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does the formatter preserve comments and strings?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Comments are kept on their own lines, and string values (like font-family: 'Open Sans') are preserved exactly as written.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            What does the Minify button do?
+          </h3>
+          <p class="text-slate-600">
+            Minify removes comments and unnecessary whitespace, producing compact CSS that is smaller to download while keeping the same behavior. Ideal for production.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this CSS formatter free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my CSS data private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All processing happens in your browser. Your CSS never leaves your device and is never uploaded to any server.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-minifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Minifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/html-escape" class="text-indigo-600 hover:text-indigo-800 font-medium">HTML Escape/Unescape</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- CSS 格式化 / 压缩（零依赖手写）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const formatBtn = document.getElementById('format-btn');
+    const minifyBtn = document.getElementById('minify-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const cssInput = document.getElementById('css-input');
+    const cssOutput = document.getElementById('css-output');
+    const errorOutput = document.getElementById('error-output');
+
+    // 分词：字符串/注释/标点/单词/空白
+    function tokenizeCss(css) {
+      const tokens = [];
+      const re = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\*[\s\S]*?\*\/|[\{\}\:;,\(\)\[\]]|[^\s\{\}\:;,\(\)\[\]]+|\s+)/g;
+      let m;
+      while ((m = re.exec(css)) !== null) {
+        const v = m[1];
+        if (/^\s+$/.test(v)) tokens.push({ type: 'ws', value: v });
+        else if (v[0] === '/' && v[1] === '*') tokens.push({ type: 'comment', value: v });
+        else if (v[0] === '"' || v[0] === "'") tokens.push({ type: 'string', value: v });
+        else tokens.push({ type: 'word', value: v });
+      }
+      return tokens;
+    }
+
+    // 格式化：规则分行、声明缩进、伪类冒号不加空格
+    function formatCss(css) {
+      if (!css) return '';
+      const tokens = tokenizeCss(css);
+      let out = '';
+      let depth = 0;
+      let parenDepth = 0;
+      const pad = (n) => '  '.repeat(n);
+      const trimEnd = () => { out = out.replace(/[ \t]+$/, ''); };
+      const nl = () => { if (!out.endsWith('\n')) out += '\n'; };
+
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i];
+        if (t.type === 'ws') {
+          // 单词间保留单个空格，标点旁由各处理器统一控制
+          const prevT = tokens[i - 1], nextT = tokens[i + 1];
+          if (prevT && nextT && prevT.type !== 'ws' && nextT.type !== 'ws') {
+            const a = prevT.value.slice(-1);
+            const b = nextT.value[0];
+            const drop = '{(;,:' .includes(a) || '{};,):'.includes(b);
+            if (!drop) out += ' ';
+          }
+          continue;
+        }
+        if (t.type === 'comment') {
+          out += (out === '' || /[ \n]$/.test(out)) ? t.value : ' ' + t.value;
+          continue;
+        }
+        const v = t.value;
+        if (v === '{') { trimEnd(); out += ' {\n' + pad(depth + 1); depth++; continue; }
+        if (v === '}') {
+          const wasDepth = depth;
+          depth = Math.max(0, depth - 1);
+          trimEnd();
+          // 缺末位分号时补上（仅声明块，非嵌套 }
+          if (wasDepth > 0 && !/[;}]$/.test(out.trim())) out += ';';
+          nl();
+          out += pad(depth) + '}' + '\n';
+          continue;
+        }
+        if (v === ';') { trimEnd(); out += ';\n' + pad(depth); continue; }
+        if (v === ':') { trimEnd(); out += (depth > 0 || parenDepth > 0) ? ': ' : ':'; continue; }
+        if (v === ',') { trimEnd(); out += ', '; continue; }
+        if (v === '(') { out += '('; parenDepth++; continue; }
+        if (v === ')') { parenDepth = Math.max(0, parenDepth - 1); out += ')'; continue; }
+        out += v;
+      }
+      return out.trim() + '\n';
+    }
+
+    // 压缩：去注释、折叠空白、去掉标点周围空格（字符串原样保留）
+    function minifyCss(css) {
+      if (!css) return '';
+      const tokens = tokenizeCss(css);
+      let out = '';
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i];
+        if (t.type === 'comment') continue;
+        if (t.type === 'ws') {
+          const prevT = tokens[i - 1], nextT = tokens[i + 1];
+          if (prevT && nextT && prevT.type !== 'ws' && nextT.type !== 'ws') {
+            const a = prevT.value.slice(-1);
+            const b = nextT.value[0];
+            const noSpace = '{};,>:'.includes(a) || '{};,>:'.includes(b);
+            if (!noSpace) out += ' ';
+          }
+          continue;
+        }
+        if (t.value === ';') {
+          // 跳过右花括号前最后一个分号
+          let j = i + 1;
+          while (j < tokens.length && tokens[j].type === 'ws') j++;
+          if (tokens[j] && tokens[j].value === '}') continue;
+        }
+        out += t.value;
+      }
+      return out;
+    }
+
+    function run(mode) {
+      const input = cssInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!input.trim()) {
+        showError('Please enter CSS to ' + mode);
+        return;
+      }
+
+      cssOutput.value = mode === 'format' ? formatCss(input) : minifyCss(input);
+      if (copyBtn) { copyBtn.classList.remove('hidden'); }
+    }
+
+    if (formatBtn) { formatBtn.addEventListener('click', () => run('format')); }
+    if (minifyBtn) { minifyBtn.addEventListener('click', () => run('minify')); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      cssInput.value = '';
+      cssOutput.value = '';
+      if (copyBtn) { copyBtn.classList.add('hidden'); }
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      cssOutput.select();
+      document.execCommand('copy');
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = originalText; }, 2000);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      cssOutput.value = '';
+      if (copyBtn) { copyBtn.classList.add('hidden'); }
+    }
+  </script>
+</Layout>

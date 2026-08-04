@@ -1,0 +1,401 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'number-base-converter',
+  title: 'Number Base Converter - Free Online Base Converter',
+  description: 'Convert numbers between binary, octal, decimal, and hexadecimal online for free. Supports negative numbers, decimals, and very large integers. No signup required.',
+  keywords: 'number base converter, base converter, binary to decimal, decimal to hex, hex to binary, binary converter, hex converter, octal converter, base conversion',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to convert between number bases online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter a number, choose its base (decimal, binary, octal, or hexadecimal), and click 'Convert'. The value in all four bases appears instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is hexadecimal used for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hexadecimal (base 16) is widely used in programming and computing as a compact way to represent binary values, such as memory addresses and color codes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this converter support negative and decimal numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Negative numbers are converted with a minus sign, and decimal fractions are converted with a radix point (e.g., 10.5 in decimal becomes 1010.1 in binary)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it convert very large numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Integer conversion uses BigInt, so arbitrarily large integers are converted exactly without precision loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this number base converter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🔢 Number Base Converter
+      </h1>
+      <p class="text-lg text-slate-600">
+        Convert numbers between decimal, binary, octal, and hexadecimal instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          🔢 Enter a number:
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="num-input"
+            type="text"
+            class="flex-1 p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none"
+            placeholder="255"
+            spellcheck="false"
+          />
+          <select
+            id="base-select"
+            class="p-4 border-2 border-slate-200 rounded-xl font-medium text-slate-700 bg-white focus:border-indigo-500 focus:outline-none"
+          >
+            <option value="10">Decimal (10)</option>
+            <option value="16">Hexadecimal (16)</option>
+            <option value="8">Octal (8)</option>
+            <option value="2">Binary (2)</option>
+          </select>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">
+          💡 Tip: For hex you can use 0x prefix; for binary 0b; for octal 0o
+        </p>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="convert-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          ✨ Convert
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 结果区 -->
+      <div id="results" class="hidden space-y-3">
+        <div class="block text-sm font-semibold text-slate-700 mb-1">
+          📄 Results:
+        </div>
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="sm:w-36 shrink-0 text-sm font-semibold text-slate-700">Decimal</div>
+          <input id="res-dec" class="flex-1 min-w-0 p-2 border border-slate-200 rounded-lg font-mono text-sm bg-white" readonly>
+          <button type="button" class="copy-row bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-200 transition-colors shrink-0" data-target="res-dec">Copy</button>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="sm:w-36 shrink-0 text-sm font-semibold text-slate-700">Hexadecimal</div>
+          <input id="res-hex" class="flex-1 min-w-0 p-2 border border-slate-200 rounded-lg font-mono text-sm bg-white" readonly>
+          <button type="button" class="copy-row bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-200 transition-colors shrink-0" data-target="res-hex">Copy</button>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="sm:w-36 shrink-0 text-sm font-semibold text-slate-700">Octal</div>
+          <input id="res-oct" class="flex-1 min-w-0 p-2 border border-slate-200 rounded-lg font-mono text-sm bg-white" readonly>
+          <button type="button" class="copy-row bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-200 transition-colors shrink-0" data-target="res-oct">Copy</button>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="sm:w-36 shrink-0 text-sm font-semibold text-slate-700">Binary</div>
+          <input id="res-bin" class="flex-1 min-w-0 p-2 border border-slate-200 rounded-lg font-mono text-sm bg-white" readonly>
+          <button type="button" class="copy-row bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-200 transition-colors shrink-0" data-target="res-bin">Copy</button>
+        </div>
+      </div>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use Number Base Converter?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Enter a number</strong> and select its base</li>
+        <li><strong>Click "Convert"</strong> to see the value in all four bases</li>
+        <li><strong>Copy any result</strong> with its Copy button</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: Base Conversion
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Input (Decimal 255):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>255</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Outputs:</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>Hex:      ff
+Octal:    377
+Binary:   11111111</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to convert between number bases online?
+          </h3>
+          <p class="text-slate-600">
+            Enter a number, choose its base (decimal, binary, octal, or hexadecimal), and click 'Convert'. The value in all four bases appears instantly.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            What is hexadecimal used for?
+          </h3>
+          <p class="text-slate-600">
+            Hexadecimal (base 16) is widely used in programming and computing as a compact way to represent binary values, such as memory addresses and color codes.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does this converter support negative and decimal numbers?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Negative numbers are converted with a minus sign, and decimal fractions are converted with a radix point (e.g., 10.5 in decimal becomes 1010.1 in binary).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Can it convert very large numbers?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Integer conversion uses BigInt, so arbitrarily large integers are converted exactly without precision loss.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this number base converter free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/hash-generator" class="text-indigo-600 hover:text-indigo-800 font-medium">Hash Generator</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/uuid-generator" class="text-indigo-600 hover:text-indigo-800 font-medium">UUID Generator</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/timestamp-converter" class="text-indigo-600 hover:text-indigo-800 font-medium">Timestamp Converter</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- 进制转换（零依赖，BigInt 支持大整数，支持负数/小数）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const convertBtn = document.getElementById('convert-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const numInput = document.getElementById('num-input');
+    const baseSelect = document.getElementById('base-select');
+    const results = document.getElementById('results');
+    const errorOutput = document.getElementById('error-output');
+
+    const RESULT_IDS = { 2: 'res-bin', 8: 'res-oct', 10: 'res-dec', 16: 'res-hex' };
+    const BASE_LABELS = { 2: 'Binary', 8: 'Octal', 10: 'Decimal', 16: 'Hexadecimal' };
+
+    // 校验某个进制下的数字字符
+    function checkDigits(str, base) {
+      for (const ch of str) {
+        if (Number.isNaN(parseInt(ch, base))) {
+          throw new Error('Invalid digit "' + ch + '" for base ' + base);
+        }
+      }
+    }
+
+    // 整数字符串按进制解析为 BigInt（精确无精度损失）
+    function parseInteger(str, base) {
+      let acc = 0n;
+      for (const ch of str) {
+        acc = acc * BigInt(base) + BigInt(parseInt(ch, base));
+      }
+      return acc;
+    }
+
+    // 小数字符串按进制转十进制值（0~1）
+    function fracToDecimal(fracStr, base) {
+      let result = 0;
+      let power = base;
+      for (const ch of fracStr) {
+        result += parseInt(ch, base) / power;
+        power *= base;
+      }
+      return result;
+    }
+
+    // 十进制小数转目标进制字符串
+    function fracToBase(f, base, maxDigits) {
+      let out = '';
+      let val = f;
+      for (let i = 0; i < maxDigits; i++) {
+        val *= base;
+        const digit = Math.floor(val);
+        out += digit.toString(base);
+        val -= digit;
+        if (val < 1e-12) break;
+      }
+      return out;
+    }
+
+    // 主转换：输入字符串 + 源进制 → 四个进制结果
+    function convertNumber(input, srcBase) {
+      const trimmed = input.trim();
+      if (!trimmed) throw new Error('Please enter a number');
+
+      let sign = '';
+      let body = trimmed;
+      if (body[0] === '-' || body[0] === '+') {
+        sign = body[0] === '-' ? '-' : '';
+        body = body.slice(1);
+      }
+      // 去除 0x / 0b / 0o 前缀
+      if (srcBase === 16 && /^0[xX]/.test(body)) body = body.slice(2);
+      if (srcBase === 2 && /^0[bB]/.test(body)) body = body.slice(2);
+      if (srcBase === 8 && /^0[oO]/.test(body)) body = body.slice(2);
+
+      const dot = body.indexOf('.');
+      const intStr = dot === -1 ? body : body.slice(0, dot);
+      const fracStr = dot === -1 ? '' : body.slice(dot + 1);
+      if (!intStr && !fracStr) throw new Error('Please enter a number');
+      if (intStr) checkDigits(intStr, srcBase);
+      if (fracStr) checkDigits(fracStr, srcBase);
+
+      const intPart = intStr ? parseInteger(intStr, srcBase) : 0n;
+      const fracPart = fracStr ? fracToDecimal(fracStr, srcBase) : 0;
+
+      const out = {};
+      [2, 8, 10, 16].forEach((base) => {
+        let intOut = intPart.toString(base);
+        if (sign) intOut = sign + intOut;
+        if (fracPart > 0) {
+          out[base] = intOut + '.' + fracToBase(fracPart, base, 24);
+        } else {
+          out[base] = intOut;
+        }
+      });
+      return out;
+    }
+
+    function convert() {
+      errorOutput.classList.add('hidden');
+
+      const srcBase = Number(baseSelect.value);
+      let result;
+      try {
+        result = convertNumber(numInput.value, srcBase);
+      } catch (e) {
+        showError(e.message);
+        return;
+      }
+
+      [2, 8, 10, 16].forEach((base) => {
+        const el = document.getElementById(RESULT_IDS[base]);
+        el.value = result[base];
+        if (srcBase === base) {
+          // 源进制行高亮提示
+          el.classList.add('bg-indigo-50');
+        } else {
+          el.classList.remove('bg-indigo-50');
+        }
+      });
+
+      results.classList.remove('hidden');
+    }
+
+    // 行复制按钮（data-target 指向结果输入框）
+    document.querySelectorAll('.copy-row').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (!target || !target.value) return;
+        target.select();
+        document.execCommand('copy');
+        const original = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      });
+    });
+
+    if (convertBtn) { convertBtn.addEventListener('click', convert); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      numInput.value = '';
+      results.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      results.classList.add('hidden');
+    }
+  </script>
+</Layout>

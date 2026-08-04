@@ -475,5 +475,139 @@
     "status": "live",
     "url": "/tools/sql-formatter",
     "createdDate": "2026-08-03"
+  },
+  {
+    "slug": "yaml-to-json",
+    "title": "YAML to JSON",
+    "shortTitle": "YAML to JSON",
+    "description": "Convert YAML to JSON online for free. Paste your YAML and instantly get valid JSON output. Supports nested mappings, lists, and common data types. No signup required.",
+    "icon": "🗂️",
+    "keywords": [
+      "yaml to json",
+      "yaml converter",
+      "convert yaml to json",
+      "yaml to json online",
+      "yaml to json python",
+      "yaml parser",
+      "yaml to json converter online",
+      "yaml to json tool"
+    ],
+    "category": "converter",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/yaml-to-json",
+    "createdDate": "2026-08-04"
+  },
+  {
+    "slug": "text-case-converter",
+    "title": "Text Case Converter",
+    "shortTitle": "Text Case Converter",
+    "description": "Convert text between cases online for free. Transform text to UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case, and more instantly. No signup required.",
+    "icon": "🔠",
+    "keywords": [
+      "text case converter",
+      "case converter",
+      "convert text case",
+      "uppercase converter",
+      "lowercase converter",
+      "title case converter",
+      "camel case converter",
+      "snake case converter",
+      "text transform"
+    ],
+    "category": "converter",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/text-case-converter",
+    "createdDate": "2026-08-04"
+  },
+  {
+    "slug": "number-base-converter",
+    "title": "Number Base Converter",
+    "shortTitle": "Number Base Converter",
+    "description": "Convert numbers between binary, octal, decimal, and hexadecimal online for free. Supports negative numbers, decimals, and very large integers. No signup required.",
+    "icon": "🔢",
+    "keywords": [
+      "number base converter",
+      "base converter",
+      "binary to decimal",
+      "decimal to hex",
+      "hex to binary",
+      "binary converter",
+      "hex converter",
+      "octal converter",
+      "base conversion"
+    ],
+    "category": "converter",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/number-base-converter",
+    "createdDate": "2026-08-04"
+  },
+  {
+    "slug": "css-formatter",
+    "title": "CSS Formatter",
+    "shortTitle": "CSS Formatter",
+    "description": "Format and minify CSS online for free. Beautify messy CSS into readable indented code or compress it for production. Keeps comments and strings intact. No signup required.",
+    "icon": "🧹",
+    "keywords": [
+      "css formatter",
+      "css beautifier",
+      "format css online",
+      "css pretty print",
+      "css formatter online",
+      "css minifier",
+      "minify css",
+      "css formatter tool"
+    ],
+    "category": "formatter",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/css-formatter",
+    "createdDate": "2026-08-04"
+  },
+  {
+    "slug": "word-counter",
+    "title": "Word Counter",
+    "shortTitle": "Word Counter",
+    "description": "Count words, characters, lines, paragraphs, and sentences online for free. Get instant reading time estimates as you type. No signup required.",
+    "icon": "📊",
+    "keywords": [
+      "word counter",
+      "word count",
+      "character counter",
+      "count words online",
+      "word count tool",
+      "character count",
+      "reading time calculator",
+      "word counter free"
+    ],
+    "category": "converter",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/word-counter",
+    "createdDate": "2026-08-04"
+  },
+  {
+    "slug": "text-diff",
+    "title": "Text Diff",
+    "shortTitle": "Text Diff",
+    "description": "Compare two texts online for free. Find added, removed, and modified lines instantly with line-level and character-level highlighting. No signup required.",
+    "icon": "🆚",
+    "keywords": [
+      "text diff",
+      "text comparison",
+      "diff checker",
+      "compare text online",
+      "text diff tool",
+      "difference checker",
+      "compare two texts",
+      "diff text online"
+    ],
+    "category": "comparison",
+    "priority": "high",
+    "status": "live",
+    "url": "/tools/text-diff",
+    "createdDate": "2026-08-04"
   }
 ]
