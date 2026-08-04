@@ -1,6 +1,6 @@
 # Tool Site — SEO 优化的在线工具站
 
-> Astro 5 SSG + Tailwind CDN + Vanilla JS · 纯客户端处理 · 零后端零成本 · Vercel 自动部署
+> Astro 5 SSG + Tailwind CSS（构建期本地编译）+ Vanilla JS · 纯客户端处理 · 零后端零成本 · Vercel 自动部署
 > 部署地址：`https://tool-site-liart.vercel.app`
 
 ## 🚀 快速开始
@@ -25,10 +25,12 @@ npm run preview
 tool-site/
 ├── src/
 │   ├── layouts/
-│   │   └── Layout.astro        # 基础布局：SEO meta + GA4 + Plausible(PROD) + Tailwind CDN + nav/footer
+│   │   └── Layout.astro        # 基础布局：SEO meta + GA4 + Plausible(PROD) + 引入 global.css + nav/footer
 │   ├── pages/
 │   │   ├── index.astro         # 首页工具卡片
 │   │   └── tools/*.astro       # 工具页（文件路径 = URL，kebab-case）
+│   ├── styles/
+│   │   └── global.css          # Tailwind v4 构建期入口（@import "tailwindcss" + 基础排版）
 │   └── content/
 │       └── tools.json          # 全站工具元数据（slug/title/description/keywords/category...）
 ├── public/                     # sitemap.xml、robots.txt、google 站点验证文件
@@ -41,9 +43,9 @@ tool-site/
 └── package.json
 ```
 
-> ⚠️ 注意：样式全用 **Tailwind CDN**（Layout 内引用），**没有** `src/styles/global.css`，也没有 global.css 文件，别按旧文档去找。
+> ⚠️ 样式：**Tailwind v4 构建期本地编译**（入口 `src/styles/global.css`，经 `@tailwindcss/vite` 插件），不再依赖 Play CDN。新增工具类无需配置，构建时自动扫描 `.astro` 源码生成。
 
-## 🛠 工具清单（18 个活跃）
+## 🛠 工具清单（27 个活跃）
 
 | Slug | 工具 |
 |---|---|
@@ -65,6 +67,15 @@ tool-site/
 | qr-code-generator | 二维码生成 |
 | lorem-ipsum-generator | Lorem Ipsum 占位文本 |
 | regex-tester | 正则测试 |
+| html-escape | HTML 实体转义/反转义 |
+| markdown-to-html | Markdown 转 HTML |
+| sql-formatter | SQL 格式化 |
+| yaml-to-json | YAML 转 JSON |
+| text-case-converter | 文本大小写转换（10 种） |
+| number-base-converter | 进制转换 |
+| css-formatter | CSS 格式化/压缩 |
+| word-counter | 字数统计 |
+| text-diff | 文本差异对比 |
 
 > `csv-to-json` 在 `tools.json` 里有数据，但页面是 `_csv-to-json.astro`（下划线前缀 = 暂不进路由），首页也无卡片。改它前先确认是否要重新上线。
 
@@ -73,7 +84,7 @@ tool-site/
 - ✅ Day 1: 关键词挖掘（Programmatic SEO 工具词）
 - ✅ Day 2: Astro 工具页模板（Layout + json-to-csv 首页，FAQPage JSON-LD）
 - ✅ Day 3: 部署 + SEO 优化（Vercel + sitemap.xml + robots.txt + GA4/Plausible）
-- ✅ Day 4: 新增工具页（JSON 系、编码系、生成系、转换系共 18 个）
+- ✅ Day 4: 新增工具页（JSON 系、编码系、生成系、转换系，逐步扩充至 27 个）
 - ✅ Day 5: 内容增强（FAQ、Related Tools 互链、示例、关键词覆盖）
 - ✅ Day 6: 流量监控（GA4 全环境 + Plausible 仅生产）
 - ✅ Day 7: 标准化流程（AGENTS.md 开发规范 + 8 步新增工具流程 + 自动循环）

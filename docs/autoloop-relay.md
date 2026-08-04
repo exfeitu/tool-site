@@ -6,28 +6,28 @@
 
 ## 运行计数
 
-- 完成轮次：**5**
+- 完成轮次：**11**
 
 ## 当前 Todo
 
-1. **新增工具页：yaml-to-json**（YAML 转 JSON，纯客户端手写 YAML 解析器优先，英文 UI，走 8 步流程）
+1. **新增工具页：json-to-yaml**（JSON 转 YAML，纯客户端手写转换器，与 yaml-to-json 互补，英文 UI，走 8 步流程）
 
 ## 待办队列
 
-- 新增工具页：text-case-converter（大小写/首字母转换）
-- 新增工具页：number-base-converter（二进制/八进制/十进制/十六进制互转）
-- 新增工具页：css-formatter（CSS 美化与压缩）
-- 新增工具页：word-counter（字数/词数/字符统计）
-- 新增工具页：text-diff（文本差异对比，行级高亮）
-- 首页卡片改为从 `src/content/tools.json` 用 `map()` 动态生成（消除 21 张手写卡片重复）
+- 新增工具页：html-previewer（HTML 代码实时渲染预览）
+- 新增工具页：unit-converter（通用单位换算：长度/重量/温度/数据）
+- 新增工具页：csv-viewer（CSV 表格预览/格式化）
+- 新增工具页：base64-image（图片转 Base64 / Base64 转图片）
+- 新增工具页：text-to-slug（URL slug 生成器）
+- 首页卡片改为从 `src/content/tools.json` 用 `map()` 动态生成（消除 27 张手写卡片重复）
 - Layout.astro 导航覆盖更多工具链接
 
 ## 完成日志
 
-- [2026-08-03 22:44] 新增 sql-formatter 工具页（8 步流程）：创建 `src/pages/tools/sql-formatter.astro`，手写零依赖 SQL 格式化器（分词器保留字符串/注释/转义、子句换行缩进、JOIN 内联 ON、聚合函数大写、SELECT 列表逐列换行、DELETE FROM 内联），5 条 FAQ JSON-LD；同步 tools.json、首页卡片、sitemap（lastmod 2026-08-03）。验证：build 通过（22 页）、JSON-LD 5 Questions、数量核对 21 工具 = 21 卡片 = 21 工具 URL、**格式化器 10/10 功能测试通过** ✓。⚠️ 踩坑记录：脚本字符串 `'/*'` 的字面量 `/*` 会被 Astro 编译器当注释开头吞掉后续脚本（构建静默丢弃、无报错），已改用字符索引判断 `t.raw[0]==='/' && t.raw[1]==='*'` 规避，并保留 `is:inline`。未 commit（工作区大量历史改动待批量处理）
-- [2026-08-03 20:28] 新增 markdown-to-html 工具页（8 步流程）：创建 `src/pages/tools/markdown-to-html.astro`，手写零依赖解析器（标题/粗斜体/行内代码/围栏代码块/列表/引用/链接/图片/分割线/段落 + HTML 先转义防 XSS），支持实时预览 + 复制 + 下载 HTML；6 条 FAQ JSON-LD。同步 tools.json、首页卡片、sitemap（lastmod 2026-08-03）。验证：build 通过（21 页）、JSON-LD 6 Questions、数量核对 20 工具 = 20 卡片 = 20 工具 URL、**解析器 10/10 功能测试通过**（含 XSS 转义）✓。未 commit（工作区大量历史改动待批量处理）
-- [2026-08-03 18:28] 新增 html-escape 工具页（8 步流程）：创建 `src/pages/tools/html-escape.astro`（转义/反转义 + 5 条 FAQ JSON-LD + 示例 + 相关工具），追加 tools.json 记录、首页卡片、sitemap URL（lastmod 2026-08-03）。验证：build 通过（20 页）、渲染页 JSON-LD 5 Questions、数量核对 19 工具 = 19 卡片 = 19 活跃页 = sitemap 20 ✓。未 commit（工作区仍有大量历史未提交改动，待批量处理）
-- [autoloop 早期（已 compact）] 完成 2 轮：修正 astro.config.mjs site 域名、修复 README 过时内容（删 global.css 引用、补 18 工具清单、Day1-7 进度），均已 build/grep 验证
+- [2026-08-04 18:0x] **Tailwind 去 CDN 改本地构建**（响应用户反馈"页面简陋"）：根因是样式依赖 `cdn.tailwindcss.com` Play CDN 运行时编译，用户网络访问不到则整站无样式。已装 `tailwindcss@4 + @tailwindcss/vite`，新建 `src/styles/global.css`（@import "tailwindcss" + 基础排版），`astro.config.mjs` 加插件，Layout 删 CDN script 与内联 `<style>` 改引 global.css。验证：build 通过（28 页）、生成静态 CSS（35KB）含全部工具类（bg-indigo-600/rounded-2xl/h-[640px] 等）、产物无 cdn.tailwindcss 残留、preview 首页 200。同步更新 AGENTS.md/README（技术栈、global.css、工具清单 27 个）
+- [2026-08-04 12:45] 新增 text-diff 工具页（8 步流程）：创建 `src/pages/tools/text-diff.astro`，手写零依赖 LCS 行级 diff（最长公共子序列动态规划）+ 修改行字符级 diff（del/ins 标记高亮），双文本并排视图 + 增删改统计徽章 + 颜色图例，2000 行上限；5 条 FAQ JSON-LD。同步 tools.json、首页卡片、sitemap（lastmod 2026-08-04）。验证：build 通过（28 页）、JSON-LD 5 Questions、数量核对 27 工具 = 27 卡片 = 27 工具 URL、**diff 8/8 功能测试通过**（含 HTML 转义安全）✓。未 commit
+- [2026-08-04 08:40] 新增 word-counter 工具页（8 步流程）：实时统计词/字符（含/不含空格）/行/段落/句子，阅读时长按 200 词/分钟估算，输入即更新无需按钮；5 条 FAQ JSON-LD。验证：build 通过（27 页）、**统计 7/7 + 阅读时长功能测试通过**。未 commit
+- [autoloop 早期（已 compact）] 累计 9 轮：README/域名修复、UI 重设计 + FAQ JSON-LD 修复、html-escape、markdown-to-html、sql-formatter、yaml-to-json、text-case-converter、number-base-converter、css-formatter（均 build/功能测试/数量核对验证；首批已 commit+push 上线）
 
 ## 新 Todo 生成规则（每次运行结束时按此生成 1 条）
 

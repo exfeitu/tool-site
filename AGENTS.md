@@ -1,6 +1,6 @@
 # AGENTS.md — ToolSite 开发规范
 
-> SEO 优化的在线工具站 · Astro 5 SSG + Tailwind CDN + Vanilla JS · 纯客户端处理 · Vercel 部署 · 零后端零成本
+> SEO 优化的在线工具站 · Astro 5 SSG + Tailwind CSS（构建期本地编译）+ Vanilla JS · 纯客户端处理 · Vercel 部署 · 零后端零成本
 
 ## 定位
 
@@ -8,7 +8,7 @@ Programmatic SEO 在线工具站。每个工具页 = 一个独立 `.astro` 页�
 
 ## 技术栈
 
-Astro 5.x SSG（output: static）| Tailwind CSS（CDN Play 版，见 Layout）| Vanilla JS（页面内 `<script>`）| JSON-LD 结构化数据（FAQPage）| GA4 + Plausible 统计 | Vercel 自动部署
+Astro 5.x SSG（output: static）| Tailwind CSS v4（构建期本地编译，`@tailwindcss/vite`，入口 `src/styles/global.css`）| Vanilla JS（页面内 `<script>`）| JSON-LD 结构化数据（FAQPage）| GA4 + Plausible 统计 | Vercel 自动部署
 
 ## 目录结构
 
@@ -16,10 +16,12 @@ Astro 5.x SSG（output: static）| Tailwind CSS（CDN Play 版，见 Layout）| 
 tool-site/
 ├── src/
 │   ├── layouts/
-│   │   └── Layout.astro      # 基础布局：SEO meta + GA4 + Plausible(PROD) + Tailwind CDN + nav/footer
+│   │   └── Layout.astro      # 基础布局：SEO meta + GA4 + Plausible(PROD) + 引入 global.css + nav/footer
 │   ├── pages/
 │   │   ├── index.astro       # 首页工具卡片（每新增工具需手写一张卡片）
 │   │   └── tools/*.astro     # 工具页（文件路径 = URL，kebab-case）
+│   ├── styles/
+│   │   └── global.css        # Tailwind v4 构建期入口（@import "tailwindcss" + 基础排版）
 │   └── content/
 │       └── tools.json        # 全站工具元数据（slug/title/description/keywords/category...）
 ├── public/                   # sitemap.xml、robots.txt、google 站点验证文件
@@ -55,7 +57,7 @@ tool-site/
 ## 代码规范
 
 - 路由/文件 kebab-case（`json-to-csv.astro`）；下划线前缀 `_x.astro` = 不进路由
-- 样式：Tailwind CDN 工具类 + Layout 里少量内联 `<style>`，没有 global.css
+- 样式：Tailwind v4 工具类（构建期本地编译，新增工具类无需配置，扫描 `.astro` 源码自动生成）；基础排版在 `src/styles/global.css`
 - 全站无 TypeScript（纯 .astro + JS），`src/env.d.ts` 只是 Astro 类型引用
 - 每页独立 `<title>/<meta name="description">/<meta name="keywords">`（通过 Layout props 传）
 
