@@ -1,0 +1,376 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'xml-formatter',
+  title: 'XML Formatter - Free Online XML Beautifier',
+  description: 'Format and minify XML online for free. Beautify messy XML into readable indented code or compress it for production. Preserves comments and CDATA. No signup required.',
+  keywords: 'xml formatter, xml beautifier, format xml online, xml pretty print, xml formatter online, minify xml, xml viewer, xml formatter tool',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to format XML online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your messy XML into the input box and click 'Format'. Each tag is placed on its own line with proper indentation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it preserve comments and CDATA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. XML comments, CDATA sections, and processing instructions (like the XML declaration) are preserved in the formatted output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Minify button do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Minify removes indentation and whitespace-only text between tags, producing compact XML that is smaller to transfer or store."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this XML formatter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my XML data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All processing happens in your browser. Your XML never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        📐 XML Formatter
+      </h1>
+      <p class="text-lg text-slate-600">
+        Beautify messy XML or compress it for production instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your XML:
+        </div>
+        <textarea
+          id="xml-input"
+          class="w-full h-[400px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={'<root><item id="1">value</item><item id="2">other</item></root>'}
+        ></textarea>
+        <p class="text-xs text-slate-500 mt-1">
+          💡 Tip: Format makes it readable; Minify makes it compact
+        </p>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="format-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          ✨ Format XML
+        </button>
+        <button
+          id="minify-btn"
+          class="bg-violet-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-violet-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🗜️ Minify XML
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 Output:
+        </div>
+        <textarea
+          id="xml-output"
+          class="w-full h-[400px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Formatted or minified XML will appear here..."
+        ></textarea>
+      </div>
+
+      <!-- 复制按钮 -->
+      <button
+        id="copy-btn"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+      >
+        📋 Copy to Clipboard
+      </button>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use XML Formatter?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your XML</strong> into the input box</li>
+        <li><strong>Click "Format XML"</strong> for readable indented output, or <strong>"Minify XML"</strong> for compact output</li>
+        <li><strong>Copy the result</strong> back to your project</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: XML Formatting
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Before (Messy):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&lt;root&gt;&lt;item&gt;1&lt;/item&gt;&lt;item&gt;2&lt;/item&gt;&lt;/root&gt;</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">After (Formatted):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&lt;root&gt;
+  &lt;item&gt;1&lt;/item&gt;
+  &lt;item&gt;2&lt;/item&gt;
+&lt;/root&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to format XML online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your messy XML into the input box and click 'Format'. Each tag is placed on its own line with proper indentation.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does it preserve comments and CDATA?
+          </h3>
+          <p class="text-slate-600">
+            Yes. XML comments, CDATA sections, and processing instructions (like the XML declaration) are preserved in the formatted output.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            What does the Minify button do?
+          </h3>
+          <p class="text-slate-600">
+            Minify removes indentation and whitespace-only text between tags, producing compact XML that is smaller to transfer or store.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this XML formatter free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my XML data private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All processing happens in your browser. Your XML never leaves your device and is never uploaded to any server.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/xml-to-json" class="text-indigo-600 hover:text-indigo-800 font-medium">XML to JSON</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/css-formatter" class="text-indigo-600 hover:text-indigo-800 font-medium">CSS Formatter</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- XML 格式化 / 压缩（零依赖手写分词器）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const formatBtn = document.getElementById('format-btn');
+    const minifyBtn = document.getElementById('minify-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const xmlInput = document.getElementById('xml-input');
+    const xmlOutput = document.getElementById('xml-output');
+    const errorOutput = document.getElementById('error-output');
+
+    // 分词：注释/CDATA/声明/标签/文本
+    function tokenizeXml(xml) {
+      const tokens = [];
+      let i = 0;
+      while (i < xml.length) {
+        if (xml.startsWith('<!--', i)) {
+          const end = xml.indexOf('-->', i + 4);
+          if (end === -1) break;
+          tokens.push({ type: 'comment', value: xml.slice(i, end + 3) });
+          i = end + 3;
+        } else if (xml.startsWith('<![CDATA[', i)) {
+          const end = xml.indexOf(']]>', i + 9);
+          if (end === -1) break;
+          tokens.push({ type: 'cdata', value: xml.slice(i, end + 3) });
+          i = end + 3;
+        } else if (xml[i] === '<' && xml[i + 1] === '?') {
+          const end = xml.indexOf('?>', i + 2);
+          if (end === -1) break;
+          tokens.push({ type: 'decl', value: xml.slice(i, end + 2) });
+          i = end + 2;
+        } else if (xml[i] === '<') {
+          const end = xml.indexOf('>', i);
+          if (end === -1) break;
+          const tag = xml.slice(i, end + 1);
+          if (tag.startsWith('</')) tokens.push({ type: 'end', value: tag });
+          else if (tag.endsWith('/>')) tokens.push({ type: 'selfclose', value: tag });
+          else tokens.push({ type: 'start', value: tag });
+          i = end + 1;
+        } else {
+          const end = xml.indexOf('<', i);
+          const text = end === -1 ? xml.slice(i) : xml.slice(i, end);
+          tokens.push({ type: 'text', value: text });
+          i = end === -1 ? xml.length : end;
+        }
+      }
+      return tokens;
+    }
+
+    // 格式化：标签换行缩进，纯文本元素内联为 <tag>text</tag>
+    function formatXml(xml) {
+      if (!xml) return '';
+      const tokens = tokenizeXml(xml);
+      let out = '';
+      let depth = 0;
+      const pad = (n) => '  '.repeat(n);
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i];
+        if (t.type === 'text') {
+          const trimmed = t.value.trim();
+          if (trimmed) out += pad(depth) + trimmed + '\n';
+        } else if (t.type === 'start') {
+          const next = tokens[i + 1];
+          const next2 = tokens[i + 2];
+          // 纯文本元素：<tag>text</tag> 内联一行
+          if (next && next.type === 'text' && next.value.trim() && next2 && next2.type === 'end') {
+            out += pad(depth) + t.value + next.value.trim() + next2.value + '\n';
+            i += 2;
+            continue;
+          }
+          out += pad(depth) + t.value + '\n';
+          depth++;
+        } else if (t.type === 'end') {
+          depth = Math.max(0, depth - 1);
+          out += pad(depth) + t.value + '\n';
+        } else {
+          out += pad(depth) + t.value + '\n';
+        }
+      }
+      return out.trim() + '\n';
+    }
+
+    // 压缩：仅去掉标签间纯空白文本，元素内容原样保留
+    function minifyXml(xml) {
+      if (!xml) return '';
+      const tokens = tokenizeXml(xml);
+      let out = '';
+      for (const t of tokens) {
+        if (t.type === 'text') {
+          if (t.value.trim()) out += t.value;
+        } else {
+          out += t.value;
+        }
+      }
+      return out;
+    }
+
+    function run(mode) {
+      const input = xmlInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!input.trim()) {
+        showError('Please enter XML to ' + mode);
+        return;
+      }
+
+      xmlOutput.value = mode === 'format' ? formatXml(input) : minifyXml(input);
+      copyBtn.classList.remove('hidden');
+    }
+
+    if (formatBtn) { formatBtn.addEventListener('click', () => run('format')); }
+    if (minifyBtn) { minifyBtn.addEventListener('click', () => run('minify')); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      xmlInput.value = '';
+      xmlOutput.value = '';
+      copyBtn.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      xmlOutput.select();
+      document.execCommand('copy');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = original; }, 2000);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      xmlOutput.value = '';
+      copyBtn.classList.add('hidden');
+    }
+  </script>
+</Layout>

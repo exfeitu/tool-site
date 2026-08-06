@@ -1,0 +1,389 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'csv-viewer',
+  title: 'CSV Viewer - Free Online CSV Preview Tool',
+  description: 'Preview CSV online for free. Paste your CSV and instantly see it as a formatted table. Supports comma, tab, semicolon delimiters and quoted fields. No signup required.',
+  keywords: 'csv viewer, csv preview, csv to table, csv formatter, view csv online, csv parser, csv table online, csv to html table',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to preview CSV online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your CSV into the box and it renders as a formatted table instantly. Rows and columns are counted automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which delimiters are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Comma, tab, semicolon, and pipe are supported. In 'Auto' mode the delimiter is detected automatically from the first line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle quoted fields?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Fields wrapped in double quotes can contain delimiters and newlines, and doubled quotes are treated as an escaped quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this CSV viewer free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited files. All parsing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my CSV data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All parsing happens in your browser. Your CSV never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-6xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        📋 CSV Viewer
+      </h1>
+      <p class="text-lg text-slate-600">
+        Turn messy CSV into a clean table instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <div class="block text-sm font-semibold text-slate-700">
+            📝 Paste your CSV:
+          </div>
+          <select
+            id="delim-select"
+            class="p-2 border-2 border-slate-200 rounded-lg font-medium text-sm text-slate-700 bg-white focus:border-indigo-500 focus:outline-none"
+          >
+            <option value="auto">Delimiter: Auto</option>
+            <option value=",">Comma (,)</option>
+            <option value="\t">Tab</option>
+            <option value=";">Semicolon (;)</option>
+            <option value="|">Pipe (|)</option>
+          </select>
+        </div>
+        <textarea
+          id="csv-input"
+          class="w-full h-[320px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={'name,age,city\nAlice,30,New York\nBob,25,"London, UK"'}
+        ></textarea>
+        <p class="text-xs text-slate-500 mt-1">
+          💡 Tip: Quoted fields can contain delimiters (e.g., "London, UK")
+        </p>
+      </div>
+
+      <!-- 统计 -->
+      <div id="stats" class="hidden flex gap-3 mb-6">
+        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold" id="stat-dim">0 rows × 0 cols</span>
+      </div>
+
+      <!-- 表格 -->
+      <div id="table-wrap" class="hidden border-2 border-slate-200 rounded-xl overflow-auto max-h-[500px]">
+        <table id="csv-table" class="w-full text-sm border-collapse">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- 按钮 -->
+      <div class="flex gap-3 mt-4">
+        <button
+          id="copy-tsv-btn"
+          class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+        >
+          📋 Copy as TSV
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use CSV Viewer?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your CSV</strong> into the box</li>
+        <li><strong>Pick a delimiter</strong> or leave it on Auto</li>
+        <li><strong>See the table</strong> render instantly with row/column counts</li>
+        <li><strong>Copy as TSV</strong> to paste into a spreadsheet</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example
+      </h2>
+      <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>name,age,city
+Alice,30,New York
+Bob,25,"London, UK"</code></pre>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to preview CSV online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your CSV into the box and it renders as a formatted table instantly. Rows and columns are counted automatically.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Which delimiters are supported?
+          </h3>
+          <p class="text-slate-600">
+            Comma, tab, semicolon, and pipe are supported. In 'Auto' mode the delimiter is detected automatically from the first line.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does it handle quoted fields?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Fields wrapped in double quotes can contain delimiters and newlines, and doubled quotes are treated as an escaped quote.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Can I use this with Excel or Google Sheets data?
+          </h3>
+          <p class="text-slate-600">
+            Yes. CSV exported from Excel or Google Sheets parses correctly. Use 'Copy as TSV' to paste back into a spreadsheet.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this CSV viewer free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited files. All parsing happens locally in your browser.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/json-to-csv" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON to CSV</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-to-yaml" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON to YAML</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/xml-to-json" class="text-indigo-600 hover:text-indigo-800 font-medium">XML to JSON</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- CSV 解析为表格（零依赖，支持引号字段与多分隔符）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const csvInput = document.getElementById('csv-input');
+    const delimSelect = document.getElementById('delim-select');
+    const stats = document.getElementById('stats');
+    const statDim = document.getElementById('stat-dim');
+    const tableWrap = document.getElementById('table-wrap');
+    const tableHead = document.getElementById('table-head');
+    const tableBody = document.getElementById('table-body');
+    const copyTsvBtn = document.getElementById('copy-tsv-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const errorOutput = document.getElementById('error-output');
+
+    // 转义正则特殊字符
+    function escRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // 分隔符自动检测：取首行出现次数最多的候选
+    function detectDelim(firstLine) {
+      const candidates = [',', '\t', ';', '|'];
+      let best = ',', bestCount = -1;
+      for (const d of candidates) {
+        const re = new RegExp(escRegex(d), 'g');
+        const count = (firstLine.match(re) || []).length;
+        if (count > bestCount) { bestCount = count; best = d; }
+      }
+      return best;
+    }
+
+    // RFC-4180 风格 CSV 解析
+    function parseCsv(text, delim) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === delim) { row.push(field); field = ''; }
+          else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+          else if (ch === '\r') { /* 跳过 CR，处理 CRLF */ }
+          else field += ch;
+        }
+      }
+      if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    // 解析并渲染
+    function render() {
+      const text = csvInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!text.trim()) {
+        stats.classList.add('hidden');
+        tableWrap.classList.add('hidden');
+        copyTsvBtn.classList.add('hidden');
+        return;
+      }
+
+      let delim = delimSelect.value;
+      if (delim === 'auto') {
+        const firstLine = text.split('\n').find((l) => l.trim() !== '') || '';
+        delim = detectDelim(firstLine);
+      }
+
+      const rows = parseCsv(text, delim);
+      if (rows.length === 0) {
+        showError('No data found in the input');
+        return;
+      }
+
+      const colCount = Math.max(...rows.map((r) => r.length));
+      statDim.textContent = rows.length + ' rows × ' + colCount + ' cols';
+
+      // 表头（首行）
+      tableHead.innerHTML = '';
+      const headRow = document.createElement('tr');
+      for (let c = 0; c < colCount; c++) {
+        const th = document.createElement('th');
+        th.className = 'px-4 py-2 text-left font-semibold text-slate-700 bg-slate-100 border-b border-slate-200';
+        th.textContent = (rows[0][c] !== undefined) ? rows[0][c] : '';
+        headRow.appendChild(th);
+      }
+      tableHead.appendChild(headRow);
+
+      // 数据行
+      tableBody.innerHTML = '';
+      for (let r = 1; r < rows.length; r++) {
+        const tr = document.createElement('tr');
+        tr.className = r % 2 === 1 ? 'bg-white' : 'bg-slate-50';
+        for (let c = 0; c < colCount; c++) {
+          const td = document.createElement('td');
+          td.className = 'px-4 py-2 text-slate-700 border-b border-slate-100 align-top';
+          td.textContent = (rows[r][c] !== undefined) ? rows[r][c] : '';
+          tr.appendChild(td);
+        }
+        tableBody.appendChild(tr);
+      }
+
+      stats.classList.remove('hidden');
+      tableWrap.classList.remove('hidden');
+      copyTsvBtn.classList.remove('hidden');
+    }
+
+    // 实时渲染（防抖 300ms）
+    let timer = null;
+    if (csvInput) {
+      csvInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(render, 300);
+      });
+    }
+    if (delimSelect) { delimSelect.addEventListener('change', render); }
+
+    if (copyTsvBtn) { copyTsvBtn.addEventListener('click', () => {
+      const text = csvInput.value;
+      let delim = delimSelect.value;
+      if (delim === 'auto') {
+        const firstLine = text.split('\n').find((l) => l.trim() !== '') || '';
+        delim = detectDelim(firstLine);
+      }
+      const rows = parseCsv(text, delim);
+      const tsv = rows.map((r) => r.join('\t')).join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = tsv;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      const original = copyTsvBtn.textContent;
+      copyTsvBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyTsvBtn.textContent = original; }, 1500);
+    }); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      csvInput.value = '';
+      stats.classList.add('hidden');
+      tableWrap.classList.add('hidden');
+      copyTsvBtn.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      stats.classList.add('hidden');
+      tableWrap.classList.add('hidden');
+      copyTsvBtn.classList.add('hidden');
+    }
+  </script>
+</Layout>

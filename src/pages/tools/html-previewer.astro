@@ -1,0 +1,290 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'html-previewer',
+  title: 'HTML Previewer - Free Online HTML Preview Tool',
+  description: 'Preview HTML code online for free. Write HTML, CSS, and JavaScript and see the live result instantly. Perfect for testing web pages. No signup required.',
+  keywords: 'html preview, html previewer, html editor online, live html preview, html viewer, html renderer, html playground, test html online',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to preview HTML online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type or paste your HTML into the code box. The preview pane updates live as you type, rendering the result exactly as a browser would."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the preview run JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Scripts run inside a sandboxed iframe so you can test interactivity safely without affecting the rest of the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this HTML previewer free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited previews. All rendering happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my HTML code private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All previewing happens in your browser. Your code never leaves your device and is never uploaded to any server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I preview full pages with CSS and JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste a complete HTML document (with style and script tags) and it renders as a full page in the preview pane."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-6xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🖥️ HTML Previewer
+      </h1>
+      <p class="text-lg text-slate-600">
+        Write HTML, CSS, and JavaScript and see the live result instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 代码区 -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <div class="block text-sm font-semibold text-slate-700">
+            📝 HTML Code:
+          </div>
+          <span class="text-xs text-slate-500">Preview updates live as you type</span>
+        </div>
+        <textarea
+          id="code-input"
+          class="w-full h-[360px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={'<h1>Hello World</h1>\n<p>This is <b>bold</b> text</p>\n<button onclick="alert(\x27Hi\x27)">Click me</button>'}
+        ></textarea>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="run-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          ▶️ Run Preview
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 预览区 -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <div class="block text-sm font-semibold text-slate-700">
+            👁️ Live Preview:
+          </div>
+          <div class="flex gap-2">
+            <button
+              id="copy-btn"
+              class="bg-emerald-600 text-white px-4 py-1.5 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+            >
+              📋 Copy HTML
+            </button>
+            <button
+              id="download-btn"
+              class="bg-slate-200 text-slate-700 px-4 py-1.5 rounded-lg text-sm font-semibold hover:bg-slate-300 transition-all"
+            >
+              ⬇️ Download HTML
+            </button>
+          </div>
+        </div>
+        <iframe
+          id="preview-frame"
+          title="HTML Preview"
+          sandbox="allow-scripts allow-modals"
+          class="w-full h-[420px] border-2 border-slate-200 rounded-xl bg-white"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use HTML Previewer?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste or type your HTML</strong> into the code box</li>
+        <li><strong>Preview updates live</strong>, or click "Run Preview"</li>
+        <li><strong>Copy or download</strong> your HTML</li>
+        <li><strong>All rendering is local</strong> - your code never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example
+      </h2>
+      <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&lt;h1 style="color:indigo"&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;This is &lt;b&gt;bold&lt;/b&gt; and &lt;i&gt;italic&lt;/i&gt; text.&lt;/p&gt;
+&lt;button onclick="alert('Hi there')"&gt;Click me&lt;/button&gt;</code></pre>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to preview HTML online?
+          </h3>
+          <p class="text-slate-600">
+            Type or paste your HTML into the code box. The preview pane updates live as you type, rendering the result exactly as a browser would.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does the preview run JavaScript?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Scripts run inside a sandboxed iframe so you can test interactivity safely without affecting the rest of the page.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this HTML previewer free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited previews. All rendering happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my HTML code private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All previewing happens in your browser. Your code never leaves your device and is never uploaded to any server.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Can I preview full pages with CSS and JavaScript?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Paste a complete HTML document (with style and script tags) and it renders as a full page in the preview pane.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/html-escape" class="text-indigo-600 hover:text-indigo-800 font-medium">HTML Escape/Unescape</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/markdown-to-html" class="text-indigo-600 hover:text-indigo-800 font-medium">Markdown to HTML</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/css-formatter" class="text-indigo-600 hover:text-indigo-800 font-medium">CSS Formatter</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- HTML 实时预览（零依赖，iframe srcdoc 渲染）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const runBtn = document.getElementById('run-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const downloadBtn = document.getElementById('download-btn');
+    const codeInput = document.getElementById('code-input');
+    const previewFrame = document.getElementById('preview-frame');
+
+    // 渲染预览：若输入为空则清空 iframe
+    function render() {
+      const html = codeInput.value;
+      if (html.trim()) {
+        previewFrame.srcdoc = html;
+        copyBtn.classList.remove('hidden');
+      } else {
+        previewFrame.srcdoc = '';
+        copyBtn.classList.add('hidden');
+      }
+    }
+
+    // 输入实时预览（防抖 300ms）
+    let timer = null;
+    if (codeInput) {
+      codeInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(render, 300);
+      });
+    }
+
+    if (runBtn) { runBtn.addEventListener('click', render); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      codeInput.value = '';
+      previewFrame.srcdoc = '';
+      copyBtn.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      codeInput.select();
+      document.execCommand('copy');
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = originalText; }, 2000);
+    }); }
+
+    if (downloadBtn) { downloadBtn.addEventListener('click', () => {
+      const html = codeInput.value;
+      if (!html.trim()) return;
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'preview.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }); }
+  </script>
+</Layout>

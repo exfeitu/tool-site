@@ -1,0 +1,395 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'json-to-yaml',
+  title: 'JSON to YAML - Free Online JSON to YAML Converter',
+  description: 'Convert JSON to YAML online for free. Paste your JSON and instantly get clean YAML output with proper indentation. Supports nested objects, arrays, and all data types. No signup required.',
+  keywords: 'json to yaml, json to yaml converter, convert json to yaml, json yaml converter, yaml from json, json to yaml online, json to yaml python, json to yaml tool',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to convert JSON to YAML online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your JSON into the input box and click 'Convert to YAML'. Clean YAML output with proper indentation appears instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle nested objects and arrays?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Nested objects and arrays are converted to indented YAML blocks, and lists of objects become dash-prefixed items with aligned keys."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When are values quoted in the YAML output?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Values that contain special characters, leading/trailing spaces, or look like numbers or booleans are automatically wrapped in double quotes to stay valid YAML."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this JSON to YAML converter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my JSON data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All conversion happens in your browser. Your JSON never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🔁 JSON to YAML
+      </h1>
+      <p class="text-lg text-slate-600">
+        Convert JSON config files into clean YAML instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your JSON:
+        </div>
+        <textarea
+          id="json-input"
+          class="w-full h-[480px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={'{"name":"My App","version":1,"features":["login","export"]}'}
+        ></textarea>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="convert-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🔄 Convert to YAML
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 YAML Output:
+        </div>
+        <textarea
+          id="yaml-output"
+          class="w-full h-[480px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Clean YAML will appear here..."
+        ></textarea>
+      </div>
+
+      <!-- 复制/下载按钮 -->
+      <div class="flex gap-3 mt-4">
+        <button
+          id="copy-btn"
+          class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+        >
+          📋 Copy YAML
+        </button>
+        <button
+          id="download-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all hidden"
+        >
+          ⬇️ Download YAML
+        </button>
+      </div>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use JSON to YAML Converter?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your JSON</strong> into the input box</li>
+        <li><strong>Click "Convert to YAML"</strong> to transform it instantly</li>
+        <li><strong>Copy or download</strong> the generated YAML</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: JSON to YAML
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Input (JSON):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&#123;
+  "server": &#123;
+    "port": 8080,
+    "host": "localhost"
+  &#125;,
+  "users": [
+    &#123; "name": "Alice" &#125;,
+    &#123; "name": "Bob" &#125;
+  ]
+&#125;</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Output (YAML):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>server:
+  port: 8080
+  host: localhost
+users:
+  - name: Alice
+  - name: Bob</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to convert JSON to YAML online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your JSON into the input box and click 'Convert to YAML'. Clean YAML output with proper indentation appears instantly.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does it handle nested objects and arrays?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Nested objects and arrays are converted to indented YAML blocks, and lists of objects become dash-prefixed items with aligned keys.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            When are values quoted in the YAML output?
+          </h3>
+          <p class="text-slate-600">
+            Values that contain special characters, leading/trailing spaces, or look like numbers or booleans are automatically wrapped in double quotes to stay valid YAML.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this JSON to YAML converter free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my JSON data private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All conversion happens in your browser. Your JSON never leaves your device and is never uploaded to any server.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/yaml-to-json" class="text-indigo-600 hover:text-indigo-800 font-medium">YAML to JSON</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-validator" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Validator</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- JSON → YAML 手写转换器（零依赖）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const convertBtn = document.getElementById('convert-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const downloadBtn = document.getElementById('download-btn');
+    const jsonInput = document.getElementById('json-input');
+    const yamlOutput = document.getElementById('yaml-output');
+    const errorOutput = document.getElementById('error-output');
+
+    // 标量转 YAML 文本：必要时加双引号
+    function yamlScalar(value) {
+      if (value === null || value === undefined) return 'null';
+      if (typeof value === 'boolean') return value ? 'true' : 'false';
+      if (typeof value === 'number') return String(value);
+      const s = String(value);
+      const needsQuote =
+        s === '' ||
+        /^\s|\s$/.test(s) ||
+        /\n/.test(s) ||
+        /[:#?{}\[\],&*!|>'"%@`]/.test(s) ||
+        /^[-?]/.test(s) ||
+        /^(true|false|null|yes|no|on|off|~)$/i.test(s) ||
+        /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s) ||
+        /:\s|\s#/.test(s);
+      if (needsQuote) {
+        return '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+      }
+      return s;
+    }
+
+    // 递归转换：数组/对象/标量，所有行自带 pad(indent) 前缀
+    function convertToYaml(value, indent) {
+      const pad = '  '.repeat(indent);
+
+      if (Array.isArray(value)) {
+        if (value.length === 0) return pad + '[]';
+        const lines = [];
+        for (const item of value) {
+          if (item !== null && typeof item === 'object') {
+            const isEmpty = Array.isArray(item) ? item.length === 0 : Object.keys(item).length === 0;
+            if (isEmpty) { lines.push(pad + '- ' + (Array.isArray(item) ? '[]' : '{}')); continue; }
+            const sub = convertToYaml(item, indent + 1);
+            const subLines = sub.split('\n');
+            const firstContent = subLines[0].slice('  '.repeat(indent + 1).length);
+            lines.push(pad + '- ' + firstContent);
+            for (let k = 1; k < subLines.length; k++) {
+              lines.push(subLines[k]);
+            }
+          } else {
+            lines.push(pad + '- ' + yamlScalar(item));
+          }
+        }
+        return lines.join('\n');
+      }
+
+      if (value !== null && typeof value === 'object') {
+        const keys = Object.keys(value);
+        if (keys.length === 0) return pad + '{}';
+        const lines = [];
+        for (const k of keys) {
+          const v = value[k];
+          const key = yamlScalar(k);
+          if (v !== null && typeof v === 'object') {
+            const isEmpty = Array.isArray(v) ? v.length === 0 : Object.keys(v).length === 0;
+            if (isEmpty) {
+              lines.push(pad + key + ': ' + (Array.isArray(v) ? '[]' : '{}'));
+            } else {
+              lines.push(pad + key + ':');
+              lines.push(convertToYaml(v, indent + 1));
+            }
+          } else {
+            lines.push(pad + key + ': ' + yamlScalar(v));
+          }
+        }
+        return lines.join('\n');
+      }
+
+      return pad + yamlScalar(value);
+    }
+
+    function convert() {
+      const json = jsonInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!json.trim()) {
+        yamlOutput.value = '';
+        copyBtn.classList.add('hidden');
+        downloadBtn.classList.add('hidden');
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(json);
+        const yaml = (parsed !== null && typeof parsed === 'object') ? convertToYaml(parsed, 0) : yamlScalar(parsed);
+        yamlOutput.value = yaml;
+        copyBtn.classList.remove('hidden');
+        downloadBtn.classList.remove('hidden');
+      } catch (e) {
+        showError('Invalid JSON: ' + e.message);
+      }
+    }
+
+    if (convertBtn) { convertBtn.addEventListener('click', convert); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      jsonInput.value = '';
+      yamlOutput.value = '';
+      copyBtn.classList.add('hidden');
+      downloadBtn.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      yamlOutput.select();
+      document.execCommand('copy');
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = originalText; }, 2000);
+    }); }
+
+    if (downloadBtn) { downloadBtn.addEventListener('click', () => {
+      const yaml = yamlOutput.value;
+      if (!yaml) return;
+      const blob = new Blob([yaml], { type: 'text/yaml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'converted.yaml';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      yamlOutput.value = '';
+      copyBtn.classList.add('hidden');
+      downloadBtn.classList.add('hidden');
+    }
+  </script>
+</Layout>

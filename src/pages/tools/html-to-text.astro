@@ -1,0 +1,354 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'html-to-text',
+  title: 'HTML to Text - Free Online HTML to Text Converter',
+  description: 'Convert HTML to plain text online for free. Strip HTML tags and extract clean readable text while keeping paragraphs, headings, and links. No signup required.',
+  keywords: 'html to text, html to plain text, html stripper, strip html, html text extractor, html to text converter, remove html tags, html to txt',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to convert HTML to plain text online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your HTML into the box and click 'Convert to Text'. All tags are stripped and clean readable text is extracted instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it keep the link URLs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when 'Include link URLs' is enabled, link text is followed by its URL in parentheses, e.g., 'Visit (https://example.com)'."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to scripts and styles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Script and style blocks, plus HTML comments, are removed entirely so only visible page content is kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this HTML to text converter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my HTML private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All conversion happens in your browser. Your HTML never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        ✂️ HTML to Text
+      </h1>
+      <p class="text-lg text-slate-600">
+        Strip HTML tags and extract clean, readable text instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your HTML:
+        </div>
+        <textarea
+          id="html-input"
+          class="w-full h-[320px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={'<h1>Welcome</h1><p>This is <b>bold</b> and <a href="https://example.com">a link</a>.</p>'}
+        ></textarea>
+      </div>
+
+      <!-- 选项 -->
+      <label class="flex items-center gap-2 text-sm text-slate-700 mb-6">
+        <input type="checkbox" id="opt-links" class="w-4 h-4" checked />
+        Include link URLs (e.g., link text (url))
+      </label>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="convert-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          ✨ Convert to Text
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 Plain Text:
+        </div>
+        <textarea
+          id="text-output"
+          class="w-full h-[320px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Extracted plain text will appear here..."
+        ></textarea>
+      </div>
+
+      <!-- 复制按钮 -->
+      <button
+        id="copy-btn"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+      >
+        📋 Copy to Clipboard
+      </button>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use HTML to Text?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your HTML</strong> into the input box</li>
+        <li><strong>Toggle "Include link URLs"</strong> to append URLs to links</li>
+        <li><strong>Click "Convert to Text"</strong> to strip all tags</li>
+        <li><strong>Copy the plain text</strong> with the Copy button</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Input (HTML):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p&gt;This is &lt;b&gt;bold&lt;/b&gt; text.&lt;/p&gt;
+&lt;p&gt;Visit &lt;a href="https://example.com"&gt;our site&lt;/a&gt;.&lt;/p&gt;</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Output (Text):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>Welcome
+
+This is bold text.
+
+Visit our site (https://example.com).</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to convert HTML to plain text online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your HTML into the box and click 'Convert to Text'. All tags are stripped and clean readable text is extracted instantly.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does it keep the link URLs?
+          </h3>
+          <p class="text-slate-600">
+            Yes, when 'Include link URLs' is enabled, link text is followed by its URL in parentheses, e.g., 'Visit (https://example.com)'.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            What happens to scripts and styles?
+          </h3>
+          <p class="text-slate-600">
+            Script and style blocks, plus HTML comments, are removed entirely so only visible page content is kept.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this HTML to text converter free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my HTML private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All conversion happens in your browser. Your HTML never leaves your device and is never uploaded to any server.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/html-escape" class="text-indigo-600 hover:text-indigo-800 font-medium">HTML Escape/Unescape</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/markdown-to-html" class="text-indigo-600 hover:text-indigo-800 font-medium">Markdown to HTML</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/html-previewer" class="text-indigo-600 hover:text-indigo-800 font-medium">HTML Previewer</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- HTML 转纯文本（零依赖，纯 JS 分词）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const convertBtn = document.getElementById('convert-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const htmlInput = document.getElementById('html-input');
+    const textOutput = document.getElementById('text-output');
+    const optLinks = document.getElementById('opt-links');
+    const errorOutput = document.getElementById('error-output');
+
+    // 常见实体解码（含数字实体）；&nbsp; 解码为不折叠的非断行空格
+    function decodeEntities(s) {
+      const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', copy: '©', reg: '®', trade: '™', hellip: '…', mdash: '—', ndash: '–' };
+      return s.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (m, e) => {
+        if (e[0] === '#') {
+          const code = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+          if (!Number.isNaN(code)) return String.fromCodePoint(code);
+          return m;
+        }
+        return named[e.toLowerCase()] || m;
+      });
+    }
+
+    // 段落类块级标签：结束后空行分隔
+    const BLOCK_BLANK = new Set(['p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'table', 'blockquote', 'pre', 'section', 'article', 'header', 'footer']);
+    // 列表项等：单个换行分隔
+    const BLOCK = new Set(['li', 'tr']);
+
+    function htmlToText(html, includeLinks) {
+      // 去除 script/style 与注释
+      let s = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ');
+      s = s.replace(/<!--[\s\S]*?-->/g, ' ');
+
+      // 分词：标签与文本
+      const tokens = [];
+      const re = /<[^>]+>|[^<]+/g;
+      let m;
+      while ((m = re.exec(s)) !== null) tokens.push(m[0]);
+
+      const out = [];
+      let pendingHref = null;
+      for (const tok of tokens) {
+        if (tok[0] === '<') {
+          const tagMatch = tok.match(/^<\/?([a-zA-Z0-9]+)/);
+          if (!tagMatch) continue;
+          const tag = tagMatch[1].toLowerCase();
+          const isClosing = tok[1] === '/';
+          if (tag === 'br') { out.push('\n'); continue; }
+          if (tag === 'a') {
+            if (!isClosing && includeLinks) {
+              const href = tok.match(/href=["']?([^"'\s>]+)/i);
+              pendingHref = href ? href[1] : null;
+            } else if (isClosing && pendingHref !== null) {
+              // 在最近的文本后追加 URL
+              for (let j = out.length - 1; j >= 0; j--) {
+                if (out[j].trim()) { out[j] += ' (' + pendingHref + ')'; break; }
+              }
+              pendingHref = null;
+            }
+            continue;
+          }
+          if (isClosing && BLOCK_BLANK.has(tag)) { out.push('\n\n'); }
+          else if (isClosing && BLOCK.has(tag)) { out.push('\n'); }
+          continue;
+        }
+        out.push(decodeEntities(tok));
+      }
+
+      // 清理：折叠空白、去掉行内首尾空格、合并多余空行
+      let text = out.join('');
+      text = text.replace(/[ \t]+/g, ' ');
+      text = text.replace(/ *\n */g, '\n');
+      text = text.replace(/\n{3,}/g, '\n\n');
+      return text.trim();
+    }
+
+    function convert() {
+      const html = htmlInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!html.trim()) {
+        showError('Please paste some HTML to convert');
+        return;
+      }
+
+      textOutput.value = htmlToText(html, optLinks.checked);
+      copyBtn.classList.remove('hidden');
+    }
+
+    if (convertBtn) { convertBtn.addEventListener('click', convert); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      htmlInput.value = '';
+      textOutput.value = '';
+      copyBtn.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      textOutput.select();
+      document.execCommand('copy');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = original; }, 1500);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      textOutput.value = '';
+      copyBtn.classList.add('hidden');
+    }
+  </script>
+</Layout>

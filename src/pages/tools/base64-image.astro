@@ -1,0 +1,377 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'base64-image',
+  title: 'Image to Base64 - Free Online Image Base64 Converter',
+  description: 'Convert images to Base64 online for free. Upload an image and get its Base64 data URL instantly, or paste Base64 to preview and download the image. No signup required.',
+  keywords: 'image to base64, base64 to image, image base64 converter, base64 image encoder, image to data url, base64 decode image, image encoder, base64 image',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to convert an image to Base64 online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the upload area to choose an image file. The tool reads it locally and outputs the Base64 data URL instantly, with a preview thumbnail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to convert Base64 back to an image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste a Base64 string (or a full data URL) into the second tab and click 'Render'. The image appears with a download button."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my image data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All conversion happens locally in your browser using the FileReader API. Your image never leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a data URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A data URL embeds the image directly in a string, e.g., data:image/png;base64,.... It is useful for inlining small images in HTML or CSS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this tool free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🖼️ Image to Base64
+      </h1>
+      <p class="text-lg text-slate-600">
+        Convert images to Base64 and back instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 模式标签 -->
+      <div class="flex gap-2 mb-6">
+        <button type="button" id="tab-to-b64" class="mode-tab bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all">🖼️ Image → Base64</button>
+        <button type="button" id="tab-from-b64" class="mode-tab bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-300 transition-all">🔁 Base64 → Image</button>
+      </div>
+
+      <!-- 模式 1：图片 → Base64 -->
+      <div id="panel-to-b64">
+        <label
+          for="file-input"
+          class="block border-2 border-dashed border-slate-300 rounded-xl p-10 text-center cursor-pointer hover:border-indigo-400 hover:bg-indigo-50/50 transition-colors mb-6"
+        >
+          <div class="text-4xl mb-2">📁</div>
+          <div class="text-slate-600 font-medium">Click to choose an image</div>
+          <div class="text-sm text-slate-400 mt-1">PNG, JPG, GIF, WebP, SVG · all processing is local</div>
+        </label>
+        <input id="file-input" type="file" accept="image/*" class="hidden" />
+
+        <div id="preview-wrap" class="hidden mb-6">
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
+            👁️ Preview:
+          </div>
+          <img id="img-preview" class="max-h-48 rounded-xl border border-slate-200" alt="Preview" />
+          <div id="img-info" class="text-sm text-slate-500 mt-2"></div>
+        </div>
+
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 Base64 Data URL:
+        </div>
+        <textarea
+          id="b64-output"
+          class="w-full h-[200px] p-4 border-2 border-slate-200 rounded-xl font-mono text-xs bg-slate-50 resize-y"
+          readonly
+          placeholder="The Base64 data URL will appear here..."
+        ></textarea>
+        <button
+          id="copy-b64-btn"
+          class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+        >
+          📋 Copy Base64
+        </button>
+      </div>
+
+      <!-- 模式 2：Base64 → 图片 -->
+      <div id="panel-from-b64" class="hidden">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Paste Base64 or data URL:
+        </div>
+        <textarea
+          id="b64-input"
+          class="w-full h-[200px] p-4 border-2 border-slate-200 rounded-xl font-mono text-xs focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder="data:image/png;base64,iVBORw0KGgo..."
+        ></textarea>
+        <div class="flex gap-3 mt-4 mb-6">
+          <button
+            id="render-btn"
+            class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+          >
+          ✨ Render Image
+          </button>
+          <button
+            id="clear-btn"
+            class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+          >
+            🗑️ Clear
+          </button>
+        </div>
+
+        <div id="render-preview-wrap" class="hidden mb-6">
+          <div class="block text-sm font-semibold text-slate-700 mb-2">
+            👁️ Rendered Image:
+          </div>
+          <img id="render-preview" class="max-h-48 rounded-xl border border-slate-200" alt="Rendered image" />
+          <button
+            id="download-btn"
+            class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm"
+          >
+            ⬇️ Download Image
+          </button>
+        </div>
+      </div>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use Image to Base64?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Image → Base64:</strong> choose a file to get its data URL</li>
+        <li><strong>Base64 → Image:</strong> paste a data URL or Base64 and click "Render Image"</li>
+        <li><strong>Copy or download</strong> the result</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to convert an image to Base64 online?
+          </h3>
+          <p class="text-slate-600">
+            Click the upload area to choose an image file. The tool reads it locally and outputs the Base64 data URL instantly, with a preview thumbnail.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to convert Base64 back to an image?
+          </h3>
+          <p class="text-slate-600">
+            Paste a Base64 string (or a full data URL) into the second tab and click 'Render'. The image appears with a download button.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my image data private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All conversion happens locally in your browser using the FileReader API. Your image never leaves your device.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            What is a data URL?
+          </h3>
+          <p class="text-slate-600">
+            A data URL embeds the image directly in a string, e.g., data:image/png;base64,.... It is useful for inlining small images in HTML or CSS.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this tool free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/base64-encode-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">Base64 Encode/Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/html-previewer" class="text-indigo-600 hover:text-indigo-800 font-medium">HTML Previewer</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/qr-code-generator" class="text-indigo-600 hover:text-indigo-800 font-medium">QR Code Generator</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- 图片 ↔ Base64（零依赖，FileReader + DataURL）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const tabToB64 = document.getElementById('tab-to-b64');
+    const tabFromB64 = document.getElementById('tab-from-b64');
+    const panelToB64 = document.getElementById('panel-to-b64');
+    const panelFromB64 = document.getElementById('panel-from-b64');
+    const fileInput = document.getElementById('file-input');
+    const previewWrap = document.getElementById('preview-wrap');
+    const imgPreview = document.getElementById('img-preview');
+    const imgInfo = document.getElementById('img-info');
+    const b64Output = document.getElementById('b64-output');
+    const copyB64Btn = document.getElementById('copy-b64-btn');
+    const b64Input = document.getElementById('b64-input');
+    const renderBtn = document.getElementById('render-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const renderPreviewWrap = document.getElementById('render-preview-wrap');
+    const renderPreview = document.getElementById('render-preview');
+    const downloadBtn = document.getElementById('download-btn');
+    const errorOutput = document.getElementById('error-output');
+
+    // 切换模式
+    function setMode(mode) {
+      const to = mode === 'to';
+      tabToB64.className = 'mode-tab ' + (to ? 'bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all' : 'bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-300 transition-all');
+      tabFromB64.className = 'mode-tab ' + (!to ? 'bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all' : 'bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-300 transition-all');
+      panelToB64.classList.toggle('hidden', !to);
+      panelFromB64.classList.toggle('hidden', to);
+      errorOutput.classList.add('hidden');
+    }
+    tabToB64.addEventListener('click', () => setMode('to'));
+    tabFromB64.addEventListener('click', () => setMode('from'));
+
+    // 文件大小格式化
+    function fmtSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    // 图片 → Base64
+    if (fileInput) {
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          b64Output.value = dataUrl;
+          imgPreview.src = dataUrl;
+          previewWrap.classList.remove('hidden');
+          imgInfo.textContent = file.name + ' · ' + fmtSize(file.size);
+          copyB64Btn.classList.remove('hidden');
+          errorOutput.classList.add('hidden');
+        };
+        reader.onerror = () => showError('Failed to read the image file');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (copyB64Btn) { copyB64Btn.addEventListener('click', () => {
+      b64Output.select();
+      document.execCommand('copy');
+      const original = copyB64Btn.textContent;
+      copyB64Btn.textContent = '✅ Copied!';
+      setTimeout(() => { copyB64Btn.textContent = original; }, 2000);
+    }); }
+
+    // 从 base64 头嗅探图片类型
+    function detectMime(b64) {
+      try {
+        const b = atob(b64.slice(0, 16));
+        if (b.startsWith('\x89PNG')) return 'image/png';
+        if (b.startsWith('\xff\xd8')) return 'image/jpeg';
+        if (b.startsWith('GIF8')) return 'image/gif';
+        if (b.slice(0, 4) === 'RIFF' && b.slice(8, 12) === 'WEBP') return 'image/webp';
+        if (b.startsWith('BM')) return 'image/bmp';
+      } catch (e) { /* 忽略解码错误 */ }
+      return 'image/png';
+    }
+
+    // Base64 → 图片
+    if (renderBtn) { renderBtn.addEventListener('click', () => {
+      let input = b64Input.value.trim();
+      errorOutput.classList.add('hidden');
+
+      if (!input) {
+        showError('Please paste a Base64 string or data URL');
+        return;
+      }
+
+      let dataUrl;
+      if (input.startsWith('data:')) {
+        dataUrl = input;
+      } else {
+        const clean = input.replace(/^data:[^,]*;base64,/, '');
+        dataUrl = 'data:' + detectMime(clean) + ';base64,' + clean;
+      }
+
+      // 校验 Base64 是否合法
+      try {
+        atob(dataUrl.split(',')[1]);
+      } catch (e) {
+        showError('Invalid Base64 string');
+        return;
+      }
+
+      renderPreview.src = dataUrl;
+      renderPreviewWrap.classList.remove('hidden');
+    }); }
+
+    if (downloadBtn) { downloadBtn.addEventListener('click', () => {
+      const src = renderPreview.src;
+      if (!src) return;
+      const a = document.createElement('a');
+      a.href = src;
+      a.download = 'image.' + (src.includes('image/png') ? 'png' : src.includes('image/jpeg') ? 'jpg' : src.includes('image/gif') ? 'gif' : src.includes('image/webp') ? 'webp' : 'png');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      b64Input.value = '';
+      renderPreviewWrap.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+    }
+  </script>
+</Layout>

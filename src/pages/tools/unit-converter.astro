@@ -1,0 +1,412 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'unit-converter',
+  title: 'Unit Converter - Free Online Unit Conversion Tool',
+  description: 'Convert units online for free. Convert length, weight, temperature, and data sizes between common units instantly. Accurate and easy to use. No signup required.',
+  keywords: 'unit converter, length converter, weight converter, temperature converter, cm to inches, kg to pounds, data size converter, unit conversion',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to convert units online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a category (length, weight, temperature, or data size), enter a value, select its unit, and click 'Convert'. The value in every unit of that category appears instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which unit categories are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four categories are supported: length (meter, kilometer, mile, foot, inch), weight (kilogram, pound, ounce, ton), temperature (Celsius, Fahrenheit, Kelvin), and data size (byte, KB, MB, GB, TB)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is temperature converted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Temperature uses the standard formulas: Celsius to Fahrenheit is (C x 9/5) + 32, and Kelvin is Celsius + 273.15. Conversions work both directions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this unit converter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All conversion happens in your browser. Your values never leave your device and are never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        📏 Unit Converter
+      </h1>
+      <p class="text-lg text-slate-600">
+        Convert length, weight, temperature, and data sizes instantly. Fast, accurate, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 分类标签 -->
+      <div id="cat-tabs" class="flex flex-wrap gap-2 mb-6">
+        <button type="button" class="cat-tab bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all" data-cat="length">📐 Length</button>
+        <button type="button" class="cat-tab bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-300 transition-all" data-cat="weight">⚖️ Weight</button>
+        <button type="button" class="cat-tab bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-300 transition-all" data-cat="temp">🌡️ Temperature</button>
+        <button type="button" class="cat-tab bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-300 transition-all" data-cat="data">💾 Data Size</button>
+      </div>
+
+      <!-- 输入区 -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <input
+          id="value-input"
+          type="number"
+          step="any"
+          class="flex-1 p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none"
+          placeholder="Enter a value"
+        />
+        <select
+          id="unit-select"
+          class="p-4 border-2 border-slate-200 rounded-xl font-medium text-slate-700 bg-white focus:border-indigo-500 focus:outline-none"
+        ></select>
+        <button
+          id="convert-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          ✨ Convert
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 结果表 -->
+      <div id="results" class="hidden">
+        <div class="block text-sm font-semibold text-slate-700 mb-3">
+          📄 Conversion Results:
+        </div>
+        <div id="results-list" class="space-y-3"></div>
+      </div>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use Unit Converter?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Pick a category</strong> - length, weight, temperature, or data size</li>
+        <li><strong>Enter a value</strong> and select its unit</li>
+        <li><strong>Click "Convert"</strong> to see the value in every unit</li>
+        <li><strong>Copy any result</strong> with its Copy button</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: Common Conversions
+      </h2>
+      <div class="space-y-2 text-sm text-slate-700 font-mono">
+        <div>1 km = 1000 m = 0.621371 mi = 1093.61 yd</div>
+        <div>1 kg = 1000 g = 2.20462 lb = 35.274 oz</div>
+        <div>0 °C = 32 °F = 273.15 K</div>
+        <div>1 GB = 1024 MB = 1073741824 B</div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to convert units online?
+          </h3>
+          <p class="text-slate-600">
+            Choose a category (length, weight, temperature, or data size), enter a value, select its unit, and click 'Convert'. The value in every unit of that category appears instantly.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Which unit categories are supported?
+          </h3>
+          <p class="text-slate-600">
+            Four categories are supported: length (meter, kilometer, mile, foot, inch), weight (kilogram, pound, ounce, ton), temperature (Celsius, Fahrenheit, Kelvin), and data size (byte, KB, MB, GB, TB).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How is temperature converted?
+          </h3>
+          <p class="text-slate-600">
+            Temperature uses the standard formulas: Celsius to Fahrenheit is (C x 9/5) + 32, and Kelvin is Celsius + 273.15. Conversions work both directions.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this unit converter free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my data private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All conversion happens in your browser. Your values never leave your device and are never uploaded to any server.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/number-base-converter" class="text-indigo-600 hover:text-indigo-800 font-medium">Number Base Converter</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/word-counter" class="text-indigo-600 hover:text-indigo-800 font-medium">Word Counter</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/timestamp-converter" class="text-indigo-600 hover:text-indigo-800 font-medium">Timestamp Converter</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- 单位换算（零依赖：基准因子 + 温度专用公式）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const catTabs = document.querySelectorAll('.cat-tab');
+    const valueInput = document.getElementById('value-input');
+    const unitSelect = document.getElementById('unit-select');
+    const convertBtn = document.getElementById('convert-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const results = document.getElementById('results');
+    const resultsList = document.getElementById('results-list');
+    const errorOutput = document.getElementById('error-output');
+
+    // 分类与单位数据（f = 相对基准单位的倍率）
+    const CATEGORIES = {
+      length: { label: 'Length',
+        units: {
+          nm: { label: 'Nanometer (nm)', f: 1e-9 },
+          mm: { label: 'Millimeter (mm)', f: 0.001 },
+          cm: { label: 'Centimeter (cm)', f: 0.01 },
+          m: { label: 'Meter (m)', f: 1 },
+          km: { label: 'Kilometer (km)', f: 1000 },
+          in: { label: 'Inch (in)', f: 0.0254 },
+          ft: { label: 'Foot (ft)', f: 0.3048 },
+          yd: { label: 'Yard (yd)', f: 0.9144 },
+          mi: { label: 'Mile (mi)', f: 1609.344 }
+        } },
+      weight: { label: 'Weight',
+        units: {
+          mg: { label: 'Milligram (mg)', f: 1e-6 },
+          g: { label: 'Gram (g)', f: 0.001 },
+          kg: { label: 'Kilogram (kg)', f: 1 },
+          t: { label: 'Metric ton (t)', f: 1000 },
+          oz: { label: 'Ounce (oz)', f: 0.028349523125 },
+          lb: { label: 'Pound (lb)', f: 0.45359237 },
+          st: { label: 'Stone (st)', f: 6.35029318 }
+        } },
+      temp: { label: 'Temperature', isTemp: true,
+        units: {
+          c: { label: 'Celsius (°C)' },
+          f: { label: 'Fahrenheit (°F)' },
+          k: { label: 'Kelvin (K)' }
+        } },
+      data: { label: 'Data Size',
+        units: {
+          bit: { label: 'Bit', f: 1 / 8 },
+          b: { label: 'Byte (B)', f: 1 },
+          kb: { label: 'Kilobyte (KB)', f: 1024 },
+          mb: { label: 'Megabyte (MB)', f: 1024 ** 2 },
+          gb: { label: 'Gigabyte (GB)', f: 1024 ** 3 },
+          tb: { label: 'Terabyte (TB)', f: 1024 ** 4 },
+          pb: { label: 'Petabyte (PB)', f: 1024 ** 5 }
+        } }
+    };
+
+    // 温度换算函数（基准 = 摄氏度）
+    const TEMP_FN = {
+      c: { toBase: (v) => v, fromBase: (v) => v },
+      f: { toBase: (v) => (v - 32) * 5 / 9, fromBase: (v) => v * 9 / 5 + 32 },
+      k: { toBase: (v) => v - 273.15, fromBase: (v) => v + 273.15 }
+    };
+
+    let currentCat = 'length';
+
+    // 数字格式化：去掉多余的尾零，超大/超小用科学计数
+    function fmt(v) {
+      if (v === 0) return '0';
+      if (Math.abs(v) >= 1e15 || (Math.abs(v) < 1e-6 && Math.abs(v) !== 0)) {
+        return v.toExponential(6).replace(/\.?0+e/, 'e');
+      }
+      return String(parseFloat(v.toPrecision(12)));
+    }
+
+    // 全部换算
+    function convertAll(catKey, value, fromKey) {
+      const cat = CATEGORIES[catKey];
+      const out = {};
+      if (cat.isTemp) {
+        const base = TEMP_FN[fromKey].toBase(value);
+        for (const k of Object.keys(cat.units)) out[k] = TEMP_FN[k].fromBase(base);
+      } else {
+        const base = value * cat.units[fromKey].f;
+        for (const [k, u] of Object.entries(cat.units)) out[k] = base / u.f;
+      }
+      return out;
+    }
+
+    // 切换分类：填充单位下拉，清空结果
+    function setCategory(catKey) {
+      currentCat = catKey;
+      catTabs.forEach((tab) => {
+        const active = tab.dataset.cat === catKey;
+        tab.className = 'cat-tab ' + (active
+          ? 'bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all'
+          : 'bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-300 transition-all');
+      });
+      unitSelect.innerHTML = '';
+      const cat = CATEGORIES[catKey];
+      for (const [k, u] of Object.entries(cat.units)) {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = u.label;
+        unitSelect.appendChild(opt);
+      }
+      // 默认选中常用单位
+      const defaults = { length: 'm', weight: 'kg', temp: 'c', data: 'mb' };
+      if (defaults[catKey]) unitSelect.value = defaults[catKey];
+      results.classList.add('hidden');
+      resultsList.innerHTML = '';
+      errorOutput.classList.add('hidden');
+    }
+
+    catTabs.forEach((tab) => {
+      tab.addEventListener('click', () => setCategory(tab.dataset.cat));
+    });
+
+    // 转换并渲染结果表
+    function convert() {
+      const raw = valueInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (raw === '' || Number.isNaN(Number(raw))) {
+        showError('Please enter a valid number');
+        return;
+      }
+      const value = Number(raw);
+      const fromKey = unitSelect.value;
+
+      let result;
+      try {
+        result = convertAll(currentCat, value, fromKey);
+      } catch (e) {
+        showError(e.message);
+        return;
+      }
+
+      const cat = CATEGORIES[currentCat];
+      resultsList.innerHTML = '';
+      for (const [k, u] of Object.entries(cat.units)) {
+        const valStr = fmt(result[k]);
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3';
+        const label = document.createElement('div');
+        label.className = 'sm:w-48 shrink-0 text-sm font-semibold text-slate-700';
+        label.textContent = u.label;
+        const out = document.createElement('input');
+        out.className = 'flex-1 min-w-0 p-2 border border-slate-200 rounded-lg font-mono text-sm bg-white';
+        out.value = valStr;
+        out.readOnly = true;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-200 transition-colors shrink-0';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', () => copyRow(btn, valStr));
+
+        row.appendChild(label);
+        row.appendChild(out);
+        row.appendChild(btn);
+        resultsList.appendChild(row);
+      }
+      results.classList.remove('hidden');
+    }
+
+    function copyRow(btn, text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      const original = btn.textContent;
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    }
+
+    if (convertBtn) { convertBtn.addEventListener('click', convert); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      valueInput.value = '';
+      results.classList.add('hidden');
+      resultsList.innerHTML = '';
+      errorOutput.classList.add('hidden');
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      results.classList.add('hidden');
+      resultsList.innerHTML = '';
+    }
+
+    // 初始化：默认长度分类
+    setCategory('length');
+  </script>
+</Layout>

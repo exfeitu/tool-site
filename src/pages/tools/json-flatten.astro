@@ -1,0 +1,363 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'json-flatten',
+  title: 'JSON Flattener - Free Online JSON Flatten Tool',
+  description: 'Flatten nested JSON online for free. Convert nested objects and arrays into dot-path key-value pairs, or restore them back. No signup required.',
+  keywords: 'json flatten, json flattener, flatten json, json unflatten, nested json to flat, json flatten online, dot notation json, json path',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to flatten JSON online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your nested JSON into the box and click 'Flatten'. Nested keys become dot paths, e.g., settings.debug and settings.ports.0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are arrays handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arrays use numeric indices in the path, so the first item of an array 'items' becomes 'items.0'."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I unflatten back to nested JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click 'Unflatten' to restore dot-path keys back into nested objects and arrays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this JSON flattener free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my JSON data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All processing happens in your browser. Your JSON never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🍃 JSON Flattener
+      </h1>
+      <p class="text-lg text-slate-600">
+        Flatten nested JSON into dot-path pairs or restore them back. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your JSON:
+        </div>
+        <textarea
+          id="json-input"
+          class="w-full h-[360px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={'{"name":"App","settings":{"debug":true,"ports":[8080,9090]}}'}
+        ></textarea>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="flatten-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🍃 Flatten
+        </button>
+        <button
+          id="unflatten-btn"
+          class="bg-violet-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-violet-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🔁 Unflatten
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 Output:
+        </div>
+        <textarea
+          id="json-output"
+          class="w-full h-[360px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Result will appear here..."
+        ></textarea>
+      </div>
+
+      <!-- 复制按钮 -->
+      <button
+        id="copy-btn"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+      >
+        📋 Copy to Clipboard
+      </button>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use JSON Flattener?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your nested JSON</strong> into the input box</li>
+        <li><strong>Click "Flatten"</strong> for dot-path keys, or <strong>"Unflatten"</strong> to restore nesting</li>
+        <li><strong>Copy the result</strong> with the Copy button</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example: Flattening
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Input (Nested):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&#123;
+  "name": "App",
+  "settings": &#123;
+    "debug": true,
+    "ports": [8080, 9090]
+  &#125;
+&#125;</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Output (Flattened):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&#123;
+  "name": "App",
+  "settings.debug": true,
+  "settings.ports.0": 8080,
+  "settings.ports.1": 9090
+&#125;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to flatten JSON online?
+          </h3>
+          <p class="text-slate-600">
+            Paste your nested JSON into the box and click 'Flatten'. Nested keys become dot paths, e.g., settings.debug and settings.ports.0.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How are arrays handled?
+          </h3>
+          <p class="text-slate-600">
+            Arrays use numeric indices in the path, so the first item of an array 'items' becomes 'items.0'.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Can I unflatten back to nested JSON?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Click 'Unflatten' to restore dot-path keys back into nested objects and arrays.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Why flatten JSON?
+          </h3>
+          <p class="text-slate-600">
+            Flattened JSON is easier to store in flat databases like MongoDB, import into spreadsheets, or process with tools that expect key-value pairs.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this JSON flattener free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-to-csv" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON to CSV</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-to-yaml" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON to YAML</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- JSON 扁平化 / 还原（零依赖）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const flattenBtn = document.getElementById('flatten-btn');
+    const unflattenBtn = document.getElementById('unflatten-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const jsonInput = document.getElementById('json-input');
+    const jsonOutput = document.getElementById('json-output');
+    const errorOutput = document.getElementById('error-output');
+
+    // 扁平化：嵌套键转点路径，数组用下标
+    function flatten(obj, prefix, sep, out) {
+      // 顶层 prefix 为空时直接用键，避免产生前导分隔符
+      const join = (k) => (prefix === '' ? String(k) : prefix + sep + k);
+      if (obj === null || typeof obj !== 'object') {
+        out[prefix] = obj;
+        return out;
+      }
+      if (Array.isArray(obj)) {
+        if (obj.length === 0) { out[prefix] = []; return out; }
+        obj.forEach((v, i) => {
+          flatten(v, join(i), sep, out);
+        });
+      } else {
+        const keys = Object.keys(obj);
+        if (keys.length === 0) { out[prefix] = {}; return out; }
+        for (const k of keys) {
+          flatten(obj[k], join(k), sep, out);
+        }
+      }
+      return out;
+    }
+
+    // 还原：点路径重建嵌套对象/数组
+    function unflatten(flat, sep) {
+      const result = {};
+      for (const [path, value] of Object.entries(flat)) {
+        const keys = path.split(sep);
+        let node = result;
+        keys.forEach((k, idx) => {
+          const isLast = idx === keys.length - 1;
+          if (isLast) {
+            node[k] = value;
+            return;
+          }
+          const nextIsNum = /^\d+$/.test(keys[idx + 1]);
+          if (node[k] === undefined) {
+            node[k] = nextIsNum ? [] : {};
+          } else if (nextIsNum && !Array.isArray(node[k])) {
+            node[k] = Object.assign([], node[k]);
+          }
+          node = node[k];
+        });
+      }
+      return result;
+    }
+
+    function run(mode) {
+      const raw = jsonInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!raw.trim()) {
+        showError('Please enter JSON to ' + mode);
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        let result;
+        if (mode === 'flatten') {
+          // 顶层标量用 (root) 占位
+          if (parsed !== null && typeof parsed === 'object') {
+            result = flatten(parsed, '', '.', {});
+            // 去掉空根键
+            delete result[''];
+          } else {
+            result = { '(root)': parsed };
+          }
+        } else {
+          if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('Input must be a flat object to unflatten');
+          }
+          result = unflatten(parsed, '.');
+        }
+        jsonOutput.value = JSON.stringify(result, null, 2);
+        copyBtn.classList.remove('hidden');
+      } catch (e) {
+        showError(e.message || 'Invalid JSON');
+      }
+    }
+
+    if (flattenBtn) { flattenBtn.addEventListener('click', () => run('flatten')); }
+    if (unflattenBtn) { unflattenBtn.addEventListener('click', () => run('unflatten')); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      jsonInput.value = '';
+      jsonOutput.value = '';
+      copyBtn.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      jsonOutput.select();
+      document.execCommand('copy');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = original; }, 2000);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      jsonOutput.value = '';
+      copyBtn.classList.add('hidden');
+    }
+  </script>
+</Layout>

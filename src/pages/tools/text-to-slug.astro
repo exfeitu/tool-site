@@ -1,0 +1,265 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'text-to-slug',
+  title: 'Text to Slug - Free Online URL Slug Generator',
+  description: 'Convert text to URL-friendly slugs online for free. Generate clean lowercase slugs with hyphens or underscores for SEO-friendly URLs. Supports Unicode text. No signup required.',
+  keywords: 'text to slug, slug generator, url slug, slugify, slug converter, url friendly text, seo slug generator, slug maker',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to create a URL slug from text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type or paste your title into the box. A clean, lowercase, URL-friendly slug is generated live, using hyphens or underscores as separators."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are special characters handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Punctuation and symbols are removed, accented letters are converted to their plain ASCII form (e.g., 'café' becomes 'cafe'), and spaces become separators."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it support non-English text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Latin accents are transliterated to ASCII, and Chinese, Japanese, and Korean characters are kept in the slug since they are valid in URLs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this slug generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited slugs. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All conversion happens in your browser. Your text never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        🏷️ Text to Slug
+      </h1>
+      <p class="text-lg text-slate-600">
+        Turn any title into a clean, SEO-friendly URL slug instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your title or text:
+        </div>
+        <textarea
+          id="text-input"
+          class="w-full h-[160px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder="My Awesome Blog Post Title!"
+        ></textarea>
+      </div>
+
+      <!-- 分隔符选项 -->
+      <div class="flex items-center gap-4 mb-6">
+        <div class="text-sm font-semibold text-slate-700">Separator:</div>
+        <select
+          id="sep-select"
+          class="p-2 border-2 border-slate-200 rounded-lg font-medium text-sm text-slate-700 bg-white focus:border-indigo-500 focus:outline-none"
+        >
+          <option value="-">Hyphen (-)</option>
+          <option value="_">Underscore (_)</option>
+          <option value="">None (concatenated)</option>
+        </select>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          🔗 Slug:
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="slug-output"
+            class="flex-1 p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50"
+            readonly
+            placeholder="Your slug will appear here..."
+          />
+          <button
+            id="copy-btn"
+            class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm"
+          >
+            📋 Copy
+          </button>
+        </div>
+        <div id="url-preview" class="hidden mt-3 text-sm text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded-xl p-3 break-all"></div>
+      </div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use Text to Slug?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Type or paste your title</strong> into the box</li>
+        <li><strong>Pick a separator</strong> - hyphen, underscore, or none</li>
+        <li><strong>Copy the slug</strong> into your CMS, blog, or router</li>
+        <li><strong>All processing is local</strong> - your text never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example
+      </h2>
+      <div class="space-y-2 text-sm text-slate-700 font-mono">
+        <div>My Awesome Blog Post Title! → my-awesome-blog-post-title</div>
+        <div>Café &amp; Restaurants in NYC → cafe-restaurants-in-nyc</div>
+        <div>How to Write a Great Slug? → how-to-write-a-great-slug</div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to create a URL slug from text?
+          </h3>
+          <p class="text-slate-600">
+            Type or paste your title into the box. A clean, lowercase, URL-friendly slug is generated live, using hyphens or underscores as separators.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How are special characters handled?
+          </h3>
+          <p class="text-slate-600">
+            Punctuation and symbols are removed, accented letters are converted to their plain ASCII form (e.g., 'café' becomes 'cafe'), and spaces become separators.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does it support non-English text?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Latin accents are transliterated to ASCII, and Chinese, Japanese, and Korean characters are kept in the slug since they are valid in URLs.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Why are lowercase slugs better for SEO?
+          </h3>
+          <p class="text-slate-600">
+            Lowercase, hyphen-separated slugs are more readable, avoid duplicate-content issues from case variations, and are recommended by search engines.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this slug generator free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited slugs. All processing happens locally in your browser.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/url-encode-decode" class="text-indigo-600 hover:text-indigo-800 font-medium">URL Encode/Decode</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/text-case-converter" class="text-indigo-600 hover:text-indigo-800 font-medium">Text Case Converter</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/word-counter" class="text-indigo-600 hover:text-indigo-800 font-medium">Word Counter</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- 文本转 URL slug（零依赖）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const textInput = document.getElementById('text-input');
+    const sepSelect = document.getElementById('sep-select');
+    const slugOutput = document.getElementById('slug-output');
+    const urlPreview = document.getElementById('url-preview');
+    const copyBtn = document.getElementById('copy-btn');
+
+    // 生成 slug：变音折叠 + 保留 CJK + 移除其余符号
+    // 字符区间：u0300-u036f 组合变音、u4e00-u9fff 汉字、u3040-u30ff 日文假名、uac00-ud7af 韩文
+    function toSlug(text, sep) {
+      return text
+        .normalize('NFKD')
+        .replace(/[̀-ͯ]/g, '')                          // 变音折叠 café→cafe
+        .toLowerCase()
+        .replace(/[^a-z0-9一-鿿぀-ヿ가-힯\s]+/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .join(sep);
+    }
+
+    function update() {
+      const raw = textInput.value;
+      const sep = sepSelect.value;
+      const slug = toSlug(raw, sep);
+      slugOutput.value = slug;
+      if (slug) {
+        urlPreview.textContent = 'https://example.com/' + slug;
+        urlPreview.classList.remove('hidden');
+      } else {
+        urlPreview.classList.add('hidden');
+      }
+    }
+
+    if (textInput) { textInput.addEventListener('input', update); }
+    if (sepSelect) { sepSelect.addEventListener('change', update); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      slugOutput.select();
+      document.execCommand('copy');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = original; }, 1500);
+    }); }
+  </script>
+</Layout>

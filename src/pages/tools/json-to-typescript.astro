@@ -1,0 +1,365 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'json-to-typescript',
+  title: 'JSON to TypeScript - Free Online JSON to TypeScript Converter',
+  description: 'Generate TypeScript interfaces from JSON online for free. Auto-infer types, detect optional fields, and create nested interfaces instantly. No signup required.',
+  keywords: 'json to typescript, json to ts, typescript interface generator, json to interface, generate typescript from json, ts interface from json, json to typescript converter, json to ts online',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to generate TypeScript interfaces from JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your JSON into the box, set an interface name, and click 'Generate'. TypeScript interfaces with inferred types are produced instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are optional fields detected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When an array contains objects that differ in keys, fields missing from some objects are marked with a question mark, making them optional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are arrays and nested objects handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nested objects become their own interfaces, and arrays of objects become an array of a generated item interface (e.g., RootUsersItem[])."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this JSON to TypeScript generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my JSON data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All conversion happens in your browser. Your JSON never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        📄 JSON to TypeScript
+      </h1>
+      <p class="text-lg text-slate-600">
+        Generate TypeScript interfaces from JSON instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Enter your JSON:
+        </div>
+        <textarea
+          id="json-input"
+          class="w-full h-[360px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder={'{"name":"App","settings":{"debug":true,"ports":[8080]},"users":[{"id":1}]}'}
+        ></textarea>
+      </div>
+
+      <!-- 接口名输入 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          🏷️ Root interface name:
+        </div>
+        <input
+          id="root-name"
+          type="text"
+          class="w-full sm:w-64 p-3 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none"
+          value="RootObject"
+        />
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="generate-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          ⚡ Generate
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 输出区 -->
+      <div>
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 TypeScript Interfaces:
+        </div>
+        <textarea
+          id="ts-output"
+          class="w-full h-[400px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Generated TypeScript will appear here..."
+        ></textarea>
+      </div>
+
+      <!-- 复制按钮 -->
+      <button
+        id="copy-btn"
+        class="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm hidden"
+      >
+        📋 Copy TypeScript
+      </button>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use JSON to TypeScript?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste your JSON</strong> into the input box</li>
+        <li><strong>Set the root interface name</strong> (default RootObject)</li>
+        <li><strong>Click "Generate"</strong> to create TypeScript interfaces</li>
+        <li><strong>Copy the TypeScript</strong> into your project</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Input (JSON):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>&#123;
+  "name": "App",
+  "settings": &#123; "debug": true &#125;,
+  "users": [&#123; "id": 1 &#125;]
+&#125;</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Output (TypeScript):</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>export interface RootSettings &#123;
+  debug: boolean;
+&#125;
+
+export interface RootUsersItem &#123;
+  id: number;
+&#125;
+
+export interface RootObject &#123;
+  name: string;
+  settings: RootSettings;
+  users: RootUsersItem[];
+&#125;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to generate TypeScript interfaces from JSON?
+          </h3>
+          <p class="text-slate-600">
+            Paste your JSON into the box, set an interface name, and click 'Generate'. TypeScript interfaces with inferred types are produced instantly.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How are optional fields detected?
+          </h3>
+          <p class="text-slate-600">
+            When an array contains objects that differ in keys, fields missing from some objects are marked with a question mark, making them optional.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How are arrays and nested objects handled?
+          </h3>
+          <p class="text-slate-600">
+            Nested objects become their own interfaces, and arrays of objects become an array of a generated item interface (e.g., RootUsersItem[]).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this JSON to TypeScript generator free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited conversions. All processing happens locally in your browser.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is my JSON data private?
+          </h3>
+          <p class="text-slate-600">
+            Yes. All conversion happens in your browser. Your JSON never leaves your device and is never uploaded to any server.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/json-beautifier" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Beautifier</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-to-yaml" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON to YAML</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/json-flatten" class="text-indigo-600 hover:text-indigo-800 font-medium">JSON Flattener</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- JSON → TypeScript 接口生成（零依赖）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const generateBtn = document.getElementById('generate-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const jsonInput = document.getElementById('json-input');
+    const rootNameInput = document.getElementById('root-name');
+    const tsOutput = document.getElementById('ts-output');
+    const errorOutput = document.getElementById('error-output');
+
+    function generateTs(root, rootName) {
+      const interfaces = [];
+      let counter = 0;
+      const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+      // 生成接口：samples 为对象数组（用于可选检测）
+      function genIface(samples, name) {
+        const allKeys = new Set();
+        samples.forEach((s) => Object.keys(s).forEach((k) => allKeys.add(k)));
+        const lines = ['export interface ' + name + ' {'];
+        for (const k of allKeys) {
+          const present = samples.filter((s) => k in s);
+          const values = present.map((s) => s[k]).filter((v) => v !== undefined);
+          const optional = present.length < samples.length ? '?' : '';
+          const type = values.length ? infer(values, name + cap(k)) : 'any';
+          lines.push('  ' + k + optional + ': ' + type + ';');
+        }
+        lines.push('}');
+        interfaces.push({ name, code: lines.join('\n') });
+        return name;
+      }
+
+      // 推断类型：联合类型加括号（保证 [] 绑定正确），对象/数组递归生成接口
+      function infer(values, name) {
+        const types = new Set();
+        const objs = values.filter((v) => v !== null && typeof v === 'object' && !Array.isArray(v));
+        const arrs = values.filter((v) => Array.isArray(v));
+        const prims = values.filter((v) => v === null || (typeof v !== 'object' && !Array.isArray(v)));
+        if (objs.length) types.add(genIface(objs, name));
+        if (arrs.length) {
+          const inners = new Set();
+          arrs.forEach((a) => {
+            if (a.length === 0) inners.add('any');
+            else inners.add(infer(a, name + 'Item'));
+          });
+          const innerList = [...inners];
+          const inner = innerList.length > 1 ? '(' + innerList.join(' | ') + ')' : innerList[0];
+          types.add(inner + '[]');
+        }
+        prims.forEach((p) => types.add(p === null ? 'null' : typeof p));
+        const list = [...types];
+        return list.length > 1 ? '(' + list.join(' | ') + ')' : list[0];
+      }
+
+      // 根节点为数组时，用数组元素作为样本（用于可选检测）
+      const samples = Array.isArray(root) ? root : [root];
+      genIface(samples, rootName);
+      return interfaces.map((i) => i.code).join('\n\n');
+    }
+
+    function generate() {
+      const json = jsonInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!json.trim()) {
+        showError('Please enter JSON to convert');
+        return;
+      }
+
+      let rootName = rootNameInput.value.trim() || 'RootObject';
+      // 接口名需为合法标识符
+      rootName = rootName.replace(/[^a-zA-Z0-9_$]/g, '') || 'RootObject';
+
+      try {
+        const parsed = JSON.parse(json);
+        tsOutput.value = generateTs(parsed, rootName);
+        copyBtn.classList.remove('hidden');
+      } catch (e) {
+        showError('Invalid JSON: ' + e.message);
+      }
+    }
+
+    if (generateBtn) { generateBtn.addEventListener('click', generate); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      jsonInput.value = '';
+      tsOutput.value = '';
+      copyBtn.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      tsOutput.select();
+      document.execCommand('copy');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = original; }, 2000);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      tsOutput.value = '';
+      copyBtn.classList.add('hidden');
+    }
+  </script>
+</Layout>

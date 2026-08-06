@@ -1,0 +1,323 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// 配置数据
+const config = {
+  slug: 'email-extractor',
+  title: 'Email Extractor - Free Online Email Address Extractor',
+  description: 'Extract email addresses from text online for free. Find and collect all emails instantly with automatic deduplication. Copy results with one click. No signup required.',
+  keywords: 'email extractor, extract email address, email scraper, find email addresses, email extractor online, extract emails from text, email parser, email collector',
+};
+
+// FAQ Schema (结构化数据)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to extract email addresses from text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste any text containing emails into the box and click 'Extract Emails'. All email addresses are found, deduplicated, and listed instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What regex is used to find emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool matches the standard email pattern: local part with letters, digits, dots, and plus signs, followed by @ and a valid domain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it remove duplicate emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Duplicates are automatically removed so each unique address appears only once in the results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this email extractor free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! 100% free, no signup required, unlimited text. All processing happens locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All extraction happens in your browser. Your text never leaves your device and is never uploaded to any server."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={config.title} description={config.description} keywords={config.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- 标题区 -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900 mb-3">
+        📧 Email Extractor
+      </h1>
+      <p class="text-lg text-slate-600">
+        Find every email address in any text instantly. Fast, private, and completely free.
+      </p>
+    </div>
+
+    <!-- 工具主体 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <!-- 输入区 -->
+      <div class="mb-6">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📝 Paste your text:
+        </div>
+        <textarea
+          id="text-input"
+          class="w-full h-[280px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          placeholder="Contact us at support@example.com or sales@example.com. Reach John at john.doe+work@mail.com."
+        ></textarea>
+      </div>
+
+      <!-- 按钮组 -->
+      <div class="flex gap-3 mb-6">
+        <button
+          id="extract-btn"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+        >
+          🔍 Extract Emails
+        </button>
+        <button
+          id="clear-btn"
+          class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+        >
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- 统计 -->
+      <div id="stats" class="hidden flex gap-3 mb-6">
+        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold" id="stat-count">0 emails found</span>
+      </div>
+
+      <!-- 输出区 -->
+      <div id="output-wrap" class="hidden">
+        <div class="block text-sm font-semibold text-slate-700 mb-2">
+          📄 Extracted Emails:
+        </div>
+        <textarea
+          id="emails-output"
+          class="w-full h-[240px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          readonly
+          placeholder="Emails appear here, one per line..."
+        ></textarea>
+        <div class="flex gap-3 mt-4">
+          <button
+            id="copy-btn"
+            class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-all shadow-sm"
+          >
+            📋 Copy All
+          </button>
+          <button
+            id="download-btn"
+            class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-300 transition-all"
+          >
+            ⬇️ Download .txt
+          </button>
+        </div>
+      </div>
+
+      <!-- 错误提示 -->
+      <div id="error-output" class="hidden mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700"></div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        How to Use Email Extractor?
+      </h2>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700">
+        <li><strong>Paste any text</strong> - emails, documents, or log files</li>
+        <li><strong>Click "Extract Emails"</strong> to find all addresses</li>
+        <li><strong>Copy or download</strong> the deduplicated list</li>
+        <li><strong>All processing is local</strong> - your data never leaves your browser</li>
+      </ol>
+    </div>
+
+    <!-- Example 示例区 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Example
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Input:</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>Contact us: support@example.com
+For sales: sales@example.com
+Follow @team on Twitter (no email)</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">Extracted:</h3>
+          <pre class="bg-slate-100 p-4 rounded-xl overflow-x-auto text-sm"><code>support@example.com
+sales@example.com</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ / 长尾词覆盖 -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            How to extract email addresses from text?
+          </h3>
+          <p class="text-slate-600">
+            Paste any text containing emails into the box and click 'Extract Emails'. All email addresses are found, deduplicated, and listed instantly.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            What regex is used to find emails?
+          </h3>
+          <p class="text-slate-600">
+            The tool matches the standard email pattern: local part with letters, digits, dots, and plus signs, followed by @ and a valid domain.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Does it remove duplicate emails?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Duplicates are automatically removed so each unique address appears only once in the results.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Can I export the extracted emails?
+          </h3>
+          <p class="text-slate-600">
+            Yes. Use 'Copy All' to copy the list, or 'Download .txt' to save it as a plain text file.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">
+            Is this email extractor free?
+          </h3>
+          <p class="text-slate-600">
+            Yes! 100% free, no signup required, unlimited text. All processing happens locally in your browser.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相关工具（内链） -->
+    <div class="bg-slate-100 rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-3">
+        Related Tools
+      </h2>
+      <div class="flex gap-3 flex-wrap">
+        <a href="/tools/text-case-converter" class="text-indigo-600 hover:text-indigo-800 font-medium">Text Case Converter</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/word-counter" class="text-indigo-600 hover:text-indigo-800 font-medium">Word Counter</a>
+        <span class="text-slate-300">•</span>
+        <a href="/tools/text-diff" class="text-indigo-600 hover:text-indigo-800 font-medium">Text Diff</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" is:inline>
+    // ---- 邮箱提取（零依赖，正则 + 去重）----
+    // 注意：避免字面量 /* 与 */，防止 Astro 编译器注释扫描异常
+    const extractBtn = document.getElementById('extract-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const downloadBtn = document.getElementById('download-btn');
+    const textInput = document.getElementById('text-input');
+    const emailsOutput = document.getElementById('emails-output');
+    const stats = document.getElementById('stats');
+    const statCount = document.getElementById('stat-count');
+    const outputWrap = document.getElementById('output-wrap');
+    const errorOutput = document.getElementById('error-output');
+
+    // 提取并去重
+    function extractEmails(text) {
+      const re = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+      const found = text.match(re) || [];
+      return [...new Set(found)];
+    }
+
+    function extract() {
+      const text = textInput.value;
+      errorOutput.classList.add('hidden');
+
+      if (!text.trim()) {
+        showError('Please paste some text to extract emails from');
+        return;
+      }
+
+      const emails = extractEmails(text);
+      if (emails.length === 0) {
+        showError('No email addresses found in the text');
+        return;
+      }
+
+      emailsOutput.value = emails.join('\n');
+      statCount.textContent = emails.length + ' email' + (emails.length > 1 ? 's' : '') + ' found';
+      stats.classList.remove('hidden');
+      outputWrap.classList.remove('hidden');
+    }
+
+    if (extractBtn) { extractBtn.addEventListener('click', extract); }
+
+    if (clearBtn) { clearBtn.addEventListener('click', () => {
+      textInput.value = '';
+      emailsOutput.value = '';
+      stats.classList.add('hidden');
+      outputWrap.classList.add('hidden');
+      errorOutput.classList.add('hidden');
+    }); }
+
+    if (copyBtn) { copyBtn.addEventListener('click', () => {
+      emailsOutput.select();
+      document.execCommand('copy');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = original; }, 1500);
+    }); }
+
+    if (downloadBtn) { downloadBtn.addEventListener('click', () => {
+      const emails = emailsOutput.value;
+      if (!emails) return;
+      const blob = new Blob([emails], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'emails.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }); }
+
+    function showError(message) {
+      errorOutput.textContent = message;
+      errorOutput.classList.remove('hidden');
+      stats.classList.add('hidden');
+      outputWrap.classList.add('hidden');
+    }
+  </script>
+</Layout>
