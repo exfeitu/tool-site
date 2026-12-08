@@ -2,26 +2,26 @@
 @import "tailwindcss";
 
 :root {
-  /* Claude Web (Light) 核心色彩系统 */
-  --bg-canvas: #faf9f5;
-  --bg-sidebar: #f5f4ee;
+  /* Claude Web (Light) 暖调分层色彩系统：拉开画布、侧栏与纯白卡片的明度差 */
+  --bg-canvas: #f4f2eb;
+  --bg-sidebar: #ece9e0;
   --bg-surface: #ffffff;
-  --bg-subtle: #f0eee6;
-  --bg-hover: #e8e5da;
+  --bg-subtle: #e9e6dc;
+  --bg-hover: #e1ddd1;
 
   --ink-primary: #141413;
-  --ink-secondary: #5e5d59;
-  --ink-muted: #87867f;
+  --ink-secondary: #575651;
+  --ink-muted: #828079;
 
-  --border-subtle: #e5e3da;
-  --border-strong: #d5d2c6;
+  --border-subtle: #dedad0;
+  --border-strong: #ccc7ba;
 
   /* Claude 标志性陶土暖橙强调色 */
   --accent: #d97757;
   --accent-hover: #c46546;
   --accent-ink: #b85334;
-  --accent-soft: #fdf2ee;
-  --accent-border: #f2c9ba;
+  --accent-soft: #fdf0ea;
+  --accent-border: #efc1b0;
 
   /* 暖调协调的语义状态色 */
   --success: #2e7d5b;
@@ -33,9 +33,11 @@
   --topbar-h: 48px;
   --sidebar-w: 256px;
   --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --shadow-popover: 0 8px 24px -6px rgba(20, 20, 19, 0.12), 0 2px 6px -2px rgba(20, 20, 19, 0.06);
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-card-hover: 0 6px 16px -4px rgba(20, 20, 19, 0.08), 0 2px 4px -1px rgba(20, 20, 19, 0.04);
+  --shadow-popover: 0 8px 24px -6px rgba(20, 20, 19, 0.14), 0 2px 6px -2px rgba(20, 20, 19, 0.06);
 }
 
 html {
@@ -79,7 +81,7 @@ code, pre, textarea.font-mono, .font-mono {
   top: 0;
   z-index: 40;
   height: var(--topbar-h);
-  background: rgba(250, 249, 245, 0.92);
+  background: rgba(244, 242, 235, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -290,12 +292,12 @@ html.ts-sidebar-collapsed .ts-sidebar {
 .ts-main {
   flex: 1 1 auto;
   width: 100%;
-  padding: 20px 24px 48px;
+  padding: 28px 32px 56px;
 }
 
 @media (max-width: 639px) {
   .ts-main {
-    padding: 16px 14px 40px;
+    padding: 18px 16px 40px;
   }
 }
 
@@ -334,26 +336,28 @@ html.ts-sidebar-collapsed .ts-sidebar {
   font-weight: 600;
 }
 
-/* 首页工具目录卡片：克制、暖纸白、细边线、零浮动噪声 */
+/* 首页工具目录卡片：纯白卡片立在暖米画布上，清晰边线 + 舒展留白 */
 .ts-tool-tile {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px 16px;
+  gap: 8px;
+  padding: 18px 20px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
   text-decoration: none;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
 .ts-tool-tile:hover {
   border-color: var(--accent);
-  background: #fffdfb;
+  box-shadow: var(--shadow-card-hover);
+  background: #ffffff;
 }
 
 .ts-tool-tile-title {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--ink-primary);
   line-height: 1.35;
@@ -363,10 +367,24 @@ html.ts-sidebar-collapsed .ts-sidebar {
   color: var(--accent-ink);
 }
 
+.ts-tool-tile-arrow {
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity 150ms ease, transform 150ms ease;
+  flex-shrink: 0;
+}
+
+.ts-tool-tile:hover .ts-tool-tile-arrow,
+.ts-tool-tile:focus-visible .ts-tool-tile-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
 .ts-tool-tile-desc {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-secondary);
-  line-height: 1.45;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;

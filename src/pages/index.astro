@@ -96,38 +96,38 @@ const toolMetaMap = Object.fromEntries(
       </div>
     </section>
 
-    <!-- 工具目录主体：按功能域分组的高密度网格 -->
-    <section id="converter-tools" aria-label="Converter tool directory" class="py-6 space-y-8">
+    <!-- 工具目录主体：舒展间距 + 清晰层次的分组网格 -->
+    <section id="converter-tools" aria-label="Converter tool directory" class="py-8 space-y-11">
       {TOOL_GROUPS.map((group) => (
         <div class="ts-home-group" data-group-id={group.id}>
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2" style="color: var(--ink-primary);">
+          <div class="flex items-center justify-between pb-2.5 mb-4" style="border-bottom: 1px solid var(--border-subtle);">
+            <h2 class="text-[15px] font-semibold tracking-tight flex items-center gap-2" style="color: var(--ink-primary);">
               {group.id === 'converters' && (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
                   <polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" />
                   <polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" />
                 </svg>
               )}
               {group.id === 'encode' && (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               )}
               {group.id === 'format' && (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
                   <polyline points="16 18 22 12 16 6" />
                   <polyline points="8 6 2 12 8 18" />
                 </svg>
               )}
               {group.id === 'inspect' && (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
               )}
               {group.id === 'generate' && (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true">
                   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
                 </svg>
               )}
@@ -138,7 +138,7 @@ const toolMetaMap = Object.fromEntries(
             </span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5">
             {group.tools.map((tool) => (
               <a
                 href={tool.url}
@@ -149,7 +149,10 @@ const toolMetaMap = Object.fromEntries(
               >
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="ts-tool-tile-title">{tool.shortTitle}</h3>
-                  <span class="text-[11px] font-mono shrink-0" style="color: var(--ink-muted);">{tool.category}</span>
+                  <svg class="ts-tool-tile-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
                 </div>
                 <p class="ts-tool-tile-desc">{tool.summary}</p>
               </a>
