@@ -52,14 +52,14 @@ const faqSchema = {
       </p>
     </div>
 
-    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200">
-      <div class="mb-6">
+    <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-slate-200 grid grid-cols-1 md:grid-cols-2 md:gap-x-6 md:[&>*:nth-child(n+4)]:col-span-2">
+      <div class="mb-6 md:mb-0 md:col-start-1 md:row-start-1">
         <div class="block text-sm font-semibold text-slate-700 mb-2">
           📝 Paste your JSON here:
         </div>
         <textarea
           id="json-input"
-          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
+          class="w-full h-56 md:h-80 p-4 border-2 border-slate-200 rounded-xl font-mono text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none resize-y"
           placeholder='{"name":"John","age":30,"city":"New York"}'
         ></textarea>
         <p class="text-xs text-slate-500 mt-1">
@@ -67,7 +67,7 @@ const faqSchema = {
         </p>
       </div>
 
-      <div class="flex gap-3 mb-6">
+      <div class="flex flex-wrap gap-3 mb-6 md:mb-0 md:mt-6 md:col-span-2 md:row-start-2">
         <button
           id="minify-btn"
           class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
@@ -88,13 +88,13 @@ const faqSchema = {
         </button>
       </div>
 
-      <div>
+      <div class="md:col-start-2 md:row-start-1">
         <div class="block text-sm font-semibold text-slate-700 mb-2">
           📄 Output:
         </div>
         <textarea
           id="json-output"
-          class="w-full h-[640px] p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
+          class="w-full h-56 md:h-80 p-4 border-2 border-slate-200 rounded-xl font-mono text-sm bg-slate-50 resize-y"
           readonly
           placeholder="Your minified JSON will appear here..."
         ></textarea>

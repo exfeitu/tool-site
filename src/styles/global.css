@@ -327,7 +327,7 @@ html.ts-sidebar-collapsed .ts-sidebar {
   border-width: 1px;
 }
 
-/* 输入输出文本框：清晰等宽、克制聚焦态 */
+/* 输入输出文本框：清晰等宽、按视口自适应高度，保证输入+输出+操作栏一屏完整可见 */
 .ts-tool-content textarea,
 .ts-tool-content input[type="text"],
 .ts-tool-content input[type="number"],
@@ -337,6 +337,21 @@ html.ts-sidebar-collapsed .ts-sidebar {
   background-color: var(--bg-surface);
   color: var(--ink-primary);
   transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ts-tool-content textarea {
+  height: clamp(160px, 26vh, 220px);
+  min-height: 140px;
+}
+
+@media (min-width: 768px) {
+  .ts-tool-content textarea {
+    height: clamp(240px, 44vh, 380px);
+  }
+}
+
+.ts-tool-content .bg-white.rounded-2xl {
+  padding: 18px 20px;
 }
 
 .ts-tool-content textarea[readonly] {
