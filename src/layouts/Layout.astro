@@ -24,6 +24,21 @@ const activeTool = findToolByPath(currentPath);
 const toolMetaMap = Object.fromEntries(
   LIVE_TOOLS.map((t) => [t.slug, { shortTitle: t.shortTitle, url: t.url }])
 );
+
+// Chrome / Edge Speculation Rules：悬停即后台预取目标页 HTML，点击近乎秒开且不误触发统计
+const speculationRules = JSON.stringify({
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: '/api/*' } }
+        ]
+      },
+      eagerness: 'moderate'
+    }
+  ]
+});
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -40,7 +55,7 @@ const toolMetaMap = Object.fromEntries(
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#faf9f5" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -61,17 +76,8 @@ const toolMetaMap = Object.fromEntries(
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CN4VLSYPY"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-4CN4VLSYPY');
-    </script>
-
-    <!-- Privacy-friendly analytics by Plausible (production only) -->
-    {isProd ? <script async defer data-domain={plausibleDomain} src="https://plausible.io/js/plausible.js"></script> : null}
+    <!-- Speculation Rules 预取加速 -->
+    <script type="speculationrules" set:html={speculationRules} />
 
     <!-- 首屏渲染前恢复侧栏折叠状态，避免布局跳动 -->
     <script is:inline>
@@ -93,7 +99,7 @@ const toolMetaMap = Object.fromEntries(
           <button
             id="ts-sidebar-toggle"
             type="button"
-            class="inline-flex items-center justify-center w-8 h-8 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+            class="ts-icon-btn"
             aria-label="Toggle tools sidebar"
             aria-controls="ts-sidebar"
             aria-expanded="true"
@@ -105,8 +111,8 @@ const toolMetaMap = Object.fromEntries(
             </svg>
           </button>
 
-          <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-teal-700 transition-colors shrink-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-teal-700 text-white" aria-hidden="true">
+          <a href="/" class="ts-brand-link" data-astro-prefetch>
+            <span class="ts-brand-mark" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="16 18 22 12 16 6" />
                 <polyline points="8 6 2 12 8 18" />
@@ -116,9 +122,9 @@ const toolMetaMap = Object.fromEntries(
           </a>
 
           {activeTool && (
-            <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-500 min-w-0">
-              <span aria-hidden="true" class="text-slate-300">/</span>
-              <span class="truncate font-medium text-slate-700">{activeTool.shortTitle}</span>
+            <div class="hidden sm:flex items-center gap-1.5 text-xs min-w-0" style="color: var(--ink-muted);">
+              <span aria-hidden="true">/</span>
+              <span class="truncate font-medium" style="color: var(--ink-secondary);">{activeTool.shortTitle}</span>
             </div>
           )}
         </div>
@@ -127,7 +133,7 @@ const toolMetaMap = Object.fromEntries(
           <button
             id="ts-quick-search-trigger"
             type="button"
-            class="inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-xs text-slate-500 transition-colors cursor-pointer"
+            class="ts-search-trigger"
             aria-label="Search tools"
             title="Focus tool search (/)"
           >
@@ -136,14 +142,14 @@ const toolMetaMap = Object.fromEntries(
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
             <span class="hidden sm:inline">Find tool...</span>
-            <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-500 bg-white border border-slate-200 rounded">/</kbd>
+            <kbd class="ts-kbd hidden sm:inline-flex">/</kbd>
           </button>
 
           <span
-            class="hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-medium text-slate-600 bg-slate-100/80"
+            class="ts-status-pill hidden md:inline-flex"
             title="All processing runs locally in your browser. Nothing is uploaded to a server."
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+            <span class="w-1.5 h-1.5 rounded-full" style="background: var(--success);" aria-hidden="true"></span>
             <span>Local only</span>
           </span>
         </div>
@@ -157,9 +163,9 @@ const toolMetaMap = Object.fromEntries(
     <div class="ts-shell">
       <aside id="ts-sidebar" class="ts-sidebar" aria-label="Tool directory">
         <!-- 侧栏搜索框 -->
-        <div class="p-2.5 border-b border-slate-200/80 shrink-0">
+        <div class="p-2.5 shrink-0" style="border-bottom: 1px solid var(--border-subtle);">
           <div class="relative">
-            <svg class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2" style="color: var(--ink-muted);" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
@@ -170,7 +176,7 @@ const toolMetaMap = Object.fromEntries(
               spellcheck="false"
               placeholder={`Filter ${LIVE_TOOLS.length} tools...`}
               aria-label="Filter tools in sidebar"
-              class="w-full h-8 pl-8 pr-2.5 text-xs bg-slate-50 border border-slate-200 rounded-md text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-teal-600 focus:outline-none"
+              class="ts-sidebar-input"
             />
           </div>
         </div>
@@ -178,7 +184,7 @@ const toolMetaMap = Object.fromEntries(
         <!-- 侧栏导航列表 -->
         <nav class="flex-1 overflow-y-auto px-2 py-2.5 space-y-4" aria-label="Tools navigation">
           <div>
-            <a href="/" class="ts-nav-link" aria-current={isHome ? 'page' : undefined}>
+            <a href="/" class="ts-nav-link" data-astro-prefetch aria-current={isHome ? 'page' : undefined}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 opacity-75" aria-hidden="true">
                 <rect x="3" y="3" width="7" height="7" rx="1" />
                 <rect x="14" y="3" width="7" height="7" rx="1" />
@@ -186,19 +192,19 @@ const toolMetaMap = Object.fromEntries(
                 <rect x="14" y="14" width="7" height="7" rx="1" />
               </svg>
               <span>All Tools</span>
-              <span class="ml-auto text-[11px] font-mono tabular-nums text-slate-400">{LIVE_TOOLS.length}</span>
+              <span class="ml-auto text-[11px] font-mono tabular-nums" style="color: var(--ink-muted);">{LIVE_TOOLS.length}</span>
             </a>
           </div>
 
           <!-- 最近访问（由客户端按需填充） -->
           <div id="ts-recent-section" class="hidden">
-            <div class="px-2.5 mb-1 text-[11px] font-medium text-slate-400">Recent</div>
+            <div class="px-2.5 mb-1 text-[11px] font-medium" style="color: var(--ink-muted);">Recent</div>
             <div id="ts-recent-list" class="space-y-0.5"></div>
           </div>
 
           {TOOL_GROUPS.map((group) => (
             <div class="ts-sidebar-group" data-group-id={group.id}>
-              <div class="flex items-center justify-between px-2.5 mb-1 text-[11px] font-medium text-slate-400">
+              <div class="flex items-center justify-between px-2.5 mb-1 text-[11px] font-medium" style="color: var(--ink-muted);">
                 <span>{group.label}</span>
                 <span class="font-mono tabular-nums text-[10px]">{group.tools.length}</span>
               </div>
@@ -208,8 +214,9 @@ const toolMetaMap = Object.fromEntries(
                   return (
                     <a
                       href={tool.url}
+                      data-astro-prefetch
                       class="ts-nav-link ts-sidebar-item"
-                      data-search={tool.searchText}
+                      data-search={tool.sidebarSearchText}
                       aria-current={isActive ? 'page' : undefined}
                     >
                       <span class="truncate">{tool.shortTitle}</span>
@@ -220,7 +227,7 @@ const toolMetaMap = Object.fromEntries(
             </div>
           ))}
 
-          <p id="ts-sidebar-empty" class="hidden px-2.5 py-4 text-xs text-slate-400">
+          <p id="ts-sidebar-empty" class="hidden px-2.5 py-4 text-xs" style="color: var(--ink-muted);">
             No matching tools.
           </p>
         </nav>
@@ -240,7 +247,7 @@ const toolMetaMap = Object.fromEntries(
       </div>
     </div>
 
-    <script is:inline define:vars={{ activeSlug: activeTool?.slug || '', toolMetaMap }}>
+    <script is:inline define:vars={{ activeSlug: activeTool?.slug || '', toolMetaMap, isProd, plausibleDomain }}>
       (function () {
         const html = document.documentElement;
         const toggleBtn = document.getElementById('ts-sidebar-toggle');
@@ -389,14 +396,14 @@ const toolMetaMap = Object.fromEntries(
               .map(function (slug) {
                 const meta = toolMetaMap[slug];
                 const currentAttr = slug === activeSlug ? ' aria-current="page"' : '';
-                return '<a href="' + meta.url + '" class="ts-nav-link"' + currentAttr + '><span class="truncate">' + meta.shortTitle + '</span></a>';
+                return '<a href="' + meta.url + '" data-astro-prefetch class="ts-nav-link"' + currentAttr + '><span class="truncate">' + meta.shortTitle + '</span></a>';
               })
               .join('');
             recentSection.classList.remove('hidden');
           }
         } catch (e) {}
 
-        // 若当前在工具页，将侧栏激活项平滑滚动到可视区（不触发主窗口滚动）
+        // 若当前在工具页，将侧栏激活项平滑滚动到可视区
         const activeLink = document.querySelector('#ts-sidebar a[aria-current="page"]');
         if (activeLink && activeSlug) {
           activeLink.scrollIntoView({ block: 'nearest' });
@@ -404,6 +411,37 @@ const toolMetaMap = Object.fromEntries(
 
         window.addEventListener('resize', syncToggleState);
         syncToggleState();
+
+        // 延迟加载 GA4 与 Plausible，避免跨境统计脚本抢占页面跳转与首屏连接
+        function loadAnalytics() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', 'G-4CN4VLSYPY');
+
+          var ga = document.createElement('script');
+          ga.async = true;
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-4CN4VLSYPY';
+          document.head.appendChild(ga);
+
+          if (isProd) {
+            var pl = document.createElement('script');
+            pl.async = true;
+            pl.defer = true;
+            pl.setAttribute('data-domain', plausibleDomain);
+            pl.src = 'https://plausible.io/js/plausible.js';
+            document.head.appendChild(pl);
+          }
+        }
+
+        window.addEventListener('load', function () {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadAnalytics, { timeout: 2500 });
+          } else {
+            setTimeout(loadAnalytics, 800);
+          }
+        }, { once: true });
       })();
     </script>
   </body>

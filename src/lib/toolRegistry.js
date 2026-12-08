@@ -64,6 +64,11 @@ export const LIVE_TOOLS = rawTools
     groupId: resolveGroupId(tool.category),
     url: tool.url || `/tools/${tool.slug}`,
     keywords: Array.isArray(tool.keywords) ? tool.keywords : [],
+    // 侧栏用紧凑索引，减少每页重复 HTML 体积
+    sidebarSearchText: [tool.shortTitle, tool.slug, tool.category]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase(),
     searchText: [
       tool.shortTitle,
       tool.title,

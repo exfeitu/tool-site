@@ -5,10 +5,11 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://tool-site-liart.vercel.app',
   output: 'static',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover'
+  },
   vite: {
-    plugins: [tailwindcss()],
-    build: {
-      minify: false
-    }
+    plugins: [tailwindcss()]
   }
 });
