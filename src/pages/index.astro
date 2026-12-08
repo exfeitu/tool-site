@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { LIVE_TOOLS, TOOL_GROUPS } from '../lib/toolRegistry.js';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -23,9 +24,13 @@ const structuredData = {
     }
   ]
 };
+
+const toolMetaMap = Object.fromEntries(
+  LIVE_TOOLS.map((t) => [t.slug, { shortTitle: t.shortTitle, url: t.url }])
+);
 ---
 
-<Layout 
+<Layout
   title="Converter Tool Online - Free Data, Text & File Tools"
   description="Use our free online converter tool collection for JSON, CSV, XML, YAML, Base64, text, units, timestamps, and more. Private and no signup required."
   keywords="converter tool, online converter tool, free converter tools, file converter, data converter, text converter, developer tools"
@@ -34,616 +39,293 @@ const structuredData = {
 >
   <script slot="structured-data" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-  <div class="max-w-6xl mx-auto px-4">
-    <section class="grid lg:grid-cols-[1.05fr_0.95fr] items-center gap-10 pt-12 pb-16">
-      <div class="text-center lg:text-left">
-        <div class="inline-block bg-indigo-50 text-indigo-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-6">100% Free · No Signup · 100% Private</div>
-        <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-5 bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-          Free Online Converter Tool Suite
-        </h1>
-        <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-          Find the right converter tool for JSON, CSV, XML, YAML, Base64, text, units, timestamps, and more. Every conversion runs locally in your browser, so your files and input stay on your device.
-        </p>
-        <div class="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
-          <a href="#converter-tools" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700">
-            Browse Converter Tools
-          </a>
-          <a href="/tools/json-to-csv" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700">
-            Convert JSON to CSV
-          </a>
+  <div class="max-w-[1120px] mx-auto">
+    <!-- 首屏直达工作区：紧凑目录页头 + 实时检索与分类筛选，无营销横幅 -->
+    <section class="pb-5 border-b border-slate-200">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-[26px] font-semibold tracking-tight text-slate-900 leading-tight">
+            Online Converter &amp; Developer Workbench
+          </h1>
+          <p class="mt-1 text-sm text-slate-600 max-w-2xl">
+            {LIVE_TOOLS.length} browser-based tools for JSON, CSV, XML, YAML, Base64, formatting, and text. Everything runs locally on your device.
+          </p>
+        </div>
+
+        <div class="w-full md:w-72 shrink-0">
+          <div class="relative">
+            <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="ts-home-search"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search JSON, Base64, JWT, diff..."
+              aria-label="Search converter tools"
+              class="w-full h-9 pl-9 pr-9 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none"
+            />
+            <kbd class="pointer-events-none hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-50 border border-slate-200 rounded absolute right-2.5 top-1/2 -translate-y-1/2">/</kbd>
+          </div>
         </div>
       </div>
-      <img
-        src="/images/converter-tool-suite.webp"
-        width="960"
-        height="640"
-        alt="Online converter tools for data, text, code, files, and units"
-        class="w-full rounded-3xl border border-indigo-100 bg-white shadow-xl shadow-indigo-100/70"
-        fetchpriority="high"
-      />
-    </section>
 
-    <section id="converter-tools" aria-labelledby="converter-tools-heading" class="scroll-mt-24">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <h2 id="converter-tools-heading" class="text-3xl font-bold tracking-tight text-slate-900 mb-4">Browse Converter Tools by Task</h2>
-        <p class="text-lg text-slate-600 leading-relaxed">
-          Choose a converter tool to transform structured data, encode or decode content, format source code, process text, or convert common measurements. Each tool opens instantly and works without an account.
-        </p>
+      <!-- 分类过滤条 -->
+      <div class="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filter tools by category">
+        <button type="button" class="ts-filter-chip" data-filter-group="all" aria-pressed="true">
+          <span>All</span>
+          <span class="font-mono tabular-nums text-[11px] opacity-70">{LIVE_TOOLS.length}</span>
+        </button>
+        {TOOL_GROUPS.map((group) => (
+          <button type="button" class="ts-filter-chip" data-filter-group={group.id} aria-pressed="false">
+            <span>{group.shortLabel}</span>
+            <span class="font-mono tabular-nums text-[11px] opacity-70">{group.tools.length}</span>
+          </button>
+        ))}
+        <span id="ts-home-count" class="ml-auto text-xs font-mono tabular-nums text-slate-500">
+          {LIVE_TOOLS.length} tools
+        </span>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-      <!-- JSON to CSV Tool Card -->
-      <a href="/tools/json-to-csv" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📊</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JSON to CSV</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert JSON arrays to CSV format instantly. Perfect for data analysis and Excel imports.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert JSON to CSV →
-        </div>
-      </a>
-
-      <!-- JWT Decode Tool Card -->
-      <a href="/tools/jwt-decode" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔐</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JWT Decode</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Decode JWT tokens instantly. View header, payload, and signature without sending data to servers.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Decode a JWT →
-        </div>
-      </a>
-
-      <!-- JSON Beautifier Tool Card -->
-      <a href="/tools/json-beautifier" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">✨</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JSON Beautifier</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Format and beautify JSON instantly. Make your JSON readable with proper indentation.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Beautify JSON →
-        </div>
-      </a>
-
-      <!-- JSON Validator Tool Card -->
-      <a href="/tools/json-validator" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">✅</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JSON Validator</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Validate JSON syntax and structure. Find errors quickly with detailed error messages.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Validate JSON →
-        </div>
-      </a>
-
-      <!-- JSON Diff Tool Card -->
-      <a href="/tools/json-diff" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔍</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JSON Diff</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Compare two JSON objects and highlight differences. Perfect for debugging and testing.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Compare JSON →
-        </div>
-      </a>
-
-      <!-- XML to JSON Tool Card -->
-      <a href="/tools/xml-to-json" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔄</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">XML to JSON</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert XML to JSON format instantly. Easy data transformation for modern APIs.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert XML to JSON →
-        </div>
-      </a>
-
-      <!-- Base64 Encode/Decode Tool Card -->
-      <a href="/tools/base64-encode-decode" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔤</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Base64 Encode/Decode</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Encode and decode Base64 strings. Support for text and file encoding.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Encode or Decode Base64 →
-        </div>
-      </a>
-
-      <!-- URL Encode/Decode Tool Card -->
-      <a href="/tools/url-encode-decode" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🌐</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">URL Encode/Decode</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Encode and decode URLs. Handle special characters in URLs safely.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Encode or Decode a URL →
-        </div>
-      </a>
-
-      <!-- UUID Generator Tool Card -->
-      <a href="/tools/uuid-generator" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🆔</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">UUID Generator</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Generate random UUIDs (v4). Perfect for unique identifiers in your applications.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Generate a UUID →
-        </div>
-      </a>
-
-      <!-- MD5 Hash Generator Tool Card -->
-      <a href="/tools/md5-hash-generator" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔒</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">MD5 Hash Generator</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Generate MD5 hashes from text. Quick and secure hash generation.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Generate an MD5 Hash →
-        </div>
-      </a>
-
-      <!-- Timestamp Converter Tool Card -->
-      <a href="/tools/timestamp-converter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">⏰</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Timestamp Converter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert between Unix timestamps and human-readable dates. Support multiple formats.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert a Timestamp →
-        </div>
-      </a>
-
-      <!-- Color Picker Tool Card -->
-      <a href="/tools/color-picker" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🎨</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Color Picker</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Pick colors and convert between HEX, RGB, and HSL formats. Perfect for designers.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert a Color →
-        </div>
-      </a>
-
-      <!-- Password Generator Tool Card -->
-      <a href="/tools/password-generator" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔐</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Password Generator</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Generate strong, secure passwords instantly. Customize length and character types.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Generate a Password →
-        </div>
-      </a>
-
-      <!-- QR Code Generator Tool Card -->
-      <a href="/tools/qr-code-generator" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📱</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">QR Code Generator</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Create QR codes for URLs, text, and more. Download as PNG instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Create a QR Code →
-        </div>
-      </a>
-
-      <!-- Lorem Ipsum Generator Tool Card -->
-      <a href="/tools/lorem-ipsum-generator" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📝</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Lorem Ipsum Generator</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Generate placeholder text for designs and mockups. Paragraphs, sentences, or words.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Generate Lorem Ipsum →
-        </div>
-      </a>
-
-      <!-- Regex Tester Tool Card -->
-      <a href="/tools/regex-tester" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔍</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Regex Tester</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Test regular expressions instantly. Validate patterns, find matches, and debug regex.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Test a Regular Expression →
-        </div>
-      </a>
-
-      <!-- Hash Generator Tool Card -->
-      <a href="/tools/hash-generator" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔐</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Hash Generator</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Generate SHA-256, SHA-1, SHA-512, and MD5 hashes. Secure and fast.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Generate a Secure Hash →
-        </div>
-      </a>
-
-      <!-- JSON Minifier Tool Card -->
-      <a href="/tools/json-minifier" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🗜️</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JSON Minifier</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Compress JSON by removing whitespace. Reduce file size for production.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Minify JSON →
-        </div>
-      </a>
-
-      <!-- HTML Escape Tool Card -->
-      <a href="/tools/html-escape" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">💻</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">HTML Escape/Unescape</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Escape HTML special characters to entities or unescape them back. Prevent XSS.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Escape or Unescape HTML →
-        </div>
-      </a>
-
-      <!-- Markdown to HTML Tool Card -->
-      <a href="/tools/markdown-to-html" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📄</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Markdown to HTML</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert Markdown to clean HTML instantly with live preview.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert Markdown to HTML →
-        </div>
-      </a>
-
-      <!-- SQL Formatter Tool Card -->
-      <a href="/tools/sql-formatter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🗄️</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">SQL Formatter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Beautify messy SQL into clean, readable, properly indented code.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Format SQL →
-        </div>
-      </a>
-
-      <!-- YAML to JSON Tool Card -->
-      <a href="/tools/yaml-to-json" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🗂️</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">YAML to JSON</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert YAML config files into clean JSON instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert YAML to JSON →
-        </div>
-      </a>
-
-      <!-- Text Case Converter Tool Card -->
-      <a href="/tools/text-case-converter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔠</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Text Case Converter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Transform text between 10 case styles including camelCase and snake_case.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert Text Case →
-        </div>
-      </a>
-
-      <!-- Number Base Converter Tool Card -->
-      <a href="/tools/number-base-converter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔢</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Number Base Converter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert between binary, octal, decimal, and hexadecimal instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert Number Bases →
-        </div>
-      </a>
-
-      <!-- CSS Formatter Tool Card -->
-      <a href="/tools/css-formatter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🧹</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">CSS Formatter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Beautify messy CSS or minify it for production instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Format CSS →
-        </div>
-      </a>
-
-      <!-- Word Counter Tool Card -->
-      <a href="/tools/word-counter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📊</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Word Counter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Count words, characters, lines, and paragraphs live as you type.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Count Words →
-        </div>
-      </a>
-
-      <!-- Text Diff Tool Card -->
-      <a href="/tools/text-diff" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🆚</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Text Diff</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Compare two texts and find every difference with character-level highlighting.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Compare Text →
-        </div>
-      </a>
-
-      <!-- JSON to YAML Tool Card -->
-      <a href="/tools/json-to-yaml" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔁</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JSON to YAML</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert JSON config files into clean YAML instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert JSON to YAML →
-        </div>
-      </a>
-
-      <!-- HTML Previewer Tool Card -->
-      <a href="/tools/html-previewer" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🖥️</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">HTML Previewer</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Preview HTML, CSS, and JavaScript live as you type.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Preview HTML →
-        </div>
-      </a>
-
-      <!-- Unit Converter Tool Card -->
-      <a href="/tools/unit-converter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📏</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Unit Converter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert length, weight, temperature, and data sizes instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert Units →
-        </div>
-      </a>
-
-      <!-- CSV Viewer Tool Card -->
-      <a href="/tools/csv-viewer" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📋</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">CSV Viewer</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Turn messy CSV into a clean formatted table instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          View CSV →
-        </div>
-      </a>
-
-      <!-- Image to Base64 Tool Card -->
-      <a href="/tools/base64-image" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🖼️</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Image to Base64</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert images to Base64 data URLs and back instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert an Image to Base64 →
-        </div>
-      </a>
-
-      <!-- Text to Slug Tool Card -->
-      <a href="/tools/text-to-slug" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🏷️</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Text to Slug</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Turn any title into a clean, SEO-friendly URL slug instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Create a URL Slug →
-        </div>
-      </a>
-
-      <!-- Email Extractor Tool Card -->
-      <a href="/tools/email-extractor" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📧</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Email Extractor</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Find every email address in any text instantly, deduplicated.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Extract Email Addresses →
-        </div>
-      </a>
-
-      <!-- JSON Flattener Tool Card -->
-      <a href="/tools/json-flatten" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🍃</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JSON Flattener</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Flatten nested JSON into dot-path pairs or restore them back.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Flatten JSON →
-        </div>
-      </a>
-
-      <!-- XML Formatter Tool Card -->
-      <a href="/tools/xml-formatter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📐</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">XML Formatter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Beautify messy XML or minify it for production instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Format XML →
-        </div>
-      </a>
-
-      <!-- Text Sorter Tool Card -->
-      <a href="/tools/text-sorter" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">🔀</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">Text Sorter</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Sort, deduplicate, and clean up text lines instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Sort Text Lines →
-        </div>
-      </a>
-
-      <!-- JSON to TypeScript Tool Card -->
-      <a href="/tools/json-to-typescript" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">📄</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">JSON to TypeScript</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Generate TypeScript interfaces from JSON instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert JSON to TypeScript →
-        </div>
-      </a>
-
-      <!-- HTML to Text Tool Card -->
-      <a href="/tools/html-to-text" class="group block p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all border border-slate-200 hover:border-indigo-200 hover:-translate-y-0.5">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-100 transition-colors">✂️</div>
-        <h3 class="text-xl font-semibold text-slate-900 mb-2 group-hover:text-indigo-700 transition-colors">HTML to Text</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Strip HTML tags and extract clean readable text instantly.
-        </p>
-        <div class="mt-4 text-indigo-600 font-medium text-sm">
-          Convert HTML to Text →
-        </div>
-      </a>
+      <!-- 最近使用快捷条（仅有历史访问记录时显示） -->
+      <div id="ts-home-recent" class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-400 font-medium">Recent:</span>
+        <div id="ts-home-recent-links" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="mt-20 text-center" aria-labelledby="why-converter-tool">
-      <h2 id="why-converter-tool" class="text-3xl font-bold tracking-tight text-slate-900 mb-4">Why Use a Browser-Based Converter Tool?</h2>
-      <p class="max-w-3xl mx-auto text-slate-600 leading-relaxed mb-10">
-        ToolSite performs each conversion locally with browser-based JavaScript. There is no software to install and no application server receives your pasted text, code, tokens, or files for processing. Open a tool, complete the task, and keep working without creating an account.
-      </p>
-      <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-        <div class="bg-white rounded-2xl border border-slate-200 p-8">
-          <div class="w-14 h-14 mx-auto rounded-xl bg-indigo-50 flex items-center justify-center text-3xl mb-4">⚡</div>
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">Lightning Fast</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">All processing happens in your browser. No server delays.</p>
+    <!-- 工具目录主体：按功能域分组的高密度网格 -->
+    <section id="converter-tools" aria-label="Converter tool directory" class="py-6 space-y-8">
+      {TOOL_GROUPS.map((group) => (
+        <div class="ts-home-group" data-group-id={group.id}>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-800 tracking-tight flex items-center gap-2">
+              {group.id === 'converters' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-teal-700" aria-hidden="true">
+                  <polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+              )}
+              {group.id === 'encode' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-teal-700" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              )}
+              {group.id === 'format' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-teal-700" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              )}
+              {group.id === 'inspect' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-teal-700" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              )}
+              {group.id === 'generate' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-teal-700" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              )}
+              <span>{group.label}</span>
+            </h2>
+            <span class="ts-group-count text-xs font-mono tabular-nums text-slate-400">
+              {group.tools.length}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+            {group.tools.map((tool) => (
+              <a
+                href={tool.url}
+                class="ts-tool-tile ts-home-item"
+                data-group={group.id}
+                data-search={tool.searchText}
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="ts-tool-tile-title">{tool.shortTitle}</h3>
+                  <span class="text-[11px] font-mono text-slate-400 shrink-0">{tool.category}</span>
+                </div>
+                <p class="ts-tool-tile-desc">{tool.summary}</p>
+              </a>
+            ))}
+          </div>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-8">
-          <div class="w-14 h-14 mx-auto rounded-xl bg-indigo-50 flex items-center justify-center text-3xl mb-4">🔒</div>
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">100% Private</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Your input stays on your device and is not uploaded or stored for processing.</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-8">
-          <div class="w-14 h-14 mx-auto rounded-xl bg-indigo-50 flex items-center justify-center text-3xl mb-4">🆓</div>
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">Completely Free</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">No signup, no limits, no hidden fees. Just tools that work.</p>
-        </div>
+      ))}
+
+      <div id="ts-home-empty" class="hidden py-12 text-center border border-dashed border-slate-300 rounded-lg bg-white">
+        <p class="text-sm font-medium text-slate-700">No tools match your search.</p>
+        <button
+          id="ts-home-reset"
+          type="button"
+          class="mt-3 px-3 py-1.5 text-xs font-medium text-teal-700 bg-teal-50 border border-teal-200 rounded-md hover:bg-teal-100 cursor-pointer"
+        >
+          Clear filters
+        </button>
       </div>
     </section>
 
-    <!-- SEO content: useful context for choosing and using the tool directory -->
-    <section class="mt-20 grid lg:grid-cols-2 gap-8" aria-label="Converter tool guide">
-      <article class="bg-white rounded-2xl border border-slate-200 p-8 md:p-10">
-        <h2 class="text-2xl font-bold tracking-tight text-slate-900 mb-4">Data and File Converter Tools</h2>
-        <p class="text-slate-600 leading-relaxed mb-4">
-          Convert structured data between formats used by spreadsheets, APIs, configuration files, and development workflows. Use JSON to CSV for tabular exports, XML to JSON when adapting older data feeds, or the JSON and YAML converters when moving configuration between platforms. The CSV viewer and JSON flattener help you inspect complex data before deciding how to transform it.
-        </p>
-        <p class="text-slate-600 leading-relaxed">
-          Formatting and validation tools handle the steps around conversion. Beautify compact JSON or XML for review, validate JSON before importing it, compare two versions, or minify the final result for production. Each converter tool has one focused job, so the input, options, and output remain easy to understand.
-        </p>
-      </article>
+    <!-- 参考说明与 FAQ：克制排版置于目录下方，完整保留 SEO 内容但不抢占首屏 -->
+    <section class="mt-10 pt-8 border-t border-slate-200 space-y-8" aria-label="Converter tool reference">
+      <div class="grid md:grid-cols-2 gap-8 text-sm text-slate-600 leading-relaxed">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900 mb-2">Data and File Converter Tools</h2>
+          <p class="mb-3">
+            Convert structured data between formats used by spreadsheets, APIs, configuration files, and development workflows. Use JSON to CSV for tabular exports, XML to JSON when adapting older data feeds, or the JSON and YAML converters when moving configuration between platforms.
+          </p>
+          <p>
+            Formatting and validation tools handle the steps around conversion: beautify compact JSON or XML for review, validate JSON before importing it, compare two versions, or minify output for production.
+          </p>
+        </div>
 
-      <article class="bg-white rounded-2xl border border-slate-200 p-8 md:p-10">
-        <h2 class="text-2xl font-bold tracking-tight text-slate-900 mb-4">Text and Code Conversion Tools</h2>
-        <p class="text-slate-600 leading-relaxed mb-4">
-          Prepare text and source code without installing a desktop editor. Convert Markdown to HTML, turn HTML into readable plain text, switch content between camelCase, snake_case, title case, and other styles, or create a clean URL slug from a heading. The HTML escape tool safely converts special characters to entities and back again.
-        </p>
-        <p class="text-slate-600 leading-relaxed">
-          Developers can also format SQL, CSS, XML, and JSON; generate TypeScript interfaces; compare revisions; count words; and sort or deduplicate lists. Encoders and decoders cover Base64, URLs, images, and hashes, while generators provide UUIDs, passwords, QR codes, and placeholder text for common everyday workflows.
-        </p>
-      </article>
-    </section>
-
-    <section class="mt-16 max-w-4xl mx-auto" aria-labelledby="choose-converter-tool">
-      <h2 id="choose-converter-tool" class="text-3xl font-bold tracking-tight text-slate-900 mb-5 text-center">How to Choose the Right Converter Tool</h2>
-      <div class="space-y-4 text-slate-600 leading-relaxed">
-        <p>
-          Start with the format you already have and the result you need. A JSON response intended for a spreadsheet belongs in JSON to CSV, while application configuration may need JSON to YAML or YAML to JSON. If the format is already correct but difficult to read, choose a formatter instead of a converter. For invalid data, run a validator first so syntax errors do not carry into the output.
-        </p>
-        <p>
-          For text, identify whether you need to transform, encode, extract, or compare. Text Case Converter changes capitalization conventions, Base64 and URL tools change encodings, Email Extractor finds addresses inside larger blocks, and Text Diff highlights changes between two versions. This task-first approach keeps the result predictable and helps you reach the most relevant tool quickly.
-        </p>
+        <div>
+          <h2 class="text-base font-semibold text-slate-900 mb-2">Text, Code &amp; Encoding Utilities</h2>
+          <p class="mb-3">
+            Prepare text and source code without installing a desktop editor. Convert Markdown to HTML, strip HTML into plain text, switch naming conventions, or generate clean URL slugs and escaped HTML entities.
+          </p>
+          <p>
+            All processing runs locally in your browser with JavaScript. Your pasted text, tokens, JSON payloads, and files never leave your device and require no account.
+          </p>
+        </div>
       </div>
-    </section>
 
-    <section class="mt-16" aria-labelledby="use-online-converter">
-      <h2 id="use-online-converter" class="text-3xl font-bold tracking-tight text-slate-900 mb-8 text-center">How to Use an Online Converter Tool</h2>
-      <ol class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        <li class="bg-white rounded-2xl border border-slate-200 p-7">
-          <div class="text-sm font-bold text-indigo-600 mb-3">STEP 1</div>
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">Choose the Task</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Select the tool that matches your current input and the output format or action you need.</p>
-        </li>
-        <li class="bg-white rounded-2xl border border-slate-200 p-7">
-          <div class="text-sm font-bold text-indigo-600 mb-3">STEP 2</div>
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">Enter Your Content</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Paste text or code, choose a local file when supported, and adjust any available options.</p>
-        </li>
-        <li class="bg-white rounded-2xl border border-slate-200 p-7">
-          <div class="text-sm font-bold text-indigo-600 mb-3">STEP 3</div>
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">Use the Result</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Review the immediate output, then copy or download it for your project or workflow.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="mt-20 max-w-4xl mx-auto" aria-labelledby="converter-tool-faq">
-      <h2 id="converter-tool-faq" class="text-3xl font-bold tracking-tight text-slate-900 mb-8 text-center">Converter Tool FAQ</h2>
-      <div class="space-y-4">
-        <article class="bg-white rounded-2xl border border-slate-200 p-7">
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">What is a converter tool?</h3>
-          <p class="text-slate-600 leading-relaxed">A converter tool transforms information from one format or representation into another. Common examples include JSON to CSV, XML to JSON, Markdown to HTML, Base64 to text, and Unix timestamps to readable dates.</p>
-        </article>
-        <article class="bg-white rounded-2xl border border-slate-200 p-7">
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">Are these converter tools free?</h3>
-          <p class="text-slate-600 leading-relaxed">Yes. Every tool on ToolSite is free to use without registration, subscriptions, download queues, or hidden usage fees. You can open the tool you need and start immediately.</p>
-        </article>
-        <article class="bg-white rounded-2xl border border-slate-200 p-7">
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">Does ToolSite upload my data?</h3>
-          <p class="text-slate-600 leading-relaxed">No. The conversion logic runs locally in your browser. Your input is not sent to an application server for conversion and is not stored by ToolSite after you finish the task.</p>
-        </article>
-        <article class="bg-white rounded-2xl border border-slate-200 p-7">
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">Which formats can I convert?</h3>
-          <p class="text-slate-600 leading-relaxed">The collection covers structured data, plain text, source code, encodings, images, timestamps, number bases, units, and other common developer formats. Browse the cards above to see the currently available input and output combinations.</p>
-        </article>
+      <div class="max-w-3xl" aria-labelledby="converter-tool-faq">
+        <h2 id="converter-tool-faq" class="text-base font-semibold text-slate-900 mb-3">
+          Frequently Asked Questions
+        </h2>
+        <div class="divide-y divide-slate-200 border-y border-slate-200 bg-white rounded-md px-4">
+          <details class="py-3 group">
+            <summary class="text-sm font-medium text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>What is a converter tool?</span>
+              <span class="text-slate-400 text-xs group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              A converter tool transforms information from one format or representation into another, such as JSON to CSV, XML to JSON, Markdown to HTML, Base64 to text, or Unix timestamps to readable dates.
+            </p>
+          </details>
+          <details class="py-3 group">
+            <summary class="text-sm font-medium text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Does ToolSite upload my data?</span>
+              <span class="text-slate-400 text-xs group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              No. Every conversion runs locally inside your browser. Your input is never sent to an application server or stored after you finish.
+            </p>
+          </details>
+          <details class="py-3 group">
+            <summary class="text-sm font-medium text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Are these converter tools free?</span>
+              <span class="text-slate-400 text-xs group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Yes. Every tool on ToolSite is free to use without registration, subscriptions, or usage limits.
+            </p>
+          </details>
+          <details class="py-3 group">
+            <summary class="text-sm font-medium text-slate-900 cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>Which formats can I convert?</span>
+              <span class="text-slate-400 text-xs group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              The workbench covers structured data (JSON, CSV, XML, YAML), plain text, source code (SQL, CSS, HTML, Markdown), encodings (Base64, URL, JWT, hashes), images, timestamps, number bases, and units.
+            </p>
+          </details>
+        </div>
       </div>
     </section>
   </div>
-</Layout>
 
+  <script is:inline define:vars={{ toolMetaMap }}>
+    (function () {
+      const searchInput = document.getElementById('ts-home-search');
+      const filterButtons = Array.from(document.querySelectorAll('[data-filter-group]'));
+      const groups = Array.from(document.querySelectorAll('.ts-home-group'));
+      const countEl = document.getElementById('ts-home-count');
+      const emptyEl = document.getElementById('ts-home-empty');
+      const resetBtn = document.getElementById('ts-home-reset');
+
+      let activeGroup = 'all';
+
+      function updateDirectory() {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        let totalVisible = 0;
+
+        groups.forEach(function (groupEl) {
+          const gid = groupEl.getAttribute('data-group-id');
+          const groupAllowed = activeGroup === 'all' || activeGroup === gid;
+          const items = Array.from(groupEl.querySelectorAll('.ts-home-item'));
+          let groupVisible = 0;
+
+          items.forEach(function (item) {
+            const hay = item.getAttribute('data-search') || '';
+            const match = groupAllowed && (!query || hay.includes(query));
+            item.style.display = match ? '' : 'none';
+            if (match) groupVisible++;
+          });
+
+          const countBadge = groupEl.querySelector('.ts-group-count');
+          if (countBadge) countBadge.textContent = String(groupVisible);
+          groupEl.style.display = groupVisible > 0 ? '' : 'none';
+          totalVisible += groupVisible;
+        });
+
+        if (countEl) {
+          countEl.textContent = totalVisible + (totalVisible === 1 ? ' tool' : ' tools');
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', totalVisible > 0);
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeGroup = btn.getAttribute('data-filter-group') || 'all';
+          filterButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          updateDirectory();
+        });
+      });
+
+      searchInput?.addEventListener('input', updateDirectory);
+
+      searchInput?.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && searchInput.value) {
+          searchInput.value = '';
+          updateDirectory();
+        }
+      });
+
+      resetBtn?.addEventListener('click', function () {
+        if (searchInput) searchInput.value = '';
+        activeGroup = 'all';
+        filterButtons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-filter-group') === 'all' ? 'true' : 'false');
+        });
+        updateDirectory();
+        searchInput?.focus();
+      });
+
+      // 渲染首页最近使用快捷条
+      try {
+        const recent = JSON.parse(localStorage.getItem('ts_recent_tools') || '[]');
+        const valid = Array.isArray(recent) ? recent.filter(function (s) { return !!toolMetaMap[s]; }) : [];
+        const wrap = document.getElementById('ts-home-recent');
+        const list = document.getElementById('ts-home-recent-links');
+        if (wrap && list && valid.length > 0) {
+          list.innerHTML = valid
+            .map(function (slug) {
+              const meta = toolMetaMap[slug];
+              return '<a href="' + meta.url + '" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-slate-700 transition-colors">' + meta.shortTitle + '</a>';
+            })
+            .join('');
+          wrap.classList.remove('hidden');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</Layout>
